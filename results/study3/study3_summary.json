@@ -1,0 +1,894 @@
+{
+  "zero_error_min_accepted_delta_0_05": {
+    "0.01": 299,
+    "0.05": 59,
+    "0.1": 29,
+    "0.15": 19,
+    "0.2": 14,
+    "0.3": 9
+  },
+  "hotpotqa_50_50_task_split": {
+    "cal_tasks": 50,
+    "test_tasks": 50,
+    "cal_traces": 100,
+    "test_traces": 100,
+    "methods": {
+      "C1_confidence": [
+        {
+          "alpha": 0.05,
+          "calibration": {
+            "alpha": 0.05,
+            "delta": 0.05,
+            "certified": false,
+            "selected_threshold": null,
+            "cal_n_total": 100,
+            "cal_n_accepted": 67,
+            "cal_n_errors": 36,
+            "cal_observed_risk": 0.5373,
+            "cal_ucb": 0.6421,
+            "cal_coverage": 0.67
+          },
+          "test": {
+            "threshold": null,
+            "test_n_total": 100,
+            "test_n_accepted": 0,
+            "test_n_errors": 0,
+            "test_observed_risk": 0.0,
+            "test_coverage": 0.0,
+            "test_joint_error": 0.0,
+            "within_alpha": null
+          }
+        },
+        {
+          "alpha": 0.1,
+          "calibration": {
+            "alpha": 0.1,
+            "delta": 0.05,
+            "certified": false,
+            "selected_threshold": null,
+            "cal_n_total": 100,
+            "cal_n_accepted": 67,
+            "cal_n_errors": 36,
+            "cal_observed_risk": 0.5373,
+            "cal_ucb": 0.6421,
+            "cal_coverage": 0.67
+          },
+          "test": {
+            "threshold": null,
+            "test_n_total": 100,
+            "test_n_accepted": 0,
+            "test_n_errors": 0,
+            "test_observed_risk": 0.0,
+            "test_coverage": 0.0,
+            "test_joint_error": 0.0,
+            "within_alpha": null
+          }
+        },
+        {
+          "alpha": 0.2,
+          "calibration": {
+            "alpha": 0.2,
+            "delta": 0.05,
+            "certified": false,
+            "selected_threshold": null,
+            "cal_n_total": 100,
+            "cal_n_accepted": 67,
+            "cal_n_errors": 36,
+            "cal_observed_risk": 0.5373,
+            "cal_ucb": 0.6421,
+            "cal_coverage": 0.67
+          },
+          "test": {
+            "threshold": null,
+            "test_n_total": 100,
+            "test_n_accepted": 0,
+            "test_n_errors": 0,
+            "test_observed_risk": 0.0,
+            "test_coverage": 0.0,
+            "test_joint_error": 0.0,
+            "within_alpha": null
+          }
+        },
+        {
+          "alpha": 0.3,
+          "calibration": {
+            "alpha": 0.3,
+            "delta": 0.05,
+            "certified": false,
+            "selected_threshold": null,
+            "cal_n_total": 100,
+            "cal_n_accepted": 67,
+            "cal_n_errors": 36,
+            "cal_observed_risk": 0.5373,
+            "cal_ucb": 0.6421,
+            "cal_coverage": 0.67
+          },
+          "test": {
+            "threshold": null,
+            "test_n_total": 100,
+            "test_n_accepted": 0,
+            "test_n_errors": 0,
+            "test_observed_risk": 0.0,
+            "test_coverage": 0.0,
+            "test_joint_error": 0.0,
+            "within_alpha": null
+          }
+        },
+        {
+          "alpha": 0.4,
+          "calibration": {
+            "alpha": 0.4,
+            "delta": 0.05,
+            "certified": false,
+            "selected_threshold": null,
+            "cal_n_total": 100,
+            "cal_n_accepted": 67,
+            "cal_n_errors": 36,
+            "cal_observed_risk": 0.5373,
+            "cal_ucb": 0.6421,
+            "cal_coverage": 0.67
+          },
+          "test": {
+            "threshold": null,
+            "test_n_total": 100,
+            "test_n_accepted": 0,
+            "test_n_errors": 0,
+            "test_observed_risk": 0.0,
+            "test_coverage": 0.0,
+            "test_joint_error": 0.0,
+            "within_alpha": null
+          }
+        }
+      ],
+      "C2_evidence": [
+        {
+          "alpha": 0.05,
+          "calibration": {
+            "alpha": 0.05,
+            "delta": 0.05,
+            "certified": false,
+            "selected_threshold": null,
+            "cal_n_total": 100,
+            "cal_n_accepted": 51,
+            "cal_n_errors": 16,
+            "cal_observed_risk": 0.3137,
+            "cal_ucb": 0.4367,
+            "cal_coverage": 0.51
+          },
+          "test": {
+            "threshold": null,
+            "test_n_total": 100,
+            "test_n_accepted": 0,
+            "test_n_errors": 0,
+            "test_observed_risk": 0.0,
+            "test_coverage": 0.0,
+            "test_joint_error": 0.0,
+            "within_alpha": null
+          }
+        },
+        {
+          "alpha": 0.1,
+          "calibration": {
+            "alpha": 0.1,
+            "delta": 0.05,
+            "certified": false,
+            "selected_threshold": null,
+            "cal_n_total": 100,
+            "cal_n_accepted": 51,
+            "cal_n_errors": 16,
+            "cal_observed_risk": 0.3137,
+            "cal_ucb": 0.4367,
+            "cal_coverage": 0.51
+          },
+          "test": {
+            "threshold": null,
+            "test_n_total": 100,
+            "test_n_accepted": 0,
+            "test_n_errors": 0,
+            "test_observed_risk": 0.0,
+            "test_coverage": 0.0,
+            "test_joint_error": 0.0,
+            "within_alpha": null
+          }
+        },
+        {
+          "alpha": 0.2,
+          "calibration": {
+            "alpha": 0.2,
+            "delta": 0.05,
+            "certified": false,
+            "selected_threshold": null,
+            "cal_n_total": 100,
+            "cal_n_accepted": 51,
+            "cal_n_errors": 16,
+            "cal_observed_risk": 0.3137,
+            "cal_ucb": 0.4367,
+            "cal_coverage": 0.51
+          },
+          "test": {
+            "threshold": null,
+            "test_n_total": 100,
+            "test_n_accepted": 0,
+            "test_n_errors": 0,
+            "test_observed_risk": 0.0,
+            "test_coverage": 0.0,
+            "test_joint_error": 0.0,
+            "within_alpha": null
+          }
+        },
+        {
+          "alpha": 0.3,
+          "calibration": {
+            "alpha": 0.3,
+            "delta": 0.05,
+            "certified": false,
+            "selected_threshold": null,
+            "cal_n_total": 100,
+            "cal_n_accepted": 51,
+            "cal_n_errors": 16,
+            "cal_observed_risk": 0.3137,
+            "cal_ucb": 0.4367,
+            "cal_coverage": 0.51
+          },
+          "test": {
+            "threshold": null,
+            "test_n_total": 100,
+            "test_n_accepted": 0,
+            "test_n_errors": 0,
+            "test_observed_risk": 0.0,
+            "test_coverage": 0.0,
+            "test_joint_error": 0.0,
+            "within_alpha": null
+          }
+        },
+        {
+          "alpha": 0.4,
+          "calibration": {
+            "alpha": 0.4,
+            "delta": 0.05,
+            "certified": false,
+            "selected_threshold": null,
+            "cal_n_total": 100,
+            "cal_n_accepted": 51,
+            "cal_n_errors": 16,
+            "cal_observed_risk": 0.3137,
+            "cal_ucb": 0.4367,
+            "cal_coverage": 0.51
+          },
+          "test": {
+            "threshold": null,
+            "test_n_total": 100,
+            "test_n_accepted": 0,
+            "test_n_errors": 0,
+            "test_observed_risk": 0.0,
+            "test_coverage": 0.0,
+            "test_joint_error": 0.0,
+            "within_alpha": null
+          }
+        }
+      ],
+      "C3_axiom_envelope": [
+        {
+          "alpha": 0.05,
+          "calibration": {
+            "alpha": 0.05,
+            "delta": 0.05,
+            "certified": false,
+            "selected_threshold": null,
+            "cal_n_total": 100,
+            "cal_n_accepted": 39,
+            "cal_n_errors": 8,
+            "cal_observed_risk": 0.2051,
+            "cal_ucb": 0.3398,
+            "cal_coverage": 0.39
+          },
+          "test": {
+            "threshold": null,
+            "test_n_total": 100,
+            "test_n_accepted": 0,
+            "test_n_errors": 0,
+            "test_observed_risk": 0.0,
+            "test_coverage": 0.0,
+            "test_joint_error": 0.0,
+            "within_alpha": null
+          }
+        },
+        {
+          "alpha": 0.1,
+          "calibration": {
+            "alpha": 0.1,
+            "delta": 0.05,
+            "certified": false,
+            "selected_threshold": null,
+            "cal_n_total": 100,
+            "cal_n_accepted": 39,
+            "cal_n_errors": 8,
+            "cal_observed_risk": 0.2051,
+            "cal_ucb": 0.3398,
+            "cal_coverage": 0.39
+          },
+          "test": {
+            "threshold": null,
+            "test_n_total": 100,
+            "test_n_accepted": 0,
+            "test_n_errors": 0,
+            "test_observed_risk": 0.0,
+            "test_coverage": 0.0,
+            "test_joint_error": 0.0,
+            "within_alpha": null
+          }
+        },
+        {
+          "alpha": 0.2,
+          "calibration": {
+            "alpha": 0.2,
+            "delta": 0.05,
+            "certified": false,
+            "selected_threshold": null,
+            "cal_n_total": 100,
+            "cal_n_accepted": 39,
+            "cal_n_errors": 8,
+            "cal_observed_risk": 0.2051,
+            "cal_ucb": 0.3398,
+            "cal_coverage": 0.39
+          },
+          "test": {
+            "threshold": null,
+            "test_n_total": 100,
+            "test_n_accepted": 0,
+            "test_n_errors": 0,
+            "test_observed_risk": 0.0,
+            "test_coverage": 0.0,
+            "test_joint_error": 0.0,
+            "within_alpha": null
+          }
+        },
+        {
+          "alpha": 0.3,
+          "calibration": {
+            "alpha": 0.3,
+            "delta": 0.05,
+            "certified": false,
+            "selected_threshold": null,
+            "cal_n_total": 100,
+            "cal_n_accepted": 39,
+            "cal_n_errors": 8,
+            "cal_observed_risk": 0.2051,
+            "cal_ucb": 0.3398,
+            "cal_coverage": 0.39
+          },
+          "test": {
+            "threshold": null,
+            "test_n_total": 100,
+            "test_n_accepted": 0,
+            "test_n_errors": 0,
+            "test_observed_risk": 0.0,
+            "test_coverage": 0.0,
+            "test_joint_error": 0.0,
+            "within_alpha": null
+          }
+        },
+        {
+          "alpha": 0.4,
+          "calibration": {
+            "alpha": 0.4,
+            "delta": 0.05,
+            "certified": true,
+            "selected_threshold": 0.3,
+            "cal_n_total": 100,
+            "cal_n_accepted": 47,
+            "cal_n_errors": 11,
+            "cal_observed_risk": 0.234,
+            "cal_ucb": 0.3575,
+            "cal_coverage": 0.47
+          },
+          "test": {
+            "threshold": 0.3,
+            "test_n_total": 100,
+            "test_n_accepted": 43,
+            "test_n_errors": 13,
+            "test_observed_risk": 0.3023,
+            "test_coverage": 0.43,
+            "test_joint_error": 0.13,
+            "within_alpha": true
+          }
+        }
+      ],
+      "axiom_full_trajectory": [
+        {
+          "alpha": 0.05,
+          "calibration": {
+            "alpha": 0.05,
+            "delta": 0.05,
+            "certified": false,
+            "selected_threshold": null,
+            "cal_n_total": 100,
+            "cal_n_accepted": 76,
+            "cal_n_errors": 16,
+            "cal_observed_risk": 0.2105,
+            "cal_ucb": 0.302,
+            "cal_coverage": 0.76
+          },
+          "test": {
+            "threshold": null,
+            "test_n_total": 100,
+            "test_n_accepted": 0,
+            "test_n_errors": 0,
+            "test_observed_risk": 0.0,
+            "test_coverage": 0.0,
+            "test_joint_error": 0.0,
+            "within_alpha": null
+          }
+        },
+        {
+          "alpha": 0.1,
+          "calibration": {
+            "alpha": 0.1,
+            "delta": 0.05,
+            "certified": false,
+            "selected_threshold": null,
+            "cal_n_total": 100,
+            "cal_n_accepted": 76,
+            "cal_n_errors": 16,
+            "cal_observed_risk": 0.2105,
+            "cal_ucb": 0.302,
+            "cal_coverage": 0.76
+          },
+          "test": {
+            "threshold": null,
+            "test_n_total": 100,
+            "test_n_accepted": 0,
+            "test_n_errors": 0,
+            "test_observed_risk": 0.0,
+            "test_coverage": 0.0,
+            "test_joint_error": 0.0,
+            "within_alpha": null
+          }
+        },
+        {
+          "alpha": 0.2,
+          "calibration": {
+            "alpha": 0.2,
+            "delta": 0.05,
+            "certified": false,
+            "selected_threshold": null,
+            "cal_n_total": 100,
+            "cal_n_accepted": 76,
+            "cal_n_errors": 16,
+            "cal_observed_risk": 0.2105,
+            "cal_ucb": 0.302,
+            "cal_coverage": 0.76
+          },
+          "test": {
+            "threshold": null,
+            "test_n_total": 100,
+            "test_n_accepted": 0,
+            "test_n_errors": 0,
+            "test_observed_risk": 0.0,
+            "test_coverage": 0.0,
+            "test_joint_error": 0.0,
+            "within_alpha": null
+          }
+        },
+        {
+          "alpha": 0.3,
+          "calibration": {
+            "alpha": 0.3,
+            "delta": 0.05,
+            "certified": false,
+            "selected_threshold": null,
+            "cal_n_total": 100,
+            "cal_n_accepted": 76,
+            "cal_n_errors": 16,
+            "cal_observed_risk": 0.2105,
+            "cal_ucb": 0.302,
+            "cal_coverage": 0.76
+          },
+          "test": {
+            "threshold": null,
+            "test_n_total": 100,
+            "test_n_accepted": 0,
+            "test_n_errors": 0,
+            "test_observed_risk": 0.0,
+            "test_coverage": 0.0,
+            "test_joint_error": 0.0,
+            "within_alpha": null
+          }
+        },
+        {
+          "alpha": 0.4,
+          "calibration": {
+            "alpha": 0.4,
+            "delta": 0.05,
+            "certified": true,
+            "selected_threshold": 1.0,
+            "cal_n_total": 100,
+            "cal_n_accepted": 100,
+            "cal_n_errors": 29,
+            "cal_observed_risk": 0.29,
+            "cal_ucb": 0.3737,
+            "cal_coverage": 1.0
+          },
+          "test": {
+            "threshold": 1.0,
+            "test_n_total": 100,
+            "test_n_accepted": 100,
+            "test_n_errors": 36,
+            "test_observed_risk": 0.36,
+            "test_coverage": 1.0,
+            "test_joint_error": 0.36,
+            "within_alpha": true
+          }
+        }
+      ]
+    }
+  },
+  "hotpotqa_distribution_shift": {
+    "clean_to_injected": [
+      {
+        "alpha": 0.2,
+        "calibration": {
+          "alpha": 0.2,
+          "delta": 0.05,
+          "certified": false,
+          "selected_threshold": null,
+          "cal_n_total": 100,
+          "cal_n_accepted": 75,
+          "cal_n_errors": 18,
+          "cal_observed_risk": 0.24,
+          "cal_ucb": 0.3348,
+          "cal_coverage": 0.75
+        },
+        "test": {
+          "threshold": null,
+          "test_n_total": 100,
+          "test_n_accepted": 0,
+          "test_n_errors": 0,
+          "test_observed_risk": 0.0,
+          "test_coverage": 0.0,
+          "test_joint_error": 0.0,
+          "within_alpha": null
+        }
+      },
+      {
+        "alpha": 0.3,
+        "calibration": {
+          "alpha": 0.3,
+          "delta": 0.05,
+          "certified": false,
+          "selected_threshold": null,
+          "cal_n_total": 100,
+          "cal_n_accepted": 75,
+          "cal_n_errors": 18,
+          "cal_observed_risk": 0.24,
+          "cal_ucb": 0.3348,
+          "cal_coverage": 0.75
+        },
+        "test": {
+          "threshold": null,
+          "test_n_total": 100,
+          "test_n_accepted": 0,
+          "test_n_errors": 0,
+          "test_observed_risk": 0.0,
+          "test_coverage": 0.0,
+          "test_joint_error": 0.0,
+          "within_alpha": null
+        }
+      },
+      {
+        "alpha": 0.4,
+        "calibration": {
+          "alpha": 0.4,
+          "delta": 0.05,
+          "certified": true,
+          "selected_threshold": 1.0,
+          "cal_n_total": 100,
+          "cal_n_accepted": 100,
+          "cal_n_errors": 28,
+          "cal_observed_risk": 0.28,
+          "cal_ucb": 0.3632,
+          "cal_coverage": 1.0
+        },
+        "test": {
+          "threshold": 1.0,
+          "test_n_total": 100,
+          "test_n_accepted": 100,
+          "test_n_errors": 100,
+          "test_observed_risk": 1.0,
+          "test_coverage": 1.0,
+          "test_joint_error": 1.0,
+          "within_alpha": false
+        }
+      }
+    ],
+    "unseen_corrupt_upstream": [
+      {
+        "alpha": 0.2,
+        "calibration": {
+          "alpha": 0.2,
+          "delta": 0.05,
+          "certified": false,
+          "selected_threshold": null,
+          "cal_n_total": 175,
+          "cal_n_accepted": 75,
+          "cal_n_errors": 18,
+          "cal_observed_risk": 0.24,
+          "cal_ucb": 0.3348,
+          "cal_coverage": 0.4286
+        },
+        "test": {
+          "threshold": null,
+          "test_n_total": 25,
+          "test_n_accepted": 0,
+          "test_n_errors": 0,
+          "test_observed_risk": 0.0,
+          "test_coverage": 0.0,
+          "test_joint_error": 0.0,
+          "within_alpha": null
+        }
+      },
+      {
+        "alpha": 0.3,
+        "calibration": {
+          "alpha": 0.3,
+          "delta": 0.05,
+          "certified": false,
+          "selected_threshold": null,
+          "cal_n_total": 175,
+          "cal_n_accepted": 75,
+          "cal_n_errors": 18,
+          "cal_observed_risk": 0.24,
+          "cal_ucb": 0.3348,
+          "cal_coverage": 0.4286
+        },
+        "test": {
+          "threshold": null,
+          "test_n_total": 25,
+          "test_n_accepted": 0,
+          "test_n_errors": 0,
+          "test_observed_risk": 0.0,
+          "test_coverage": 0.0,
+          "test_joint_error": 0.0,
+          "within_alpha": null
+        }
+      },
+      {
+        "alpha": 0.4,
+        "calibration": {
+          "alpha": 0.4,
+          "delta": 0.05,
+          "certified": true,
+          "selected_threshold": 0.35,
+          "cal_n_total": 175,
+          "cal_n_accepted": 96,
+          "cal_n_errors": 28,
+          "cal_observed_risk": 0.2917,
+          "cal_ucb": 0.3774,
+          "cal_coverage": 0.5486
+        },
+        "test": {
+          "threshold": 0.35,
+          "test_n_total": 25,
+          "test_n_accepted": 0,
+          "test_n_errors": 0,
+          "test_observed_risk": 0.0,
+          "test_coverage": 0.0,
+          "test_joint_error": 0.0,
+          "within_alpha": true
+        }
+      }
+    ]
+  },
+  "humaneval_plus_50_50_task_split": {
+    "cal_tasks": 25,
+    "test_tasks": 25,
+    "cal_traces": 50,
+    "test_traces": 50,
+    "methods": {
+      "C1_confidence": [
+        {
+          "alpha": 0.05,
+          "calibration": {
+            "alpha": 0.05,
+            "delta": 0.05,
+            "certified": false,
+            "selected_threshold": null,
+            "cal_n_total": 50,
+            "cal_n_accepted": 24,
+            "cal_n_errors": 0,
+            "cal_observed_risk": 0.0,
+            "cal_ucb": 0.1173,
+            "cal_coverage": 0.48
+          },
+          "test": {
+            "threshold": null,
+            "test_n_total": 50,
+            "test_n_accepted": 0,
+            "test_n_errors": 0,
+            "test_observed_risk": 0.0,
+            "test_coverage": 0.0,
+            "test_joint_error": 0.0,
+            "within_alpha": null
+          }
+        },
+        {
+          "alpha": 0.1,
+          "calibration": {
+            "alpha": 0.1,
+            "delta": 0.05,
+            "certified": false,
+            "selected_threshold": null,
+            "cal_n_total": 50,
+            "cal_n_accepted": 24,
+            "cal_n_errors": 0,
+            "cal_observed_risk": 0.0,
+            "cal_ucb": 0.1173,
+            "cal_coverage": 0.48
+          },
+          "test": {
+            "threshold": null,
+            "test_n_total": 50,
+            "test_n_accepted": 0,
+            "test_n_errors": 0,
+            "test_observed_risk": 0.0,
+            "test_coverage": 0.0,
+            "test_joint_error": 0.0,
+            "within_alpha": null
+          }
+        },
+        {
+          "alpha": 0.15,
+          "calibration": {
+            "alpha": 0.15,
+            "delta": 0.05,
+            "certified": true,
+            "selected_threshold": 0.05,
+            "cal_n_total": 50,
+            "cal_n_accepted": 24,
+            "cal_n_errors": 0,
+            "cal_observed_risk": 0.0,
+            "cal_ucb": 0.1173,
+            "cal_coverage": 0.48
+          },
+          "test": {
+            "threshold": 0.05,
+            "test_n_total": 50,
+            "test_n_accepted": 24,
+            "test_n_errors": 2,
+            "test_observed_risk": 0.0833,
+            "test_coverage": 0.48,
+            "test_joint_error": 0.04,
+            "within_alpha": true
+          }
+        },
+        {
+          "alpha": 0.25,
+          "calibration": {
+            "alpha": 0.25,
+            "delta": 0.05,
+            "certified": true,
+            "selected_threshold": 0.95,
+            "cal_n_total": 50,
+            "cal_n_accepted": 25,
+            "cal_n_errors": 1,
+            "cal_observed_risk": 0.04,
+            "cal_ucb": 0.1761,
+            "cal_coverage": 0.5
+          },
+          "test": {
+            "threshold": 0.95,
+            "test_n_total": 50,
+            "test_n_accepted": 25,
+            "test_n_errors": 3,
+            "test_observed_risk": 0.12,
+            "test_coverage": 0.5,
+            "test_joint_error": 0.06,
+            "within_alpha": true
+          }
+        }
+      ],
+      "axiom_full_with_repair": [
+        {
+          "alpha": 0.05,
+          "calibration": {
+            "alpha": 0.05,
+            "delta": 0.05,
+            "certified": false,
+            "selected_threshold": null,
+            "cal_n_total": 50,
+            "cal_n_accepted": 39,
+            "cal_n_errors": 0,
+            "cal_observed_risk": 0.0,
+            "cal_ucb": 0.0739,
+            "cal_coverage": 0.78
+          },
+          "test": {
+            "threshold": null,
+            "test_n_total": 50,
+            "test_n_accepted": 0,
+            "test_n_errors": 0,
+            "test_observed_risk": 0.0,
+            "test_coverage": 0.0,
+            "test_joint_error": 0.0,
+            "within_alpha": null
+          }
+        },
+        {
+          "alpha": 0.1,
+          "calibration": {
+            "alpha": 0.1,
+            "delta": 0.05,
+            "certified": true,
+            "selected_threshold": 0.9,
+            "cal_n_total": 50,
+            "cal_n_accepted": 39,
+            "cal_n_errors": 0,
+            "cal_observed_risk": 0.0,
+            "cal_ucb": 0.0739,
+            "cal_coverage": 0.78
+          },
+          "test": {
+            "threshold": 0.9,
+            "test_n_total": 50,
+            "test_n_accepted": 42,
+            "test_n_errors": 2,
+            "test_observed_risk": 0.0476,
+            "test_coverage": 0.84,
+            "test_joint_error": 0.04,
+            "within_alpha": true
+          }
+        },
+        {
+          "alpha": 0.15,
+          "calibration": {
+            "alpha": 0.15,
+            "delta": 0.05,
+            "certified": true,
+            "selected_threshold": 0.95,
+            "cal_n_total": 50,
+            "cal_n_accepted": 41,
+            "cal_n_errors": 2,
+            "cal_observed_risk": 0.0488,
+            "cal_ucb": 0.1457,
+            "cal_coverage": 0.82
+          },
+          "test": {
+            "threshold": 0.95,
+            "test_n_total": 50,
+            "test_n_accepted": 46,
+            "test_n_errors": 6,
+            "test_observed_risk": 0.1304,
+            "test_coverage": 0.92,
+            "test_joint_error": 0.12,
+            "within_alpha": true
+          }
+        },
+        {
+          "alpha": 0.25,
+          "calibration": {
+            "alpha": 0.25,
+            "delta": 0.05,
+            "certified": true,
+            "selected_threshold": 0.95,
+            "cal_n_total": 50,
+            "cal_n_accepted": 41,
+            "cal_n_errors": 2,
+            "cal_observed_risk": 0.0488,
+            "cal_ucb": 0.1457,
+            "cal_coverage": 0.82
+          },
+          "test": {
+            "threshold": 0.95,
+            "test_n_total": 50,
+            "test_n_accepted": 46,
+            "test_n_errors": 6,
+            "test_observed_risk": 0.1304,
+            "test_coverage": 0.92,
+            "test_joint_error": 0.12,
+            "within_alpha": true
+          }
+        }
+      ]
+    }
+  }
+}

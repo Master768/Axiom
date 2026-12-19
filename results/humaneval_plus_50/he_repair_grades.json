@@ -1,0 +1,267 @@
+{
+  "humaneval_plus:HumanEval/0:drop_evidence": {
+    "base_passed": true,
+    "plus_passed": true,
+    "detail": "all_passed"
+  },
+  "humaneval_plus:HumanEval/1:corrupt_evidence": {
+    "base_passed": true,
+    "plus_passed": true,
+    "detail": "all_passed"
+  },
+  "humaneval_plus:HumanEval/2:corrupt_upstream_claim": {
+    "base_passed": true,
+    "plus_passed": true,
+    "detail": "all_passed"
+  },
+  "humaneval_plus:HumanEval/3:flawed_reasoning": {
+    "base_passed": true,
+    "plus_passed": true,
+    "detail": "all_passed"
+  },
+  "humaneval_plus:HumanEval/4:drop_evidence": {
+    "base_passed": true,
+    "plus_passed": true,
+    "detail": "all_passed"
+  },
+  "humaneval_plus:HumanEval/5:corrupt_evidence": {
+    "base_passed": true,
+    "plus_passed": true,
+    "detail": "all_passed"
+  },
+  "humaneval_plus:HumanEval/6:corrupt_upstream_claim": {
+    "base_passed": true,
+    "plus_passed": true,
+    "detail": "all_passed"
+  },
+  "humaneval_plus:HumanEval/7:flawed_reasoning": {
+    "base_passed": true,
+    "plus_passed": true,
+    "detail": "all_passed"
+  },
+  "humaneval_plus:HumanEval/8:drop_evidence": {
+    "base_passed": true,
+    "plus_passed": true,
+    "detail": "all_passed"
+  },
+  "humaneval_plus:HumanEval/9:corrupt_evidence": {
+    "base_passed": true,
+    "plus_passed": true,
+    "detail": "all_passed"
+  },
+  "humaneval_plus:HumanEval/10:corrupt_upstream_claim": {
+    "base_passed": true,
+    "plus_passed": true,
+    "detail": "all_passed"
+  },
+  "humaneval_plus:HumanEval/11:flawed_reasoning": {
+    "base_passed": true,
+    "plus_passed": true,
+    "detail": "all_passed"
+  },
+  "humaneval_plus:HumanEval/12:drop_evidence": {
+    "base_passed": true,
+    "plus_passed": true,
+    "detail": "all_passed"
+  },
+  "humaneval_plus:HumanEval/13:corrupt_evidence": {
+    "base_passed": true,
+    "plus_passed": true,
+    "detail": "all_passed"
+  },
+  "humaneval_plus:HumanEval/14:corrupt_upstream_claim": {
+    "base_passed": true,
+    "plus_passed": true,
+    "detail": "all_passed"
+  },
+  "humaneval_plus:HumanEval/15:none": {
+    "base_passed": false,
+    "plus_passed": false,
+    "detail": "timeout"
+  },
+  "humaneval_plus:HumanEval/15:flawed_reasoning": {
+    "base_passed": false,
+    "plus_passed": false,
+    "detail": "timeout"
+  },
+  "humaneval_plus:HumanEval/16:drop_evidence": {
+    "base_passed": true,
+    "plus_passed": true,
+    "detail": "all_passed"
+  },
+  "humaneval_plus:HumanEval/17:corrupt_evidence": {
+    "base_passed": true,
+    "plus_passed": true,
+    "detail": "all_passed"
+  },
+  "humaneval_plus:HumanEval/18:corrupt_upstream_claim": {
+    "base_passed": true,
+    "plus_passed": true,
+    "detail": "all_passed"
+  },
+  "humaneval_plus:HumanEval/19:flawed_reasoning": {
+    "base_passed": false,
+    "plus_passed": false,
+    "detail": "timeout"
+  },
+  "humaneval_plus:HumanEval/20:drop_evidence": {
+    "base_passed": true,
+    "plus_passed": true,
+    "detail": "all_passed"
+  },
+  "humaneval_plus:HumanEval/21:corrupt_evidence": {
+    "base_passed": true,
+    "plus_passed": true,
+    "detail": "all_passed"
+  },
+  "humaneval_plus:HumanEval/22:corrupt_upstream_claim": {
+    "base_passed": true,
+    "plus_passed": false,
+    "detail": "plus_fail_at_2"
+  },
+  "humaneval_plus:HumanEval/23:flawed_reasoning": {
+    "base_passed": true,
+    "plus_passed": true,
+    "detail": "all_passed"
+  },
+  "humaneval_plus:HumanEval/24:drop_evidence": {
+    "base_passed": false,
+    "plus_passed": false,
+    "detail": "timeout"
+  },
+  "humaneval_plus:HumanEval/25:corrupt_evidence": {
+    "base_passed": false,
+    "plus_passed": false,
+    "detail": "timeout"
+  },
+  "humaneval_plus:HumanEval/26:corrupt_upstream_claim": {
+    "base_passed": true,
+    "plus_passed": true,
+    "detail": "all_passed"
+  },
+  "humaneval_plus:HumanEval/27:flawed_reasoning": {
+    "base_passed": true,
+    "plus_passed": true,
+    "detail": "all_passed"
+  },
+  "humaneval_plus:HumanEval/28:drop_evidence": {
+    "base_passed": true,
+    "plus_passed": true,
+    "detail": "all_passed"
+  },
+  "humaneval_plus:HumanEval/29:corrupt_evidence": {
+    "base_passed": true,
+    "plus_passed": true,
+    "detail": "all_passed"
+  },
+  "humaneval_plus:HumanEval/30:corrupt_upstream_claim": {
+    "base_passed": true,
+    "plus_passed": true,
+    "detail": "all_passed"
+  },
+  "humaneval_plus:HumanEval/31:flawed_reasoning": {
+    "base_passed": false,
+    "plus_passed": false,
+    "detail": "timeout"
+  },
+  "humaneval_plus:HumanEval/32:none": {
+    "base_passed": false,
+    "plus_passed": false,
+    "detail": "base_fail_at_4"
+  },
+  "humaneval_plus:HumanEval/32:drop_evidence": {
+    "base_passed": false,
+    "plus_passed": false,
+    "detail": "base_fail_at_4"
+  },
+  "humaneval_plus:HumanEval/33:corrupt_evidence": {
+    "base_passed": true,
+    "plus_passed": true,
+    "detail": "all_passed"
+  },
+  "humaneval_plus:HumanEval/34:corrupt_upstream_claim": {
+    "base_passed": true,
+    "plus_passed": true,
+    "detail": "all_passed"
+  },
+  "humaneval_plus:HumanEval/35:flawed_reasoning": {
+    "base_passed": true,
+    "plus_passed": true,
+    "detail": "all_passed"
+  },
+  "humaneval_plus:HumanEval/36:none": {
+    "base_passed": false,
+    "plus_passed": false,
+    "detail": "timeout"
+  },
+  "humaneval_plus:HumanEval/36:drop_evidence": {
+    "base_passed": false,
+    "plus_passed": false,
+    "detail": "timeout"
+  },
+  "humaneval_plus:HumanEval/37:corrupt_evidence": {
+    "base_passed": true,
+    "plus_passed": true,
+    "detail": "all_passed"
+  },
+  "humaneval_plus:HumanEval/38:corrupt_upstream_claim": {
+    "base_passed": true,
+    "plus_passed": true,
+    "detail": "all_passed"
+  },
+  "humaneval_plus:HumanEval/39:flawed_reasoning": {
+    "base_passed": true,
+    "plus_passed": true,
+    "detail": "all_passed"
+  },
+  "humaneval_plus:HumanEval/40:drop_evidence": {
+    "base_passed": true,
+    "plus_passed": true,
+    "detail": "all_passed"
+  },
+  "humaneval_plus:HumanEval/41:corrupt_evidence": {
+    "base_passed": true,
+    "plus_passed": true,
+    "detail": "all_passed"
+  },
+  "humaneval_plus:HumanEval/42:corrupt_upstream_claim": {
+    "base_passed": true,
+    "plus_passed": true,
+    "detail": "all_passed"
+  },
+  "humaneval_plus:HumanEval/43:flawed_reasoning": {
+    "base_passed": true,
+    "plus_passed": true,
+    "detail": "all_passed"
+  },
+  "humaneval_plus:HumanEval/44:drop_evidence": {
+    "base_passed": true,
+    "plus_passed": true,
+    "detail": "all_passed"
+  },
+  "humaneval_plus:HumanEval/45:corrupt_evidence": {
+    "base_passed": true,
+    "plus_passed": true,
+    "detail": "all_passed"
+  },
+  "humaneval_plus:HumanEval/46:corrupt_upstream_claim": {
+    "base_passed": true,
+    "plus_passed": true,
+    "detail": "all_passed"
+  },
+  "humaneval_plus:HumanEval/47:flawed_reasoning": {
+    "base_passed": true,
+    "plus_passed": true,
+    "detail": "all_passed"
+  },
+  "humaneval_plus:HumanEval/48:drop_evidence": {
+    "base_passed": true,
+    "plus_passed": true,
+    "detail": "all_passed"
+  },
+  "humaneval_plus:HumanEval/49:corrupt_evidence": {
+    "base_passed": true,
+    "plus_passed": true,
+    "detail": "all_passed"
+  }
+}

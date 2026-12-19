@@ -1,0 +1,186 @@
+{
+  "natural_100": {
+    "em_errors": 28,
+    "f1_0_5_errors": 10,
+    "partial_span_recovered_count": 18,
+    "mean_agent_b_token_f1": 0.8662,
+    "recovered_examples": [
+      {
+        "task_id": "5a8e3ea95542995a26add48d",
+        "pred": "New York City",
+        "gold": "Greenwich Village, New York City",
+        "token_f1": 0.75
+      },
+      {
+        "task_id": "5a87ab905542996e4f3088c1",
+        "pred": "3,677",
+        "gold": "3,677 seated",
+        "token_f1": 0.8
+      },
+      {
+        "task_id": "5ab6d09255429954757d337d",
+        "pred": "1986 to 2013",
+        "gold": "from 1986 to 2013",
+        "token_f1": 0.8571
+      },
+      {
+        "task_id": "5ab3e45655429976abd1bcd4",
+        "pred": "North Atlantic Conference",
+        "gold": "the North Atlantic Conference",
+        "token_f1": 0.8571
+      },
+      {
+        "task_id": "5ae0d4c9554299603e418468",
+        "pred": "1969 to 1974",
+        "gold": "1969 until 1974",
+        "token_f1": 0.6667
+      },
+      {
+        "task_id": "5a8133725542995ce29dcbdb",
+        "pred": "Robert Erskine Childers",
+        "gold": "Robert Erskine Childers DSC",
+        "token_f1": 0.8571
+      },
+      {
+        "task_id": "5ae22b8d554299234fd0440f",
+        "pred": "IFFHS World's Best Goalkeeper",
+        "gold": "World's Best Goalkeeper",
+        "token_f1": 0.8889
+      },
+      {
+        "task_id": "5a722b8655429971e9dc9329",
+        "pred": "Lee Hazlewood",
+        "gold": "Barton Lee Hazlewood",
+        "token_f1": 0.8
+      },
+      {
+        "task_id": "5ae4a3265542995ad6573de5",
+        "pred": "Fujioka, Gunma, Japan",
+        "gold": "Fujioka, Gunma",
+        "token_f1": 0.8
+      },
+      {
+        "task_id": "5a74106b55429979e288289e",
+        "pred": "Mumbai, Maharashtra",
+        "gold": "Mumbai",
+        "token_f1": 0.6667
+      },
+      {
+        "task_id": "5a8a43eb5542996c9b8d5e82",
+        "pred": "Marion",
+        "gold": "Marion, South Australia",
+        "token_f1": 0.5
+      },
+      {
+        "task_id": "5a7be2595542997c3ec972ac",
+        "pred": "Virginia Woolf",
+        "gold": "Adeline Virginia Woolf",
+        "token_f1": 0.8
+      },
+      {
+        "task_id": "5a8f4c8d554299458435d5a3",
+        "pred": "more than 70",
+        "gold": "more than 70 countries",
+        "token_f1": 0.8571
+      },
+      {
+        "task_id": "5ae1f4cb554299234fd0436d",
+        "pred": "276,170",
+        "gold": "276,170 inhabitants",
+        "token_f1": 0.8
+      },
+      {
+        "task_id": "5a86ebac55429960ec39b6d6",
+        "pred": "Mondelez International",
+        "gold": "Mondelez International, Inc.",
+        "token_f1": 0.8
+      },
+      {
+        "task_id": "5aba749055429901930fa7d8",
+        "pred": "film director",
+        "gold": "director",
+        "token_f1": 0.6667
+      },
+      {
+        "task_id": "5a8e0a005542995085b373a1",
+        "pred": "IT products",
+        "gold": "IT products and services",
+        "token_f1": 0.6667
+      },
+      {
+        "task_id": "5ac1b8ee5542994d76dccedc",
+        "pred": "Lev Yilmaz",
+        "gold": "Levni Yilmaz",
+        "token_f1": 0.5
+      }
+    ]
+  },
+  "study1_auroc_em_vs_f1": {
+    "C0": {
+      "auroc_em": 0.5915,
+      "auroc_f1_0_5": 0.6198
+    },
+    "C1": {
+      "auroc_em": 0.6015,
+      "auroc_f1_0_5": 0.6334
+    },
+    "C2": {
+      "auroc_em": 0.8105,
+      "auroc_f1_0_5": 0.8618
+    },
+    "C3": {
+      "auroc_em": 0.8937,
+      "auroc_f1_0_5": 0.9579
+    }
+  },
+  "study5_cross_vendor_50_f1": [
+    {
+      "condition": "V1_self_flash",
+      "mean_token_f1": 0.7324,
+      "verifier_err_f1_0_5": 0.2,
+      "R_v_f1_0_5": 0.1522,
+      "fixed_f1": "0/10",
+      "phi_f1_0_5": 1.0
+    },
+    {
+      "condition": "V2_blind_flash",
+      "mean_token_f1": 0.7324,
+      "verifier_err_f1_0_5": 0.2,
+      "R_v_f1_0_5": 0.1556,
+      "fixed_f1": "0/10",
+      "phi_f1_0_5": 1.0
+    },
+    {
+      "condition": "V3_blind_pro",
+      "mean_token_f1": 0.7661,
+      "verifier_err_f1_0_5": 0.18,
+      "R_v_f1_0_5": 0.0976,
+      "fixed_f1": "3/10",
+      "phi_f1_0_5": 0.6768
+    },
+    {
+      "condition": "V4_blind_flash_lite",
+      "mean_token_f1": 0.3759,
+      "verifier_err_f1_0_5": 0.6,
+      "R_v_f1_0_5": 0.6,
+      "fixed_f1": "3/10",
+      "phi_f1_0_5": 0.1021
+    },
+    {
+      "condition": "V6_blind_gpt_oss_120b",
+      "mean_token_f1": 0.72,
+      "verifier_err_f1_0_5": 0.2,
+      "R_v_f1_0_5": 0.1837,
+      "fixed_f1": "2/10",
+      "phi_f1_0_5": 0.75
+    },
+    {
+      "condition": "V7_blind_qwen3_8_27b",
+      "mean_token_f1": 0.696,
+      "verifier_err_f1_0_5": 0.26,
+      "R_v_f1_0_5": 0.2449,
+      "fixed_f1": "2/10",
+      "phi_f1_0_5": 0.6155
+    }
+  ]
+}

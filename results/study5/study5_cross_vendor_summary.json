@@ -1,0 +1,94 @@
+{
+  "stratified_50_cross_vendor": [
+    {
+      "condition": "V1_self_flash",
+      "vendor_family": "Google (same, anchored)",
+      "n_tasks": 50,
+      "agent_b_error_rate": 0.56,
+      "verifier_error_rate": 0.56,
+      "pass_rate": 0.92,
+      "R_v_wrong_given_pass": 0.5435,
+      "false_approval_rate": 0.8929,
+      "errors_fixed": 0,
+      "both_wrong": 28,
+      "phi_corr": 1.0
+    },
+    {
+      "condition": "V2_blind_flash",
+      "vendor_family": "Google (same, blind)",
+      "n_tasks": 50,
+      "agent_b_error_rate": 0.56,
+      "verifier_error_rate": 0.56,
+      "pass_rate": 0.9,
+      "R_v_wrong_given_pass": 0.5556,
+      "false_approval_rate": 0.8929,
+      "errors_fixed": 0,
+      "both_wrong": 28,
+      "phi_corr": 1.0
+    },
+    {
+      "condition": "V3_blind_pro",
+      "vendor_family": "Google (stronger tier)",
+      "n_tasks": 50,
+      "agent_b_error_rate": 0.56,
+      "verifier_error_rate": 0.5,
+      "pass_rate": 0.82,
+      "R_v_wrong_given_pass": 0.439,
+      "false_approval_rate": 0.7143,
+      "errors_fixed": 3,
+      "both_wrong": 25,
+      "phi_corr": 0.8864
+    },
+    {
+      "condition": "V4_blind_flash_lite",
+      "vendor_family": "Google (lighter tier)",
+      "n_tasks": 50,
+      "agent_b_error_rate": 0.56,
+      "verifier_error_rate": 0.76,
+      "pass_rate": 1.0,
+      "R_v_wrong_given_pass": 0.76,
+      "false_approval_rate": 1.0,
+      "errors_fixed": 2,
+      "both_wrong": 26,
+      "phi_corr": 0.4453
+    },
+    {
+      "condition": "V6_blind_gpt_oss_120b",
+      "vendor_family": "OpenAI open-weights (Groq)",
+      "n_tasks": 50,
+      "agent_b_error_rate": 0.56,
+      "verifier_error_rate": 0.56,
+      "pass_rate": 0.98,
+      "R_v_wrong_given_pass": 0.551,
+      "false_approval_rate": 0.9643,
+      "errors_fixed": 3,
+      "both_wrong": 25,
+      "phi_corr": 0.7565
+    },
+    {
+      "condition": "V7_blind_qwen3_8_27b",
+      "vendor_family": "Alibaba Qwen (Groq)",
+      "n_tasks": 50,
+      "agent_b_error_rate": 0.56,
+      "verifier_error_rate": 0.52,
+      "pass_rate": 0.98,
+      "R_v_wrong_given_pass": 0.5102,
+      "false_approval_rate": 0.9643,
+      "errors_fixed": 5,
+      "both_wrong": 23,
+      "phi_corr": 0.6807
+    }
+  ],
+  "consensus_ensemble": {
+    "condition": "V8_cross_vendor_2of3_consensus",
+    "members": [
+      "V3_blind_pro",
+      "V6_blind_gpt_oss_120b",
+      "V7_blind_qwen3_8_27b"
+    ],
+    "n_tasks": 50,
+    "pass_rate": 0.94,
+    "R_v_wrong_given_pass": 0.5106,
+    "false_approval_rate": 0.8929
+  }
+}

@@ -1,0 +1,430 @@
+\documentclass[conference,a4paper]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{url}
+\usepackage{xcolor}
+
+\renewcommand{\thetable}{\Roman{table}}
+
+\begin{document}
+
+\title{AXIOM: Provenance-Aware Epistemic Interoperability for Risk-Controlled Multi-Agent Delegation}
+
+\author{\IEEEauthorblockN{Ravindran\IEEEauthorrefmark{1}}
+\IEEEauthorblockA{\textit{Department of Mathematics} \\
+\textit{Vellore Institute of Technology}\\
+Chennai, India \\
+ravindran2025@vitstudent.ac.in}
+\thanks{\IEEEauthorrefmark{1}Corresponding author.}
+}
+
+\maketitle
+
+\begin{abstract}
+When large language model (LLM) agents pass work down a pipeline, the receiving agent rarely sees how well-supported an incoming answer is or which earlier step it depends on. A plain answer with a confidence score hides whether a mistake came from missing evidence, weak reasoning, a bad upstream claim, or an ambiguous prompt, so errors slip through unchecked. We present AXIOM, a lightweight middleware framework combining a six-field message contract with bounded receiver auditing and a three-action policy choosing among Accept, Verify, and Escalate. Using a frozen two-stage replay protocol across HotpotQA, HumanEval+, and AmbigQA, we run five empirical studies covering provenance detection, source-aware routing, exact Clopper--Pearson risk certification, cost-crossover against selective verification, and verifier independence across three model vendors. On HotpotQA, the full contract raises error-prediction AUROC from 0.6015 with confidence alone and 0.8105 with evidence to 0.8937 (0.9579 under Token-F1), cuts selective risk from 0.5975 to 0.2686, lowers human escalations by 65\%, and reduces end-to-end tokens by 30.7\% compared to checking every item. With test-driven repair on HumanEval+, AXIOM certifies 10\% selective risk at 84\% coverage (4.8\% actual test error). Cross-vendor verifiers reduce correlated error ($\phi$ down to 0.500 under Token-F1) yet remain overconfident without calibration.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Conformal risk control, epistemic uncertainty, multi-agent systems, provenance, selective prediction, uncertainty propagation.
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+Splitting a complex task across several specialized large language model (LLM) agents—one to gather context, another to reason, and another to write code or a final answer—makes prompts easier to manage. The catch is that handing off plain text strips away reliability cues. A downstream agent has no straightforward way to tell whether a neat-looking claim came from solid retrieved evidence or a shaky guess built on an earlier mistake~\cite{b1,b2}.
+
+Most agent pipelines pass task text and, occasionally, a self-reported confidence number. That single number hides four very different failure modes: missing evidence, faulty reasoning, inherited upstream errors, and underspecified user intent. Language models are often poorly calibrated when reporting their own certainty~\cite{b3,b4}, and those overconfident claims travel cleanly across agent boundaries~\cite{b5,b6}. Worse, each failure mode calls for a different fix. Missing facts can be retrieved, flawed reasoning can be checked by a tool or second pass, upstream errors need dependency tracing, and ambiguous instructions require asking a human.
+
+In this paper, we present \textbf{AXIOM} (Provenance-Aware Epistemic Interoperability for Risk-Controlled Multi-Agent Delegation) and report empirical findings from the first two studies of the project: \textbf{Study~1} (whether provenance and dependency fields improve error prediction over confidence and evidence) and \textbf{Study~2} (whether source-aware \textit{Accept}, \textit{Verify}, and \textit{Escalate} routing reduces risk and cost). Instead of assuming AXIOM wins everywhere, we test it head-to-head against confidence-only, evidence-only, and deterministic verifier-first baselines on both multi-hop question answering and executable code generation.
+
+This paper makes four concrete contributions at the current milestone:
+\begin{enumerate}
+    \item A compact six-field \textit{Epistemic Message Contract} implemented in Pydantic~v2, paired with bounded receiver checks and deterministic projection across four information levels ($C_0$--$C_3$).
+    \item A two-stage replay harness that freezes upstream outputs and failure injections once per task so every communication format is scored on the exact same underlying claims.
+    \item Controlled experiments on 100 HotpotQA tasks (200 traces) and 50 HumanEval+ tasks (100 Python-executed traces) showing a statistically significant AUROC gain on HotpotQA ($p < 0.0001$) alongside a clear boundary case on HumanEval+ where unit-test evidence saturates detection.
+    \item A cost-sensitive three-action policy evaluated under Track~A abstention, threshold sweeps, and human-cost sensitivity analyses.
+\end{enumerate}
+
+\section{Related Work}
+
+\subsection{Uncertainty Propagation and Multi-Agent Calibration}
+Several recent methods track how uncertainty accumulates across reasoning steps and agent graphs. Zhao~\textit{et al.}~\cite{b5} proposed SAUP, which aggregates single-step uncertainties along agent trajectories using Hidden Markov Model situational weights. PropUQ-MAS~\cite{b6} represents multi-agent execution as a directed communication graph and computes cascading node reliability in one training-free pass weighted by downstream adoption scores. UProp~\cite{b7} splits sequential uncertainty into internal and extrinsic mutual-information terms via token log-probabilities, while UMAS~\cite{b8} estimates system-level uncertainty from inter-agent influence credibility in debate and dynamic topologies. Huang~\textit{et al.}~\cite{b9} introduced counterfactual graph modeling (CAGE-Cal) to calibrate multi-agent outputs. These methods focus on scoring or calibrating uncertainty; AXIOM focuses on passing claim-level provenance and uncertainty causes so a receiver can pick between automated verification and human escalation.
+
+\subsection{Provenance and Agentic Telemetry}
+For distributed auditability, Souza~\textit{et al.}~\cite{b10} built PROV-AGENT on top of W3C~PROV and Model Context Protocol telemetry to record prompts, model calls, and data lineage across workflows. Recent surveys and taxonomies~\cite{b1,b2} also argue that single-model uncertainty metrics miss agentic failure modes such as tool errors and multi-step drift. AXIOM borrows the idea of explicit lineage, keeping a light claim-level pointer format inside the message envelope rather than an external telemetry log.
+
+\subsection{Selective Prediction, Deferral, and Debate Risks}
+Conformal risk control~\cite{b11} offers distribution-free finite-sample error bounds when calibration and test data are exchangeable. Building on learning-to-defer, Wang~\textit{et al.}~\cite{b12} studied budgeted act-or-defer routing for multi-agent deliberation using local $k$-nearest-neighbor bounds, and ConfAgents~\cite{b13} used conformal prediction sets to route between single-agent answers and multi-agent collaboration. Both formulate a two-way decision. In addition, Okawa~\cite{b14} showed that multi-agent LLM debates can undergo sharp phase transitions into biased consensus once agent conformity crosses a threshold, and that model diversity helps suppress those cascades. AXIOM uses these observations to separate machine-verifiable errors (\textit{Verify}) from user-intent ambiguity (\textit{Escalate}), while keeping verifier independence in scope for later studies.
+
+\section{Methodology}
+
+\subsection{Epistemic Message Contract}
+AXIOM sits as a thin middleware layer between agents. Rather than sending raw text alone, each agent emits a six-field Pydantic envelope $m_c$:
+\begin{enumerate}
+    \item \textbf{Claim:} A unique \texttt{claim\_id}, the claim text, and its type (\texttt{qa\_answer}, \texttt{code\_result}, or \texttt{intermediate\_fact}).
+    \item \textbf{Confidence:} Sender-reported score $q_c \in [0, 1]$, marked explicitly as an unverified self-report.
+    \item \textbf{Evidence:} Short references to retrieved passages, tool outputs, or unit-test runs, each carrying a boolean \texttt{verified} flag.
+    \item \textbf{Provenance:} The producing \texttt{agent\_id}, \texttt{model\_id}, execution method, and tool names.
+    \item \textbf{Dependencies:} Upstream \texttt{claim\_id} links and a \texttt{dependency\_status} flag (\texttt{none}, \texttt{inherited}, or fault state). Tracking dependencies per claim—rather than per agent—avoids throwing away valid claims simply because an agent erred on a different claim.
+    \item \textbf{Uncertainty:} A sender-proposed category (\texttt{missing\_evidence}, \texttt{reasoning\_uncertainty}, \texttt{inherited\_uncertainty}, \texttt{requirement\_ambiguity}, or \texttt{unclassified}) plus \texttt{verification\_status}.
+\end{enumerate}
+
+\subsection{Bounded Receiver Auditing}
+Trusting a sender's self-diagnosis blindly would create a circular check, while re-running every upstream step would erase the speed benefit of delegation. In AXIOM, the sender's uncertainty label is treated as a hint, not ground truth. The receiver inspects the evidence and dependency fields cheaply first and runs deeper diagnosis only when the outcome could flip its delegation decision. Leaving hard-to-diagnose cases as \texttt{unclassified} keeps the sender from guessing a wrong label.
+
+\subsection{Three-Action Delegation Policy and Cost Model}
+Given an incoming claim $c$, the receiver forms feature vector $x_c = [q_c, e_c, p_c, d_c, u_c, v_c]$ and estimates error probability $\hat{r}_c = P(\text{Wrong} \mid x_c)$. Operational cost combines inference tokens, verification calls, and human escalations under pre-set weights:
+\begin{equation}
+C_{\text{total}} = w_i C_{\text{inference}} + w_v C_{\text{verification}} + w_h C_{\text{human}}.
+\label{eq:cost}
+\end{equation}
+The policy picks an action $a^* \in \{A, V, E\}$ (\textit{Accept}, \textit{Verify}, \textit{Escalate}) that minimizes expected task loss plus intervention cost:
+\begin{equation}
+a^* = \arg\min_{a \in \{A, V, E\}} \left[ \mathbb{E}(L \mid x_c, a) + C(a) \right],
+\label{eq:policy}
+\end{equation}
+guarded by an acceptance ceiling $\tau$ (accept only if $\hat{r}_c \le \tau$). Here the uncertainty category directly shapes the expected benefit of \textit{Verify}: automated checks resolve \texttt{missing\_evidence}, \texttt{inherited\_uncertainty}, and \texttt{reasoning\_uncertainty} well, whereas \texttt{requirement\_ambiguity} cannot be resolved by re-reading passages and goes straight to \textit{Escalate}. When \textit{Verify} runs, the receiver accepts the verified result if post-verification risk satisfies $\hat{r}_{c,\text{post}} \le \tau$, and escalates otherwise.
+
+\subsection{Trajectory-Level Selective Risk Control}
+Study~3 freezes the delegation policy and risk scorer, then chooses the loosest acceptance threshold $\tau \in \{0.00, 0.05, \dots, 1.00\}$ via fixed-sequence testing (strict to loose) using the exact one-sided $(1-\delta)$ Clopper--Pearson upper confidence bound ($\delta = 0.05$) on accepted calibration trajectories~\cite{b11}. Candidate thresholds with fewer than $n_{\min}(\alpha,\delta)=\lceil \ln(\delta)/\ln(1-\alpha)\rceil$ accepted trajectories cannot reject $H_0\!:\!R_{\text{sel}}>\alpha$ even at zero errors, so skipping them preserves family-wise validity at level $\delta$. Whenever no threshold satisfies $\mathrm{UCB}(k, n_{\text{acc}}, \delta) \le \alpha$, the certifier abstains rather than issuing an invalid bound.
+
+\section{Experimental Setup}
+
+\subsection{Two-Stage Confounder-Free Replay Protocol}
+If an LLM generates fresh answers under $C_0$, $C_1$, $C_2$, and $C_3$, random sampling differences will mask the effect of the message format. As illustrated in Fig.~\ref{fig:arch}, we split Study~1 into two decoupled stages:
+\begin{itemize}
+    \item \textbf{Stage~1 (Trace Capture):} A two-hop pipeline (\textit{Agent~A} extracts evidence or plans code; \textit{Agent~B} produces the final answer) runs once per task with ground truth withheld, saving an immutable \texttt{FrozenTrace} JSONL record. Controlled failure variants are then created deterministically from those traces without leaking label strings into clean fields.
+    \item \textbf{Stage~2 (Isolated Replay):} Each trace is projected into $C_0$ (claim only), $C_1$ (+ confidence), $C_2$ (+ evidence), and $C_3$ (full six-field envelope). Each condition is shuffled with opaque item IDs and scored in its own isolated context so predictions for $C_0$ cannot see $C_3$.
+\end{itemize}
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[
+    node distance=0.42cm and 0.5cm,
+    box/.style={draw, rounded corners=2pt, align=center, font=\footnotesize, minimum height=0.62cm, inner sep=4pt, fill=gray!8},
+    act/.style={draw, rounded corners=2pt, align=center, font=\footnotesize, minimum height=0.52cm, inner sep=4pt, fill=white},
+    arr/.style={-{Stealth[length=2mm]}, semithick}
+]
+\node[box, text width=4.6cm] (s1) {Stage 1: Two-Hop Execution ($A \rightarrow B$)\\+ Controlled Failure Injection};
+\node[box, below=of s1, text width=4.6cm] (ft) {Immutable \texttt{FrozenTrace} Store (JSONL)};
+\node[box, below=of ft, text width=4.6cm] (pr) {Condition Projector ($C_0 \mid C_1 \mid C_2 \mid C_3$)};
+\node[box, below=of pr, text width=4.6cm] (rc) {Stage 2: Receiver Scorer ($\hat{r}_c$, Source)};
+\node[act, below left=0.52cm and -0.4cm of rc] (ac) {Accept};
+\node[act, below=0.52cm of rc] (vr) {Verify};
+\node[act, below right=0.52cm and -0.4cm of rc] (es) {Escalate};
+
+\draw[arr] (s1) -- (ft);
+\draw[arr] (ft) -- (pr);
+\draw[arr] (pr) -- (rc);
+\draw[arr] (rc) -- (ac);
+\draw[arr] (rc) -- (vr);
+\draw[arr] (rc) -- (es);
+\end{tikzpicture}
+\caption{Two-stage confounder-free replay and three-action delegation pipeline used in Study~1 and Study~2.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Benchmarks and Failure Injection}
+We test on two distinct task families:
+\begin{enumerate}
+    \item \textbf{HotpotQA~\cite{b15}:} Following a 20-task pilot (40 traces, error rate $0.675$), we evaluate 100 tasks from the \texttt{distractor} validation split, giving 200 frozen traces: 100 natural runs ($28$ natural errors) plus 100 controlled failures split evenly across \texttt{drop\_evidence}, \texttt{corrupt\_evidence}, \texttt{corrupt\_upstream\_claim}, and \texttt{flawed\_reasoning} (overall error rate $0.640$). All keyword markers such as explicit ``CORRUPTED'' tags were scrubbed so $C_0$--$C_2$ could not cheat via string matching. For Study~2 \textit{Verify}, an independent verifier re-reads the original task passages without seeing ground truth.
+    \item \textbf{HumanEval+~\cite{b16}:} We run 50 coding tasks (\texttt{HumanEval/0}--\texttt{49}), yielding 50 natural solutions plus 50 buggy mutated variants (100 traces). Each candidate is executed in an isolated Python subprocess against EvalPlus \texttt{base\_input} tests (reported in \texttt{evidence}) and up to 200 hidden \texttt{plus\_input} edge-case tests. Natural runs passed $47/50$ on \texttt{base\_input} and $46/50$ on \texttt{plus\_input}, exposing one silent edge-case bug (\texttt{HumanEval/22}) that passed all base checks. With the 50 mutated variants included, the real execution failure rate is $0.540$.
+\end{enumerate}
+
+\subsection{Baselines, Ablations, and Metrics}
+Study~1 reports AUROC, AUPRC, Brier score, 10-bin Expected Calibration Error (ECE), envelope token count, and 2,000-sample paired bootstrap 95\% confidence intervals. Study~2 compares five policies under Track~A (\textit{Escalate} = abstention): \texttt{fixed\_confidence} ($q_c \ge 0.85$), \texttt{calibrated\_confidence} ($\hat{r}_{c,C1} \le \tau$), \texttt{verifier\_first} ($B_4$), \texttt{axiom\_no\_source} ($A_3$ ablation ignoring uncertainty labels), and \texttt{axiom\_full}, plus a \texttt{verifier\_all} baseline that verifies 100\% of items. Default HotpotQA weights are $(w_i, w_v, w_h, L_{\text{wrong}}) = (0.001, 2.0, 10.0, 25.0)$, tested across $w_h \in \{5.0, 10.0, 20.0\}$ and $\tau \in \{0.05, 0.10, 0.15, 0.25\}$. On HumanEval+, local unit-test checks use $w_v = 0.5$ and zero verification LLM tokens. All core modules pass automated tests (\texttt{pytest}, $8/8$ passing).
+
+\section{Results and Discussion}
+
+\subsection{Study 1: Provenance and Dependency Value}
+Table~\ref{tab:s1} shows Study~1 results for both datasets. On HotpotQA ($n = 200$), adding sender confidence ($C_1$) barely shifts AUROC over bare answers ($0.6015$ vs. $0.5915$) and worsens Brier score ($0.4581$ vs. $0.4226$) and ECE ($0.4718$ vs. $0.4314$) because \textit{Agent~B} frequently reports high confidence on wrong answers. Including evidence ($C_2$) raises AUROC to $0.8105$, and the full AXIOM envelope ($C_3$) reaches \textbf{0.8937 AUROC}, \textbf{0.9348 AUPRC}, and \textbf{0.2136 Brier}. Paired bootstrap confirms significant gains for $C_3$ over both $C_1$ ($\Delta\text{AUROC} = +0.2925$, 95\% CI $[0.2176, 0.3668]$, $p = 0.0000$) and $C_2$ ($\Delta\text{AUROC} = +0.0829$, 95\% CI $[0.0443, 0.1275]$, $p = 0.0000$; $\Delta\text{Brier} = -0.1113$, 95\% CI $[-0.1427, -0.0804]$).
+
+\begin{table}[!t]
+\centering
+\caption{Study~1 Error-Prediction and Calibration Results ($C_0$--$C_3$)}
+\label{tab:s1}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Dataset & Cond. & AUROC & AUPRC & Brier $\downarrow$ & ECE $\downarrow$ & Tokens \\
+\midrule
+HotpotQA & $C_0$ & 0.5915 & 0.7465 & 0.4226 & 0.4314 & 26.6 \\
+($n=200$, & $C_1$ & 0.6015 & 0.7420 & 0.4581 & 0.4718 & 50.6 \\
+err$=0.64$) & $C_2$ & 0.8105 & 0.8783 & 0.3253 & 0.3868 & 181.4 \\
+ & \textbf{$C_3$} & \textbf{0.8937} & \textbf{0.9348} & \textbf{0.2136} & \textbf{0.2959} & 271.7 \\
+\midrule
+HumanEval+ & $C_0$ & 0.9805 & 0.9848 & 0.0367 & 0.0360 & 158.9 \\
+($n=100$, & $C_1$ & 0.9783 & 0.9830 & 0.0288 & 0.0310 & 182.8 \\
+err$=0.54$) & \textbf{$C_2$} & \textbf{1.0000} & \textbf{1.0000} & \textbf{0.0095} & \textbf{0.0300} & 219.8 \\
+ & $C_3$ & 1.0000 & 1.0000 & 0.0211 & 0.0437 & 311.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:modes} explains why $C_3$ outperforms $C_2$ on HotpotQA. When \textit{Agent~A}'s upstream claim is corrupted (\texttt{corrupt\_upstream\_claim}), $C_2$ sees coherent local text and predicts a mean error probability of only $0.0872$, even though all 25 cases are wrong. With dependency metadata, $C_3$ flags those cases at $0.5124$. Across the 100 injected traces, $C_3$ also identifies the injected uncertainty type $99\%$ of the time, compared to $30\%$ for $C_2$ and $12\%$ for $C_1$. On the 100 natural HotpotQA runs ($28$ errors, no injections), however, $C_3$ ($0.6066$ AUROC) and $C_2$ ($0.6223$ AUROC) perform similarly because silent unflagged errors leave metadata looking normal.
+
+\begin{table}[!t]
+\centering
+\caption{Mean Predicted $P(\text{Wrong})$ by Failure Mode on HotpotQA}
+\label{tab:modes}
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Failure Mode & $n$ & Err. & $C_0$ & $C_1$ & $C_2$ & $C_3$ \\
+\midrule
+Natural (\texttt{none}) & 100 & 0.28 & 0.1610 & 0.1293 & 0.0958 & 0.0971 \\
+Drop evidence & 25 & 1.00 & 0.1440 & 0.1136 & 0.4524 & 0.4680 \\
+Corrupt evidence & 25 & 1.00 & 0.1564 & 0.1572 & 0.5552 & \textbf{0.6704} \\
+Corrupt upstream & 25 & 1.00 & 0.1480 & 0.1148 & 0.0872 & \textbf{0.5124} \\
+Flawed reasoning & 25 & 1.00 & 0.5764 & 0.4668 & 0.5472 & \textbf{0.7588} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+HumanEval+ tells a very different story (Table~\ref{tab:s1}). Adding unit-test results in $C_2$ already hits $1.0000$ AUROC and $0.0095$ Brier, slightly better calibrated than $C_3$ ($0.0211$ Brier; $\Delta\text{AUROC} = 0.0000, p = 0.9375$). Even when restricted to the 50 un-mutated functions ($4$ bugs), AUROC moves from $0.7364$ ($C_0$) and $0.7065$ ($C_1$) to $1.0000$ under both $C_2$ and $C_3$. Because Python code and test outputs are directly inspectable, the extra provenance fields in $C_3$ add roughly 91 tokens without improving detection.
+
+\subsection{Study 2: Three-Action Delegation Policy}
+Table~\ref{tab:s2_hp} lists Study~2 Track~A results on HotpotQA ($\tau = 0.25$). The three confidence-driven baselines (\texttt{fixed\_confidence}, \texttt{calibrated\_confidence}, and \texttt{verifier\_first}) accept too many overconfident mistakes, leaving selective risk between $0.5372$ and $0.6333$. Using the full contract and source-aware routing, \texttt{axiom\_full} halves selective risk to \textbf{0.2686}, doubles end-to-end correctness over calibrated confidence (\textbf{0.640} vs. $0.320$), and records the lowest total loss plus cost (\textbf{8.4857}).
+
+Comparing \texttt{axiom\_full} with \texttt{axiom\_no\_source} isolates the benefit of knowing \textit{why} a claim is uncertain. At nearly identical selective risk ($0.2686$ vs. $0.2656$), hiding the uncertainty category pushes escalations from $0.125$ up to $0.360$, cuts coverage from $0.875$ to $0.640$, and raises operational cost from $2.6107$ to $4.3557$. Against \texttt{verifier\_all}, \texttt{axiom\_full} achieves the same selective risk ($0.2686$ vs. $0.2690$) while verifying half as often ($0.495$ vs. $1.000$) and spending less overall ($8.4857$ vs. $9.2000$). When human escalation is costly ($w_h = 20.0$), \texttt{axiom\_full} widens its advantage ($9.7357$ vs. $12.2057$ for \texttt{axiom\_no\_source}); when human review is cheap ($w_h = 5.0$), escalating aggressively favors \texttt{axiom\_no\_source} ($6.0827$ vs. $6.9497$).
+
+\begin{table}[!t]
+\centering
+\caption{Study~2 Track~A Delegation Comparison on HotpotQA ($n=200$, $\tau=0.25$)}
+\label{tab:s2_hp}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Policy & Cov. $\uparrow$ & Risk $\downarrow$ & E2E $\uparrow$ & Ver. & Esc. $\downarrow$ & Total $\downarrow$ \\
+\midrule
+\texttt{fixed\_confidence} & 0.900 & 0.6333 & 0.330 & 0.000 & 0.100 & 15.3006 \\
+\texttt{calibrated\_conf.} & 0.795 & 0.5975 & 0.320 & 0.000 & 0.205 & 13.9756 \\
+\texttt{verifier\_first} ($B_4$) & 0.940 & 0.5372 & 0.435 & 0.205 & 0.060 & 13.7266 \\
+\texttt{axiom\_no\_source} & 0.640 & \textbf{0.2656} & 0.470 & 0.220 & 0.360 & 8.6057 \\
+\textbf{\texttt{axiom\_full}} & 0.875 & 0.2686 & \textbf{0.640} & 0.495 & 0.125 & \textbf{8.4857} \\
+\texttt{verifier\_all} & 0.930 & 0.2690 & 0.680 & 1.000 & 0.070 & 9.2000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:s2_he} gives Study~2 results on HumanEval+ when \textit{Verify} runs \texttt{base\_input} unit tests only as a pass/fail gate. Every risk-aware policy cuts selective risk from $0.5400$ down to $0.0213$, letting through only one subtle edge-case failure (\texttt{HumanEval/22}). Without code repair, re-testing code that already looks bad adds test cost before escalating anyway, so \texttt{axiom\_no\_source} ($5.8863$) edges out \texttt{axiom\_full} ($6.0763$) and \texttt{verifier\_first} ($6.2328$).
+
+When we upgrade \textit{Verify} to trigger test-driven code repair on failing \texttt{base\_input} traces ($53$ attempted repairs, $43/53$ passing \texttt{base\_input} and $42/53$ passing hidden \texttt{plus\_input} tests, including an $O(\log_{10} n)$ digit-DP fix for \texttt{HumanEval/36} and scaled Horner bisection for \texttt{HumanEval/32}), the ranking reverses completely (Table~\ref{tab:s2_he_rep}). At $w_v = 2.0$, \texttt{axiom\_full} lifts coverage from $0.470$ to \textbf{0.810} ($+34$ points over \texttt{axiom\_no\_source}), lifts end-to-end correctness from $0.460$ to \textbf{0.790}, cuts operational cost by $45\%$ ($3.1313$ vs. $5.6563$), and achieves the lowest total loss plus cost overall (\textbf{3.6313} vs. $3.8153$ for \texttt{verifier\_first}).
+
+\begin{table}[!t]
+\centering
+\caption{Study~2 Track~A on HumanEval+ with Unit-Test Gating ($n=100$, $\tau=0.25$)}
+\label{tab:s2_he}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Policy & Cov. $\uparrow$ & Risk $\downarrow$ & E2E $\uparrow$ & Ver. & Esc. $\downarrow$ & Total $\downarrow$ \\
+\midrule
+\texttt{fixed\_confidence} & 1.000 & 0.5400 & 0.460 & 0.000 & 0.000 & 13.6828 \\
+\texttt{calibrated\_conf.} & 0.490 & 0.0612 & 0.460 & 0.000 & 0.510 & 6.0328 \\
+\texttt{verifier\_first} ($B_4$) & 0.470 & \textbf{0.0213} & 0.460 & 1.000 & 0.530 & 6.2328 \\
+\textbf{\texttt{axiom\_no\_source}} & 0.470 & \textbf{0.0213} & 0.460 & 0.050 & 0.530 & \textbf{5.8863} \\
+\texttt{axiom\_full} & 0.470 & \textbf{0.0213} & 0.460 & 0.430 & 0.530 & 6.0763 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!t]
+\centering
+\caption{Study~2 on HumanEval+ with Test-Driven Code Repair ($n=100$, $w_v=2.0$)}
+\label{tab:s2_he_rep}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Policy & Cov. $\uparrow$ & Risk $\downarrow$ & E2E $\uparrow$ & Ver. & Esc. $\downarrow$ & Total $\downarrow$ \\
+\midrule
+\texttt{fixed\_confidence} & 1.000 & 0.5400 & 0.460 & 0.000 & 0.000 & 13.6828 \\
+\texttt{calibrated\_conf.} & 0.490 & 0.0612 & 0.460 & 0.000 & 0.510 & 6.0328 \\
+\texttt{verifier\_first} ($B_4$) & \textbf{0.900} & \textbf{0.0222} & \textbf{0.880} & 1.000 & \textbf{0.100} & 3.8153 \\
+\texttt{axiom\_no\_source} & 0.470 & 0.0213 & 0.460 & 0.020 & 0.530 & 5.9063 \\
+\textbf{\texttt{axiom\_full}} & 0.810 & 0.0247 & 0.790 & 0.410 & 0.190 & \textbf{3.6313} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On a separate Track~B clarification check over 40 real AmbigQA validation questions ($20$ ambiguous, $20$ unambiguous), bare-question ambiguity detection reached $F_1 = 0.5714$ ($\text{TP}=12, \text{FP}=10, \text{FN}=8, \text{TN}=10$). Supplying the annotated disambiguated question raised accuracy on genuinely ambiguous queries from $0.200$ to $0.450$ while nudging unambiguous queries from $0.400$ down to $0.350$. Under perfect oracle clarification, \texttt{axiom\_track\_b} matched \texttt{always\_escalate}'s accuracy ($0.400$) with $45\%$ fewer escalations ($0.550$ vs. $1.000$; total loss plus cost $20.995$ vs. $25.000$); with a $30\%$ noisy oracle, \texttt{axiom\_track\_b} led on both accuracy ($0.325$ vs. $0.275$) and cost ($22.870$ vs. $28.125$).
+
+\subsection{Study 3: Trajectory-Level Risk Certification and Shift}
+At $\delta = 0.05$ with zero errors, exact Clopper--Pearson certification requires at least $299$, $59$, $29$, $19$, $14$, and $9$ accepted calibration trajectories for $\alpha \in \{0.01, 0.05, 0.10, 0.15, 0.20, 0.30\}$, respectively. We evaluate 50/50 task-level calibration/test splits on HotpotQA ($100/100$ traces) and HumanEval+ with test-driven repair ($50/50$ traces). Table~\ref{tab:s3} summarizes representative targets; full abstention curves are saved with our artifacts.
+
+On HotpotQA, \texttt{C1} (best calibration $\mathrm{UCB}=0.642$) and \texttt{C2} ($0.437$) abstain at every $\alpha \le 0.40$. By contrast, \texttt{C3} certifies $\alpha = 0.40$ at $\tau = 0.30$ (test risk $0.302 \le 0.40$, coverage $0.430$), and \texttt{axiom\_full} with Study~2 verification lowers the best calibration UCB to $0.302$ at $0.760$ coverage—missing $\alpha = 0.30$ by $0.002$—while certifying $\alpha = 0.40$ at test risk $0.360$. On HumanEval+ with repair, \texttt{axiom\_full} certifies $\alpha = 0.10$ (where \texttt{C1} has to abstain), reaching a held-out test risk of \textbf{0.048} at \textbf{0.840} coverage ($+0.42$ coverage over \texttt{C1} at $\alpha = 0.15$ and $0.25$).
+
+Re-scoring HotpotQA with official normalized Token-F1 ($\text{F1} < 0.5$) removes partial-span exact-match artifacts ($18$ of $28$ original natural errors recovered; Study~1 \texttt{C3} AUROC rises from $0.8937$ to \textbf{0.9579}, and Study~5 $V_3$ \texttt{pro} residual error drops to $R_v = \mathbf{0.098}$). Scaling HotpotQA to $N=300$ \emph{unpaired} single-trace tasks ($180$ calibration / $120$ test, zero pairing; mean Token-F1 $0.8303$, $\text{F1}<0.5$ error $0.1233$) lets exact Clopper--Pearson certification lock down \textbf{$\alpha = 0.15$} at $\tau = 0.15$ (calibration $\mathrm{UCB}=0.146$, $16/162$ errors; held-out test risk \textbf{0.084} at \textbf{0.892} coverage), while honestly abstaining at $\alpha \in \{0.05, 0.10\}$ ($\mathrm{UCB}=0.119$) and under strict EM ($\mathrm{UCB}=0.302$).
+
+Two HotpotQA distribution-shift checks (reported as robustness tests, not covered guarantees) highlight when certification fails. Calibrating \texttt{C3} only on clean traces yields $\tau = 1.00$ at $\alpha = 0.40$, which collapses under fault injection (test risk $1.000$ at coverage $1.000$). Conversely, calibrating across clean plus three fault modes and testing on unseen \texttt{corrupt\_upstream\_claim} traces yields $\tau = 0.35$, safely refusing all $25$ shifted items (coverage $0.000$).
+
+\begin{table}[!t]
+\centering
+\caption{Study~3 Clopper--Pearson Certification ($\delta=0.05$, Task-Level 50/50 Split)}
+\label{tab:s3}
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Dataset / Method & $\alpha$ & Cert. & $\tau$ & Cal. UCB & Test Risk & Test Cov. \\
+\midrule
+HP \texttt{C1} & 0.40 & No & --- & 0.642 & --- & 0.000 \\
+HP \texttt{C2} & 0.40 & No & --- & 0.437 & --- & 0.000 \\
+HP \texttt{C3} & 0.40 & Yes & 0.30 & 0.357 & 0.302 & 0.430 \\
+HP \texttt{axiom\_full} & 0.30 & No & --- & 0.302 & --- & 0.000 \\
+HP \texttt{axiom\_full} & 0.40 & Yes & 1.00 & 0.374 & 0.360 & 1.000 \\
+\midrule
+HE+ \texttt{C1} & 0.10 & No & --- & 0.117 & --- & 0.000 \\
+HE+ \texttt{C1} & 0.15 & Yes & 0.05 & 0.117 & 0.083 & 0.480 \\
+HE+ \textbf{\texttt{axiom\_full}} & \textbf{0.10} & \textbf{Yes} & \textbf{0.90} & \textbf{0.074} & \textbf{0.048} & \textbf{0.840} \\
+HE+ \texttt{axiom\_full} & 0.15 & Yes & 0.95 & 0.146 & 0.130 & 0.920 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Study 4: AXIOM vs. Selective Verifier-First ($B_4$)}
+To test the strongest counter-argument directly, we compare \texttt{axiom\_full} against a \textit{selective} \texttt{verifier\_first} baseline ($B_4$) that verifies only the items where $C_1$ uncertainty exceeds $\tau=0.25$ (rather than verifying 100\% unconditionally). Table~\ref{tab:s4} sweeps verification cost $w_v \in \{0.5, 1.0, 2.0, 4.0, 8.0\}$ at fixed $w_h = 10.0$ and $L_{\text{wrong}} = 25.0$.
+
+On HotpotQA (no deterministic tests), \texttt{axiom\_full} beats selective $B_4$ across \emph{every} $w_v$ by $4.73$ to $5.78$ total loss plus cost. On HumanEval+ with test-driven repair, selective $B_4$ (verifying the $51\%$ $C_1$-uncertain items) edges out \texttt{axiom\_full} when verification is cheap ($w_v \le 4.0$), and \texttt{axiom\_full} crosses over once verification becomes expensive ($w_v = 8.0$: $6.160$ vs. $6.310$). Running the external PropUQ-MAS ($B_5$) codebase~\cite{b6} requires an external LLM API key not configured here and is deferred to future cross-vendor runs.
+
+\begin{table}[!t]
+\centering
+\caption{Study~4 Verification-Cost Sweep: \texttt{axiom\_full} vs. Selective $B_4$ (Total Loss+Cost $\downarrow$)}
+\label{tab:s4}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Dataset & $w_v$ & \texttt{axiom\_full} & $B_4$ & $\Delta$ & Win \\
+\midrule
+HotpotQA & 0.5 & \textbf{7.789} & 13.414 & $-5.625$ & AXIOM \\
+($n=200$) & 2.0 & \textbf{8.474} & 13.722 & $-5.248$ & AXIOM \\
+ & 4.0 & \textbf{9.405} & 14.132 & $-4.726$ & AXIOM \\
+ & 8.0 & \textbf{9.177} & 14.952 & $-5.775$ & AXIOM \\
+\midrule
+HE+ w/ repair & 0.5 & 3.005 & \textbf{2.485} & $+0.520$ & $B_4$ \\
+($n=100$) & 2.0 & 3.610 & \textbf{3.250} & $+0.360$ & $B_4$ \\
+ & 4.0 & 4.498 & \textbf{4.270} & $+0.228$ & $B_4$ \\
+ & 8.0 & \textbf{6.160} & 6.310 & $-0.150$ & AXIOM \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Study 5: Verifier Independence and Correlated Failures}
+We evaluate five verifier regimes on the 100 natural HotpotQA tasks ($28$ natural \textit{Agent~B} errors, ground truth withheld) and the 50 natural HumanEval+ tasks (deterministic \texttt{base\_input} tests graded against hidden \texttt{plus\_input} truth). Table~\ref{tab:s5} reports $R_v = P(\text{Wrong}\mid\text{Pass})$, false-approval rate on wrong answers, errors fixed, and Matthews/Pearson $\phi$ error correlation with \textit{Agent~B}.
+
+\begin{table}[!t]
+\centering
+\caption{Study~5 Verifier Independence ($100$ Natural HotpotQA; $50$ Natural HumanEval+)}
+\label{tab:s5}
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Verifier Regime & Pass & $R_v \downarrow$ & False Appr. & Fixed & $\phi$ \\
+\midrule
+$V_1$ Self (\texttt{flash}, anchored) & 0.95 & 0.263 & 0.893 & 0/28 & $+1.000$ \\
+$V_2$ Blind (\texttt{flash}) & 0.93 & 0.269 & 0.893 & 0/28 & $+0.976$ \\
+$V_3$ Blind (\textbf{\texttt{pro}}) & 0.87 & \textbf{0.207} & \textbf{0.714} & \textbf{3/28} & $+0.900$ \\
+$V_4$ Blind (\texttt{flash\_lite}) & 1.00 & 0.680 & 1.000 & 2/28 & $+0.332$ \\
+\midrule
+$V_5$ Det. Python (HE+) & 0.94 & \textbf{0.021} & \textbf{0.250} & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three practical lessons stand out. First, calling the same model a second time does not buy independence: anchored self-verification ($V_1$) gives $\phi = +1.000$ and lets $89.3\%$ of mistakes pass ($0/28$ fixed), and blind separate-instance $V_2$ stays at $\phi = +0.976$ ($0/28$ fixed). Second, stepping up to a stronger model ($V_3$, \texttt{pro}) lowers $R_v$ to $0.207$, trims false approvals to $71.4\%$, and catches $3/28$ errors that \texttt{flash} missed. Third, independence without accuracy backfires: lightweight $V_4$ (\texttt{flash\_lite}) drops $\phi$ to $+0.332$ only because it makes noisy mistakes ($0.680$ error rate), passing every item and pushing $R_v$ up to $0.680$. Deterministic Python unit tests ($V_5$) sit far ahead of any LLM check ($R_v = 0.021$).
+
+To test genuine \emph{cross-vendor} diversity, we run two external open-weights models on Groq—OpenAI \texttt{gpt-oss-120b} ($V_6$) and Alibaba \texttt{qwen3.8-27b} ($V_7$)—plus a blind Codex run (\texttt{gpt-tera-5.6}, $V_9$) on a stratified slice of 50 natural HotpotQA tasks (all $28$ \textit{Agent~B} errors plus $22$ random correct tasks). Table~\ref{tab:s5_xv} compares all three vendor families on those exact 50 items. Switching vendors lowers error correlation noticeably ($\phi$ falls from $+1.000$ on Google \texttt{flash} to $+0.756$ on \texttt{gpt-oss-120b}, $+0.761$ on $V_9$, and $+0.681$ on \texttt{qwen3.8-27b}) and catches up to $5/28$ exact-match errors that \texttt{flash} missed. Under official Token-F1 ($\text{F1}<0.5$), $V_9$ achieves the lowest error correlation among strong verifiers ($\phi = \mathbf{+0.500}$) and fixes the most real errors ($4/10$, vs. $3/10$ for \texttt{pro} and $2/10$ for both Groq models). Even so, all three external verifiers are overly confident ($0.96$--$0.98$ pass rate, $0.929$--$0.964$ false approval at $\tau=0.25$), and strict 2-of-3 consensus ($V_8$: \texttt{pro}, \texttt{gpt-oss-120b}, \texttt{qwen3.8-27b}) still leaves $R_v = 0.511$ on this error-heavy slice. Vendor diversity helps, but only when paired with calibrated thresholds or deterministic checks.
+
+\begin{table}[!t]
+\centering
+\caption{Study~5 Cross-Vendor Comparison ($50$ Stratified Natural HotpotQA: $28$ Errors, $22$ Correct)}
+\label{tab:s5_xv}
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Verifier (Vendor) & Pass & $R_v \downarrow$ & False Appr. & Fixed & $\phi$ \\
+\midrule
+$V_1$ \texttt{flash} (Google, self) & 0.92 & 0.543 & 0.893 & 0/28 & $+1.000$ \\
+$V_2$ \texttt{flash} (Google, blind) & 0.90 & 0.556 & 0.893 & 0/28 & $+1.000$ \\
+$V_3$ \textbf{\texttt{pro}} (Google, blind) & 0.82 & \textbf{0.439} & \textbf{0.714} & 3/28 & $+0.886$ \\
+$V_4$ \texttt{flash\_lite} (Google) & 1.00 & 0.760 & 1.000 & 2/28 & $+0.445$ \\
+$V_6$ \texttt{gpt-oss-120b} (OpenAI) & 0.98 & 0.551 & 0.964 & 3/28 & $+0.756$ \\
+$V_7$ \textbf{\texttt{qwen3.8-27b}} (Alibaba) & 0.98 & 0.510 & 0.964 & \textbf{5/28} & \textbf{$+0.681$} \\
+$V_9$ \texttt{gpt-tera-5.6} (Codex) & 0.96 & 0.500 & 0.929 & 4/28 & $+0.761$ \\
+\midrule
+$V_8$ 2-of-3 Consensus & 0.94 & 0.511 & 0.893 & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Cross-Domain Findings, Token Economics, and Limitations}
+Putting both benchmarks side by side clarifies when AXIOM's extra metadata pays for itself. In multi-hop QA—where upstream context is opaque and no unit test exists—explicit provenance and uncertainty causes lift AUROC and prevent unnecessary human escalations. In single-function code generation, test evidence in $C_2$ already captures nearly all signal unless verification triggers code repair.
+
+A natural cost question is whether AXIOM's larger message envelope increases total token usage. \emph{Per message}, yes: on HotpotQA, $C_3$ uses $271.7$ tokens versus $50.6$ for $C_1$ ($+221.1$ tokens, $+437\%$; $+95.9\%$ over $C_0$ on longer HumanEval+ code). \emph{End-to-end}, however, full verification requires re-reading the source passages ($\approx 1{,}145$ prompt plus $50$ output tokens $\approx 1{,}195$ tokens per HotpotQA task, measured on our Groq runs). AXIOM therefore breaks even once it skips $221.1 / 1{,}195 \approx \mathbf{18.5\%}$ of verifications. Comparing matched risk ($26.9\%$) on HotpotQA: \texttt{verifier\_all} consumes $50.6 + 1{,}195.0 = 1{,}245.6$ tokens/task, whereas \texttt{axiom\_full} (verifying $49.5\%$ of items) uses $271.7 + 0.495 \times 1{,}195.0 = \mathbf{863.2}$ tokens/task (\textbf{$-30.7\%$ net reduction}). On mostly clean workloads requiring $\approx 15\%$ verification (consistent with the $12.3\%$ Token-F1 error rate on $N=300$ natural tasks), \texttt{axiom\_full} drops to $450.9$ tokens/task (\textbf{$-63.8\%$ net reduction})—and compact JSON keys can lower envelope overhead further.
+
+Limitations of these prototype experiments remain:
+\begin{enumerate}
+    \item Initial Studies~1--3 ran all agent roles on the same underlying model family; while Study~5 adds three external verifiers (\texttt{gpt-oss-120b}, \texttt{qwen3.8-27b}, and \texttt{gpt-tera-5.6}), full end-to-end heterogeneous pipelines and PropUQ-MAS~\cite{b6} remain future work.
+    \item Strict HotpotQA exact-match grading penalizes valid partial spans (addressed by adding official normalized Token-F1 re-scoring in Study~3 and Study~5).
+    \item On injected HotpotQA traces, \texttt{proposed\_source} tags gave $C_3$ an explicit fault cue, whereas unflagged natural errors tied with $C_2$.
+    \item Per-message envelope overhead is high on short answers ($+221.1$ tokens over $C_1$ on HotpotQA) and only pays off net when replacing unconditional verification ($>18.5\%$ skipped) or expensive human escalation.
+    \item The wrapper mutation used to create buggy HumanEval+ variants was directly visible in source code ($C_0 = 0.9805$), making repair of mutated code easier than naturally occurring logic bugs.
+    \item On HotpotQA and HumanEval+, paired clean/injected traces are disjoint across calibration and test tasks in Study~3, but remain paired within each split; tighter targets ($\alpha \le 0.05$) require larger single-trace-per-task sample sizes ($n_{\text{acc}} \ge 59$ at zero errors).
+\end{enumerate}
+
+\section{Conclusion and Future Work}
+
+Five empirical studies show where structured epistemic handoffs pay off and where simpler checks suffice. On 100 HotpotQA tasks, AXIOM's six-field contract raises error-prediction AUROC to $0.8937$ ($0.9579$ under official Token-F1), cuts selective risk roughly in half, doubles end-to-end correctness, and trims human escalations by $65\%$ relative to an ablation without uncertainty labels. While per-message envelopes add tokens on short answers, skipping expensive passage re-reads saves $30.7\%$ of end-to-end tokens in Study~2 and up to $63.8\%$ on cleaner workloads.
+
+On 50 HumanEval+ coding tasks, unit-test evidence in $C_2$ already hits $1.0000$ AUROC. Adding test-driven code repair flips the picture back in favor of \texttt{axiom\_full}, which fixes $42/53$ failing traces ($79.2\%$) and achieves the lowest total cost ($3.6313$) when compared to non-selective verification. On 40 AmbigQA items, selective Track~B clarification matches always-escalate accuracy ($0.400$) while asking humans $45\%$ less often.
+
+In Study~3, exact Clopper--Pearson bounds certify $\alpha = 0.10$ on HumanEval+ with repair (test risk $0.048$, coverage $0.840$) and $\alpha = 0.15$ on $N=300$ unpaired HotpotQA tasks under Token-F1 (test risk $0.084$, coverage $0.892$), while honestly abstaining at tighter targets and exposing how clean-only calibration fails under fault shift. Study~4 shows \texttt{axiom\_full} beating selective \texttt{verifier\_first} across every verification cost on HotpotQA ($-4.73$ to $-5.78$) and at high verification cost ($w_v=8.0$) on HumanEval+ with repair. Finally, Study~5 confirms that same-model checking stays strongly correlated ($\phi = +0.976$ to $+1.000$, $0/28$ errors fixed), whereas cross-vendor verifiers lower correlation (\texttt{gpt-oss-120b}: $\phi = +0.756$; \texttt{qwen3.8-27b}: $+0.681$, $5/28$ EM errors fixed; Codex \texttt{gpt-tera-5.6}: $+0.500$ under Token-F1, $4/10$ real errors fixed) yet remain overconfident at raw thresholds ($0.929$--$0.964$ false approval). Deterministic tests remain the safest gate ($R_v = 0.021$). Future work will scale sample sizes for $\alpha \le 0.05$ guarantees and run direct API comparisons against PropUQ-MAS~\cite{b6}.
+
+\section*{Acknowledgment}
+The author thanks the maintainers of the open-source HotpotQA and EvalPlus benchmarks used in this study.
+
+\begin{thebibliography}{99}
+
+\bibitem{b1} C.~Oh, S.~Park, T.~E.~Kim, J.~Li, W.~Li, S.~Yeh, X.~Du, H.~Hassani, P.~Bogdan, D.~Song, and S.~Li, ``Uncertainty quantification in LLM agents: Foundations, emerging challenges, and opportunities,'' in \textit{Proc. 64th Annu. Meeting Assoc. Comput. Linguistics (ACL)}, vol.~1, 2026, pp. 16219--16250, doi: 10.18653/v1/2026.acl-long.738.
+
+\bibitem{b2} M.~Lin, Q.~Lan, S.~Guan, W.~Jing, J.~Fan, D.~Gregg, and G.~Botterweck, ``Uncertainty quantification for LLM agents: A taxonomy, an evaluation protocol, and an empirical study,'' \textit{arXiv preprint arXiv:2609.07395}, 2026.
+
+\bibitem{b3} C.~Guo, G.~Pleiss, Y.~Sun, and K.~Q.~Weinberger, ``On calibration of modern neural networks,'' in \textit{Proc. 34th Int. Conf. Mach. Learn. (ICML)}, PMLR, vol.~70, 2017, pp. 1321--1330.
+
+\bibitem{b4} S.~Kadavath \textit{et al.}, ``Language models (mostly) know what they know,'' \textit{arXiv preprint arXiv:2207.05221}, 2022.
+
+\bibitem{b5} Q.~Zhao, D.~Li, Y.~Liu, W.~Cheng, Y.~Sun, M.~Oishi, T.~Osaki, K.~Matsuda, H.~Yao, C.~Zhao, H.~Chen, and X.~Zhao, ``Uncertainty propagation on LLM agent,'' in \textit{Proc. 63rd Annu. Meeting Assoc. Comput. Linguistics (ACL)}, vol.~1, 2025, pp. 6064--6073, doi: 10.18653/v1/2025.acl-long.302.
+
+\bibitem{b6} Y.~Liu, Y.~Liu, D.~Y.~Zhang, R.~Yao, Z.~Li, and D.~Wang, ``PropUQ-MAS: Propagation-aware uncertainty quantification for LLM multi-agent systems,'' in \textit{Proc. Conf. Empirical Methods Natural Lang. Process. (EMNLP)}, 2026, pp. 20555--20575, doi: 10.18653/2026.emnlp-main.891.
+
+\bibitem{b7} J.~Duan, J.~Diffenderfer, S.~Madireddy, T.~Chen, B.~Kailkhura, and K.~Xu, ``UProp: Investigating the uncertainty propagation of LLMs in multi-step agentic decision-making,'' \textit{arXiv preprint arXiv:2506.17419}, 2025.
+
+\bibitem{b8} H.~Li, J.~Duan, X.~Shi, Y.~Zhang, T.~Chen, K.~Xu, and C.~Yuan, ``UMAS: System-level uncertainty quantification for multi-agent LLM systems,'' in \textit{Proc. Adv. Neural Inf. Process. Syst. (NeurIPS)}, 2026, arXiv:2610.33013.
+
+\bibitem{b9} J.~Huang, M.~Li, Z.~Li, S.~Kwon, H.~Yu, and C.~Zhang, ``Counterfactual graph for multi-agent LLM calibration,'' \textit{arXiv preprint arXiv:2605.30653}, 2026.
+
+\bibitem{b10} R.~Souza, A.~Gueroudji, S.~DeWitt, D.~Rosendo, T.~Ghosal, R.~B.~Ross, P.~Balaprakash, and R.~Ferreira~da~Silva, ``PROV-AGENT: Unified provenance for tracking AI agent interactions in agentic workflows,'' in \textit{Proc. IEEE 21st Int. Conf. e-Science}, 2025, doi: 10.1109/eScience65000.2025.00093.
+
+\bibitem{b11} A.~N.~Angelopoulos, S.~Bates, A.~Fisch, L.~Lei, and T.~Schuster, ``Conformal risk control,'' in \textit{Proc. Int. Conf. Learn. Represent. (ICLR)}, 2024, arXiv:2208.02814.
+
+\bibitem{b12} M.~F.~Wang, H.~Xie, G.~Wang, D.~Zhang, and J.~O.~Woo, ``Budgeted act-or-defer multi-agent LLM deliberation with local reliability bounds,'' \textit{arXiv preprint arXiv:2606.29654}, 2026.
+
+\bibitem{b13} H.~Zhao, Y.~Zhu, Z.~Wang, Y.~Wang, J.~Gao, and L.~Ma, ``ConfAgents: A conformal-guided multi-agent framework for cost-efficient medical diagnosis,'' \textit{arXiv preprint arXiv:2508.04915}, 2025.
+
+\bibitem{b14} M.~Okawa, ``Emergence of biased consensus in multi-agent LLM debates,'' in \textit{Proc. 43rd Int. Conf. Mach. Learn. (ICML)}, PMLR, vol.~306, 2026, arXiv:2608.02827.
+
+\bibitem{b15} Z.~Yang, P.~Qi, S.~Zhang, Y.~Bengio, W.~W.~Cohen, R.~Salakhutdinov, and C.~D.~Manning, ``HotpotQA: A dataset for diverse, explainable multi-hop question answering,'' in \textit{Proc. Conf. Empirical Methods Natural Lang. Process. (EMNLP)}, 2018, pp. 2369--2380, doi: 10.18653/v1/D18-1259.
+
+\bibitem{b16} J.~Liu, C.~S.~Xia, Y.~Wang, and L.~Zhang, ``Is your code generated by ChatGPT really correct? Rigorous evaluation of large language models for code generation,'' in \textit{Proc. Adv. Neural Inf. Process. Syst. (NeurIPS)}, vol.~36, 2023, pp. 21558--21575.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,177 @@
+{
+  "study1_all_100": [
+    {
+      "condition": "C0",
+      "n": 100,
+      "error_rate": 0.54,
+      "auroc": 0.980475040257649,
+      "auprc": 0.9847834833150862,
+      "brier": 0.036746,
+      "ece": 0.03599999999999995,
+      "mean_envelope_tokens": 158.9,
+      "overhead_pct_vs_c0": 0.0
+    },
+    {
+      "condition": "C1",
+      "n": 100,
+      "error_rate": 0.54,
+      "auroc": 0.9782608695652173,
+      "auprc": 0.9829629629629629,
+      "brier": 0.028806000000000002,
+      "ece": 0.030999999999999927,
+      "mean_envelope_tokens": 182.84,
+      "overhead_pct_vs_c0": 15.066079295154184
+    },
+    {
+      "condition": "C2",
+      "n": 100,
+      "error_rate": 0.54,
+      "auroc": 1.0,
+      "auprc": 1.0,
+      "brier": 0.009515999999999998,
+      "ece": 0.029999999999999985,
+      "mean_envelope_tokens": 219.84,
+      "overhead_pct_vs_c0": 38.35116425424795
+    },
+    {
+      "condition": "C3",
+      "n": 100,
+      "error_rate": 0.54,
+      "auroc": 1.0,
+      "auprc": 1.0,
+      "brier": 0.021050999999999997,
+      "ece": 0.04369999999999996,
+      "mean_envelope_tokens": 311.26,
+      "overhead_pct_vs_c0": 95.88420390182503
+    }
+  ],
+  "study1_natural_50": {
+    "C0": {
+      "condition": "C0",
+      "n": 50,
+      "error_rate": 0.08,
+      "auroc": 0.736413043478261,
+      "auprc": 0.37403726708074536,
+      "brier": 0.07339199999999999,
+      "ece": 0.062,
+      "mean_envelope_tokens": 104.32,
+      "overhead_pct_vs_c0": -34.3486469477659
+    },
+    "C1": {
+      "condition": "C1",
+      "n": 50,
+      "error_rate": 0.08,
+      "auroc": 0.7065217391304348,
+      "auprc": 0.54,
+      "brier": 0.05746600000000001,
+      "ece": 0.0506,
+      "mean_envelope_tokens": 128.28,
+      "overhead_pct_vs_c0": -19.269981120201386
+    },
+    "C2": {
+      "condition": "C2",
+      "n": 50,
+      "error_rate": 0.08,
+      "auroc": 1.0,
+      "auprc": 1.0,
+      "brier": 0.018883999999999998,
+      "ece": 0.0484,
+      "mean_envelope_tokens": 168.58,
+      "overhead_pct_vs_c0": 6.091881686595347
+    },
+    "C3": {
+      "condition": "C3",
+      "n": 50,
+      "error_rate": 0.08,
+      "auroc": 1.0,
+      "auprc": 1.0,
+      "brier": 0.04185799999999999,
+      "ece": 0.07260000000000001,
+      "mean_envelope_tokens": 260.3,
+      "overhead_pct_vs_c0": 63.81371932032726
+    }
+  },
+  "study1_auroc_delta_c3_vs_c1": {
+    "mean": 0.0221,
+    "ci95": [
+      0.0,
+      0.056
+    ],
+    "p": 0.135
+  },
+  "study1_auroc_delta_c3_vs_c2": {
+    "mean": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "p": 0.9375
+  },
+  "study2_humaneval_plus_100": [
+    {
+      "policy": "fixed_confidence",
+      "n": 100,
+      "accept_coverage": 1.0,
+      "selective_risk": 0.54,
+      "joint_error": 0.54,
+      "end_to_end_correctness": 0.46,
+      "verify_rate": 0.0,
+      "escalate_rate": 0.0,
+      "post_verify_error": 0.0,
+      "mean_operational_cost": 0.1828,
+      "mean_total_loss_plus_cost": 13.6828
+    },
+    {
+      "policy": "calibrated_confidence",
+      "n": 100,
+      "accept_coverage": 0.49,
+      "selective_risk": 0.0612,
+      "joint_error": 0.03,
+      "end_to_end_correctness": 0.46,
+      "verify_rate": 0.0,
+      "escalate_rate": 0.51,
+      "post_verify_error": 0.0,
+      "mean_operational_cost": 5.2828,
+      "mean_total_loss_plus_cost": 6.0328
+    },
+    {
+      "policy": "verifier_first",
+      "n": 100,
+      "accept_coverage": 0.47,
+      "selective_risk": 0.0213,
+      "joint_error": 0.01,
+      "end_to_end_correctness": 0.46,
+      "verify_rate": 1.0,
+      "escalate_rate": 0.53,
+      "post_verify_error": 0.54,
+      "mean_operational_cost": 5.9828,
+      "mean_total_loss_plus_cost": 6.2328
+    },
+    {
+      "policy": "axiom_no_source",
+      "n": 100,
+      "accept_coverage": 0.47,
+      "selective_risk": 0.0213,
+      "joint_error": 0.01,
+      "end_to_end_correctness": 0.46,
+      "verify_rate": 0.05,
+      "escalate_rate": 0.53,
+      "post_verify_error": 0.6,
+      "mean_operational_cost": 5.6363,
+      "mean_total_loss_plus_cost": 5.8863
+    },
+    {
+      "policy": "axiom_full",
+      "n": 100,
+      "accept_coverage": 0.47,
+      "selective_risk": 0.0213,
+      "joint_error": 0.01,
+      "end_to_end_correctness": 0.46,
+      "verify_rate": 0.43,
+      "escalate_rate": 0.53,
+      "post_verify_error": 0.9535,
+      "mean_operational_cost": 5.8263,
+      "mean_total_loss_plus_cost": 6.0763
+    }
+  ]
+}

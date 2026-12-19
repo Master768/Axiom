@@ -1,0 +1,739 @@
+{
+  "hotpotqa_wv_crossover": [
+    {
+      "w_v": 0.5,
+      "policies": {
+        "calibrated_confidence": {
+          "policy": "calibrated_confidence",
+          "n": 200,
+          "accept_coverage": 0.795,
+          "selective_risk": 0.5975,
+          "joint_error": 0.475,
+          "end_to_end_correctness": 0.32,
+          "verify_rate": 0.0,
+          "escalate_rate": 0.205,
+          "post_verify_error": 0.0,
+          "mean_operational_cost": 2.1,
+          "mean_total_loss_plus_cost": 13.975
+        },
+        "verifier_first": {
+          "policy": "verifier_first",
+          "n": 200,
+          "accept_coverage": 0.94,
+          "selective_risk": 0.5372,
+          "joint_error": 0.505,
+          "end_to_end_correctness": 0.435,
+          "verify_rate": 0.205,
+          "escalate_rate": 0.06,
+          "post_verify_error": 0.3415,
+          "mean_operational_cost": 0.7894,
+          "mean_total_loss_plus_cost": 13.4144
+        },
+        "axiom_no_source": {
+          "policy": "axiom_no_source",
+          "n": 200,
+          "accept_coverage": 0.64,
+          "selective_risk": 0.2656,
+          "joint_error": 0.17,
+          "end_to_end_correctness": 0.47,
+          "verify_rate": 0.355,
+          "escalate_rate": 0.36,
+          "post_verify_error": 0.2817,
+          "mean_operational_cost": 4.1114,
+          "mean_total_loss_plus_cost": 8.3614
+        },
+        "axiom_full": {
+          "policy": "axiom_full",
+          "n": 200,
+          "accept_coverage": 0.875,
+          "selective_risk": 0.2686,
+          "joint_error": 0.235,
+          "end_to_end_correctness": 0.64,
+          "verify_rate": 0.58,
+          "escalate_rate": 0.125,
+          "post_verify_error": 0.3276,
+          "mean_operational_cost": 1.9144,
+          "mean_total_loss_plus_cost": 7.7894
+        }
+      },
+      "delta_total_axiom_minus_vf": -5.625,
+      "axiom_beats_vf": true
+    },
+    {
+      "w_v": 1.0,
+      "policies": {
+        "calibrated_confidence": {
+          "policy": "calibrated_confidence",
+          "n": 200,
+          "accept_coverage": 0.795,
+          "selective_risk": 0.5975,
+          "joint_error": 0.475,
+          "end_to_end_correctness": 0.32,
+          "verify_rate": 0.0,
+          "escalate_rate": 0.205,
+          "post_verify_error": 0.0,
+          "mean_operational_cost": 2.1,
+          "mean_total_loss_plus_cost": 13.975
+        },
+        "verifier_first": {
+          "policy": "verifier_first",
+          "n": 200,
+          "accept_coverage": 0.94,
+          "selective_risk": 0.5372,
+          "joint_error": 0.505,
+          "end_to_end_correctness": 0.435,
+          "verify_rate": 0.205,
+          "escalate_rate": 0.06,
+          "post_verify_error": 0.3415,
+          "mean_operational_cost": 0.8919,
+          "mean_total_loss_plus_cost": 13.5169
+        },
+        "axiom_no_source": {
+          "policy": "axiom_no_source",
+          "n": 200,
+          "accept_coverage": 0.64,
+          "selective_risk": 0.2656,
+          "joint_error": 0.17,
+          "end_to_end_correctness": 0.47,
+          "verify_rate": 0.25,
+          "escalate_rate": 0.36,
+          "post_verify_error": 0.28,
+          "mean_operational_cost": 4.165,
+          "mean_total_loss_plus_cost": 8.415
+        },
+        "axiom_full": {
+          "policy": "axiom_full",
+          "n": 200,
+          "accept_coverage": 0.875,
+          "selective_risk": 0.2686,
+          "joint_error": 0.235,
+          "end_to_end_correctness": 0.64,
+          "verify_rate": 0.51,
+          "escalate_rate": 0.125,
+          "post_verify_error": 0.3137,
+          "mean_operational_cost": 2.1218,
+          "mean_total_loss_plus_cost": 7.9968
+        }
+      },
+      "delta_total_axiom_minus_vf": -5.5201,
+      "axiom_beats_vf": true
+    },
+    {
+      "w_v": 2.0,
+      "policies": {
+        "calibrated_confidence": {
+          "policy": "calibrated_confidence",
+          "n": 200,
+          "accept_coverage": 0.795,
+          "selective_risk": 0.5975,
+          "joint_error": 0.475,
+          "end_to_end_correctness": 0.32,
+          "verify_rate": 0.0,
+          "escalate_rate": 0.205,
+          "post_verify_error": 0.0,
+          "mean_operational_cost": 2.1,
+          "mean_total_loss_plus_cost": 13.975
+        },
+        "verifier_first": {
+          "policy": "verifier_first",
+          "n": 200,
+          "accept_coverage": 0.94,
+          "selective_risk": 0.5372,
+          "joint_error": 0.505,
+          "end_to_end_correctness": 0.435,
+          "verify_rate": 0.205,
+          "escalate_rate": 0.06,
+          "post_verify_error": 0.3415,
+          "mean_operational_cost": 1.0969,
+          "mean_total_loss_plus_cost": 13.7219
+        },
+        "axiom_no_source": {
+          "policy": "axiom_no_source",
+          "n": 200,
+          "accept_coverage": 0.64,
+          "selective_risk": 0.2656,
+          "joint_error": 0.17,
+          "end_to_end_correctness": 0.47,
+          "verify_rate": 0.22,
+          "escalate_rate": 0.36,
+          "post_verify_error": 0.2273,
+          "mean_operational_cost": 4.3496,
+          "mean_total_loss_plus_cost": 8.5996
+        },
+        "axiom_full": {
+          "policy": "axiom_full",
+          "n": 200,
+          "accept_coverage": 0.875,
+          "selective_risk": 0.2686,
+          "joint_error": 0.235,
+          "end_to_end_correctness": 0.64,
+          "verify_rate": 0.495,
+          "escalate_rate": 0.125,
+          "post_verify_error": 0.303,
+          "mean_operational_cost": 2.5991,
+          "mean_total_loss_plus_cost": 8.4741
+        }
+      },
+      "delta_total_axiom_minus_vf": -5.2478,
+      "axiom_beats_vf": true
+    },
+    {
+      "w_v": 4.0,
+      "policies": {
+        "calibrated_confidence": {
+          "policy": "calibrated_confidence",
+          "n": 200,
+          "accept_coverage": 0.795,
+          "selective_risk": 0.5975,
+          "joint_error": 0.475,
+          "end_to_end_correctness": 0.32,
+          "verify_rate": 0.0,
+          "escalate_rate": 0.205,
+          "post_verify_error": 0.0,
+          "mean_operational_cost": 2.1,
+          "mean_total_loss_plus_cost": 13.975
+        },
+        "verifier_first": {
+          "policy": "verifier_first",
+          "n": 200,
+          "accept_coverage": 0.94,
+          "selective_risk": 0.5372,
+          "joint_error": 0.505,
+          "end_to_end_correctness": 0.435,
+          "verify_rate": 0.205,
+          "escalate_rate": 0.06,
+          "post_verify_error": 0.3415,
+          "mean_operational_cost": 1.5069,
+          "mean_total_loss_plus_cost": 14.1319
+        },
+        "axiom_no_source": {
+          "policy": "axiom_no_source",
+          "n": 200,
+          "accept_coverage": 0.63,
+          "selective_risk": 0.2698,
+          "joint_error": 0.17,
+          "end_to_end_correctness": 0.46,
+          "verify_rate": 0.2,
+          "escalate_rate": 0.37,
+          "post_verify_error": 0.25,
+          "mean_operational_cost": 4.806,
+          "mean_total_loss_plus_cost": 9.056
+        },
+        "axiom_full": {
+          "policy": "axiom_full",
+          "n": 200,
+          "accept_coverage": 0.86,
+          "selective_risk": 0.2674,
+          "joint_error": 0.23,
+          "end_to_end_correctness": 0.63,
+          "verify_rate": 0.475,
+          "escalate_rate": 0.14,
+          "post_verify_error": 0.3053,
+          "mean_operational_cost": 3.6555,
+          "mean_total_loss_plus_cost": 9.4055
+        }
+      },
+      "delta_total_axiom_minus_vf": -4.7264,
+      "axiom_beats_vf": true
+    },
+    {
+      "w_v": 8.0,
+      "policies": {
+        "calibrated_confidence": {
+          "policy": "calibrated_confidence",
+          "n": 200,
+          "accept_coverage": 0.795,
+          "selective_risk": 0.5975,
+          "joint_error": 0.475,
+          "end_to_end_correctness": 0.32,
+          "verify_rate": 0.0,
+          "escalate_rate": 0.205,
+          "post_verify_error": 0.0,
+          "mean_operational_cost": 2.1,
+          "mean_total_loss_plus_cost": 13.975
+        },
+        "verifier_first": {
+          "policy": "verifier_first",
+          "n": 200,
+          "accept_coverage": 0.94,
+          "selective_risk": 0.5372,
+          "joint_error": 0.505,
+          "end_to_end_correctness": 0.435,
+          "verify_rate": 0.205,
+          "escalate_rate": 0.06,
+          "post_verify_error": 0.3415,
+          "mean_operational_cost": 2.3269,
+          "mean_total_loss_plus_cost": 14.9519
+        },
+        "axiom_no_source": {
+          "policy": "axiom_no_source",
+          "n": 200,
+          "accept_coverage": 0.44,
+          "selective_risk": 0.2727,
+          "joint_error": 0.12,
+          "end_to_end_correctness": 0.32,
+          "verify_rate": 0.0,
+          "escalate_rate": 0.56,
+          "post_verify_error": 0.0,
+          "mean_operational_cost": 5.87,
+          "mean_total_loss_plus_cost": 8.87
+        },
+        "axiom_full": {
+          "policy": "axiom_full",
+          "n": 200,
+          "accept_coverage": 0.5,
+          "selective_risk": 0.27,
+          "joint_error": 0.135,
+          "end_to_end_correctness": 0.365,
+          "verify_rate": 0.065,
+          "escalate_rate": 0.5,
+          "post_verify_error": 0.2308,
+          "mean_operational_cost": 5.8017,
+          "mean_total_loss_plus_cost": 9.1767
+        }
+      },
+      "delta_total_axiom_minus_vf": -5.7752,
+      "axiom_beats_vf": true
+    }
+  ],
+  "humaneval_repair_wv_crossover": [
+    {
+      "w_v": 0.5,
+      "policies": {
+        "calibrated_confidence": {
+          "policy": "calibrated_confidence",
+          "n": 100,
+          "accept_coverage": 0.49,
+          "selective_risk": 0.0612,
+          "joint_error": 0.03,
+          "end_to_end_correctness": 0.46,
+          "verify_rate": 0.0,
+          "escalate_rate": 0.51,
+          "post_verify_error": 0.0,
+          "mean_operational_cost": 5.28,
+          "mean_total_loss_plus_cost": 6.03
+        },
+        "verifier_first": {
+          "policy": "verifier_first",
+          "n": 100,
+          "accept_coverage": 0.93,
+          "selective_risk": 0.0538,
+          "joint_error": 0.05,
+          "end_to_end_correctness": 0.88,
+          "verify_rate": 0.51,
+          "escalate_rate": 0.07,
+          "post_verify_error": 0.1765,
+          "mean_operational_cost": 1.235,
+          "mean_total_loss_plus_cost": 2.485
+        },
+        "axiom_no_source": {
+          "policy": "axiom_no_source",
+          "n": 100,
+          "accept_coverage": 0.47,
+          "selective_risk": 0.0213,
+          "joint_error": 0.01,
+          "end_to_end_correctness": 0.46,
+          "verify_rate": 0.05,
+          "escalate_rate": 0.53,
+          "post_verify_error": 0.6,
+          "mean_operational_cost": 5.639,
+          "mean_total_loss_plus_cost": 5.889
+        },
+        "axiom_full": {
+          "policy": "axiom_full",
+          "n": 100,
+          "accept_coverage": 0.81,
+          "selective_risk": 0.0247,
+          "joint_error": 0.02,
+          "end_to_end_correctness": 0.79,
+          "verify_rate": 0.43,
+          "escalate_rate": 0.19,
+          "post_verify_error": 0.186,
+          "mean_operational_cost": 2.505,
+          "mean_total_loss_plus_cost": 3.005
+        }
+      },
+      "delta_total_axiom_minus_vf": 0.52,
+      "axiom_beats_vf": false
+    },
+    {
+      "w_v": 1.0,
+      "policies": {
+        "calibrated_confidence": {
+          "policy": "calibrated_confidence",
+          "n": 100,
+          "accept_coverage": 0.49,
+          "selective_risk": 0.0612,
+          "joint_error": 0.03,
+          "end_to_end_correctness": 0.46,
+          "verify_rate": 0.0,
+          "escalate_rate": 0.51,
+          "post_verify_error": 0.0,
+          "mean_operational_cost": 5.28,
+          "mean_total_loss_plus_cost": 6.03
+        },
+        "verifier_first": {
+          "policy": "verifier_first",
+          "n": 100,
+          "accept_coverage": 0.93,
+          "selective_risk": 0.0538,
+          "joint_error": 0.05,
+          "end_to_end_correctness": 0.88,
+          "verify_rate": 0.51,
+          "escalate_rate": 0.07,
+          "post_verify_error": 0.1765,
+          "mean_operational_cost": 1.49,
+          "mean_total_loss_plus_cost": 2.74
+        },
+        "axiom_no_source": {
+          "policy": "axiom_no_source",
+          "n": 100,
+          "accept_coverage": 0.47,
+          "selective_risk": 0.0213,
+          "joint_error": 0.01,
+          "end_to_end_correctness": 0.46,
+          "verify_rate": 0.03,
+          "escalate_rate": 0.53,
+          "post_verify_error": 1.0,
+          "mean_operational_cost": 5.644,
+          "mean_total_loss_plus_cost": 5.894
+        },
+        "axiom_full": {
+          "policy": "axiom_full",
+          "n": 100,
+          "accept_coverage": 0.81,
+          "selective_risk": 0.0247,
+          "joint_error": 0.02,
+          "end_to_end_correctness": 0.79,
+          "verify_rate": 0.41,
+          "escalate_rate": 0.19,
+          "post_verify_error": 0.1951,
+          "mean_operational_cost": 2.7,
+          "mean_total_loss_plus_cost": 3.2
+        }
+      },
+      "delta_total_axiom_minus_vf": 0.46,
+      "axiom_beats_vf": false
+    },
+    {
+      "w_v": 2.0,
+      "policies": {
+        "calibrated_confidence": {
+          "policy": "calibrated_confidence",
+          "n": 100,
+          "accept_coverage": 0.49,
+          "selective_risk": 0.0612,
+          "joint_error": 0.03,
+          "end_to_end_correctness": 0.46,
+          "verify_rate": 0.0,
+          "escalate_rate": 0.51,
+          "post_verify_error": 0.0,
+          "mean_operational_cost": 5.28,
+          "mean_total_loss_plus_cost": 6.03
+        },
+        "verifier_first": {
+          "policy": "verifier_first",
+          "n": 100,
+          "accept_coverage": 0.93,
+          "selective_risk": 0.0538,
+          "joint_error": 0.05,
+          "end_to_end_correctness": 0.88,
+          "verify_rate": 0.51,
+          "escalate_rate": 0.07,
+          "post_verify_error": 0.1765,
+          "mean_operational_cost": 2.0,
+          "mean_total_loss_plus_cost": 3.25
+        },
+        "axiom_no_source": {
+          "policy": "axiom_no_source",
+          "n": 100,
+          "accept_coverage": 0.47,
+          "selective_risk": 0.0213,
+          "joint_error": 0.01,
+          "end_to_end_correctness": 0.46,
+          "verify_rate": 0.02,
+          "escalate_rate": 0.53,
+          "post_verify_error": 1.0,
+          "mean_operational_cost": 5.654,
+          "mean_total_loss_plus_cost": 5.904
+        },
+        "axiom_full": {
+          "policy": "axiom_full",
+          "n": 100,
+          "accept_coverage": 0.81,
+          "selective_risk": 0.0247,
+          "joint_error": 0.02,
+          "end_to_end_correctness": 0.79,
+          "verify_rate": 0.41,
+          "escalate_rate": 0.19,
+          "post_verify_error": 0.1951,
+          "mean_operational_cost": 3.11,
+          "mean_total_loss_plus_cost": 3.61
+        }
+      },
+      "delta_total_axiom_minus_vf": 0.36,
+      "axiom_beats_vf": false
+    },
+    {
+      "w_v": 4.0,
+      "policies": {
+        "calibrated_confidence": {
+          "policy": "calibrated_confidence",
+          "n": 100,
+          "accept_coverage": 0.49,
+          "selective_risk": 0.0612,
+          "joint_error": 0.03,
+          "end_to_end_correctness": 0.46,
+          "verify_rate": 0.0,
+          "escalate_rate": 0.51,
+          "post_verify_error": 0.0,
+          "mean_operational_cost": 5.28,
+          "mean_total_loss_plus_cost": 6.03
+        },
+        "verifier_first": {
+          "policy": "verifier_first",
+          "n": 100,
+          "accept_coverage": 0.93,
+          "selective_risk": 0.0538,
+          "joint_error": 0.05,
+          "end_to_end_correctness": 0.88,
+          "verify_rate": 0.51,
+          "escalate_rate": 0.07,
+          "post_verify_error": 0.1765,
+          "mean_operational_cost": 3.02,
+          "mean_total_loss_plus_cost": 4.27
+        },
+        "axiom_no_source": {
+          "policy": "axiom_no_source",
+          "n": 100,
+          "accept_coverage": 0.49,
+          "selective_risk": 0.0612,
+          "joint_error": 0.03,
+          "end_to_end_correctness": 0.46,
+          "verify_rate": 0.0,
+          "escalate_rate": 0.51,
+          "post_verify_error": 0.0,
+          "mean_operational_cost": 5.41,
+          "mean_total_loss_plus_cost": 6.16
+        },
+        "axiom_full": {
+          "policy": "axiom_full",
+          "n": 100,
+          "accept_coverage": 0.82,
+          "selective_risk": 0.0366,
+          "joint_error": 0.03,
+          "end_to_end_correctness": 0.79,
+          "verify_rate": 0.39,
+          "escalate_rate": 0.18,
+          "post_verify_error": 0.1538,
+          "mean_operational_cost": 3.748,
+          "mean_total_loss_plus_cost": 4.498
+        }
+      },
+      "delta_total_axiom_minus_vf": 0.228,
+      "axiom_beats_vf": false
+    },
+    {
+      "w_v": 8.0,
+      "policies": {
+        "calibrated_confidence": {
+          "policy": "calibrated_confidence",
+          "n": 100,
+          "accept_coverage": 0.49,
+          "selective_risk": 0.0612,
+          "joint_error": 0.03,
+          "end_to_end_correctness": 0.46,
+          "verify_rate": 0.0,
+          "escalate_rate": 0.51,
+          "post_verify_error": 0.0,
+          "mean_operational_cost": 5.28,
+          "mean_total_loss_plus_cost": 6.03
+        },
+        "verifier_first": {
+          "policy": "verifier_first",
+          "n": 100,
+          "accept_coverage": 0.93,
+          "selective_risk": 0.0538,
+          "joint_error": 0.05,
+          "end_to_end_correctness": 0.88,
+          "verify_rate": 0.51,
+          "escalate_rate": 0.07,
+          "post_verify_error": 0.1765,
+          "mean_operational_cost": 5.06,
+          "mean_total_loss_plus_cost": 6.31
+        },
+        "axiom_no_source": {
+          "policy": "axiom_no_source",
+          "n": 100,
+          "accept_coverage": 0.49,
+          "selective_risk": 0.0612,
+          "joint_error": 0.03,
+          "end_to_end_correctness": 0.46,
+          "verify_rate": 0.0,
+          "escalate_rate": 0.51,
+          "post_verify_error": 0.0,
+          "mean_operational_cost": 5.41,
+          "mean_total_loss_plus_cost": 6.16
+        },
+        "axiom_full": {
+          "policy": "axiom_full",
+          "n": 100,
+          "accept_coverage": 0.49,
+          "selective_risk": 0.0612,
+          "joint_error": 0.03,
+          "end_to_end_correctness": 0.46,
+          "verify_rate": 0.0,
+          "escalate_rate": 0.51,
+          "post_verify_error": 0.0,
+          "mean_operational_cost": 5.41,
+          "mean_total_loss_plus_cost": 6.16
+        }
+      },
+      "delta_total_axiom_minus_vf": -0.15,
+      "axiom_beats_vf": true
+    }
+  ],
+  "hotpotqa_axiom_full_actions_wv2": {
+    "Accept": 87,
+    "Verify": 99,
+    "Escalate": 14
+  },
+  "b5_propuq_mas_status": {
+    "repo": "yaokunliu/PropUQ-MAS",
+    "arxiv": "2608.22130",
+    "venue": "EMNLP 2026",
+    "executed": false,
+    "reason": "No OPENAI_API_KEY configured in this environment; deferred to external API benchmark run."
+  },
+  "study3_matched_risk_reference": {
+    "hotpotqa_alpha_0_40": {
+      "C1": {
+        "alpha": 0.4,
+        "calibration": {
+          "alpha": 0.4,
+          "delta": 0.05,
+          "certified": false,
+          "selected_threshold": null,
+          "cal_n_total": 100,
+          "cal_n_accepted": 67,
+          "cal_n_errors": 36,
+          "cal_observed_risk": 0.5373,
+          "cal_ucb": 0.6421,
+          "cal_coverage": 0.67
+        },
+        "test": {
+          "threshold": null,
+          "test_n_total": 100,
+          "test_n_accepted": 0,
+          "test_n_errors": 0,
+          "test_observed_risk": 0.0,
+          "test_coverage": 0.0,
+          "test_joint_error": 0.0,
+          "within_alpha": null
+        }
+      },
+      "C3": {
+        "alpha": 0.4,
+        "calibration": {
+          "alpha": 0.4,
+          "delta": 0.05,
+          "certified": true,
+          "selected_threshold": 0.3,
+          "cal_n_total": 100,
+          "cal_n_accepted": 47,
+          "cal_n_errors": 11,
+          "cal_observed_risk": 0.234,
+          "cal_ucb": 0.3575,
+          "cal_coverage": 0.47
+        },
+        "test": {
+          "threshold": 0.3,
+          "test_n_total": 100,
+          "test_n_accepted": 43,
+          "test_n_errors": 13,
+          "test_observed_risk": 0.3023,
+          "test_coverage": 0.43,
+          "test_joint_error": 0.13,
+          "within_alpha": true
+        }
+      },
+      "axiom_full": {
+        "alpha": 0.4,
+        "calibration": {
+          "alpha": 0.4,
+          "delta": 0.05,
+          "certified": true,
+          "selected_threshold": 1.0,
+          "cal_n_total": 100,
+          "cal_n_accepted": 100,
+          "cal_n_errors": 29,
+          "cal_observed_risk": 0.29,
+          "cal_ucb": 0.3737,
+          "cal_coverage": 1.0
+        },
+        "test": {
+          "threshold": 1.0,
+          "test_n_total": 100,
+          "test_n_accepted": 100,
+          "test_n_errors": 36,
+          "test_observed_risk": 0.36,
+          "test_coverage": 1.0,
+          "test_joint_error": 0.36,
+          "within_alpha": true
+        }
+      }
+    },
+    "humaneval_alpha_0_10": {
+      "C1": {
+        "alpha": 0.1,
+        "calibration": {
+          "alpha": 0.1,
+          "delta": 0.05,
+          "certified": false,
+          "selected_threshold": null,
+          "cal_n_total": 50,
+          "cal_n_accepted": 24,
+          "cal_n_errors": 0,
+          "cal_observed_risk": 0.0,
+          "cal_ucb": 0.1173,
+          "cal_coverage": 0.48
+        },
+        "test": {
+          "threshold": null,
+          "test_n_total": 50,
+          "test_n_accepted": 0,
+          "test_n_errors": 0,
+          "test_observed_risk": 0.0,
+          "test_coverage": 0.0,
+          "test_joint_error": 0.0,
+          "within_alpha": null
+        }
+      },
+      "axiom_full_with_repair": {
+        "alpha": 0.1,
+        "calibration": {
+          "alpha": 0.1,
+          "delta": 0.05,
+          "certified": true,
+          "selected_threshold": 0.9,
+          "cal_n_total": 50,
+          "cal_n_accepted": 39,
+          "cal_n_errors": 0,
+          "cal_observed_risk": 0.0,
+          "cal_ucb": 0.0739,
+          "cal_coverage": 0.78
+        },
+        "test": {
+          "threshold": 0.9,
+          "test_n_total": 50,
+          "test_n_accepted": 42,
+          "test_n_errors": 2,
+          "test_observed_risk": 0.0476,
+          "test_coverage": 0.84,
+          "test_joint_error": 0.04,
+          "within_alpha": true
+        }
+      }
+    }
+  }
+}

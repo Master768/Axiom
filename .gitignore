@@ -1,0 +1,39 @@
+# --- SECRETS (NEVER COMMIT) ---
+api_keys.txt
+*.key
+*.pem
+.env
+.env.*
+
+# --- Python / uv / test caches ---
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# --- Unrelated / local workspace tooling ---
+3d animation/
+_bmad/
+.agents/
+skills-lock.json
+IEEE_conference-template-A4 (2).docx
+
+# --- LaTeX intermediate build artifacts (keep .tex and .pdf) ---
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+paper/*.toc
+paper/*.bbl
+paper/*.blg
+
+# --- OS / IDE ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

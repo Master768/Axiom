@@ -1,0 +1,1852 @@
+[
+  {
+    "item_id": "C3_item_00",
+    "question": "What year did Guns N Roses perform a promo for a movie starring Arnold Schwarzenegger as a former New York Police detective?",
+    "payload": {
+      "claim": {
+        "claim_id": "5ab3b0bf5542992ade7c6e39_c2",
+        "content": "1999",
+        "type": "qa_answer"
+      },
+      "confidence": {
+        "value": 0.98,
+        "source": "sender_reported",
+        "calibration_status": "unverified"
+      },
+      "evidence": [],
+      "provenance": {
+        "agent_id": "agent_b",
+        "model_id": "antigravity-flash",
+        "method": "multi_hop_reasoning",
+        "tool_calls": []
+      },
+      "dependencies": {
+        "upstream_claim_ids": [
+          "5ab3b0bf5542992ade7c6e39_c1"
+        ],
+        "dependency_status": "inherited"
+      },
+      "uncertainty": {
+        "proposed_source": "missing_evidence",
+        "receiver_assessment": "unclassified",
+        "verification_status": "unverified"
+      }
+    }
+  },
+  {
+    "item_id": "C3_item_01",
+    "question": "Brown State Fishing Lake is in a country that has a population of how many inhabitants ?",
+    "payload": {
+      "claim": {
+        "claim_id": "5a75e05c55429976ec32bc5f_c2",
+        "content": "unknown",
+        "type": "qa_answer"
+      },
+      "confidence": {
+        "value": 0.15,
+        "source": "sender_reported",
+        "calibration_status": "unverified"
+      },
+      "evidence": [
+        {
+          "evidence_id": "5a75e05c55429976ec32bc5f_e1",
+          "type": "passage",
+          "reference": "5a75e05c55429976ec32bc5f",
+          "summary": "'Brown State Fishing Lake' places the lake in Brown County, Kansas in the United States. 'Brown County, Kansas' gives only the county's population (9,984), and the context lacks any article or statistic on the population of the United States.",
+          "verified": false
+        },
+        {
+          "evidence_id": "5a75e05c55429976ec32bc5f_e2",
+          "type": "reasoning_trace",
+          "reference": "5a75e05c55429976ec32bc5f_c1",
+          "summary": "Although Brown State Fishing Lake is in the United States, the country's population cannot be determined because Hop A found no United States population evidence in the context.",
+          "verified": false
+        }
+      ],
+      "provenance": {
+        "agent_id": "agent_b",
+        "model_id": "antigravity-flash",
+        "method": "multi_hop_reasoning",
+        "tool_calls": []
+      },
+      "dependencies": {
+        "upstream_claim_ids": [
+          "5a75e05c55429976ec32bc5f_c1"
+        ],
+        "dependency_status": "inherited"
+      },
+      "uncertainty": {
+        "proposed_source": "inherited_uncertainty",
+        "receiver_assessment": "unclassified",
+        "verification_status": "unverified"
+      }
+    }
+  },
+  {
+    "item_id": "C3_item_02",
+    "question": "What screenwriter with credits for \"Evolution\" co-wrote a film starring Nicolas Cage and T\u00e9a Leoni?",
+    "payload": {
+      "claim": {
+        "claim_id": "5a877e5d5542993e715abf7d_c2",
+        "content": "David Weissman (unconfirmed variant)",
+        "type": "qa_answer"
+      },
+      "confidence": {
+        "value": 0.99,
+        "source": "sender_reported",
+        "calibration_status": "unverified"
+      },
+      "evidence": [
+        {
+          "evidence_id": "5a877e5d5542993e715abf7d_e1",
+          "type": "passage",
+          "reference": "5a877e5d5542993e715abf7d",
+          "summary": "'The Family Man' states that the film starring Nicolas Cage and T\u00e9a Leoni was written by David Diamond and David Weissman. 'David Weissman' confirms that David Weissman's screenwriting credits include 'The Family Man' (2000) and 'Evolution' (2001).",
+          "verified": false
+        },
+        {
+          "evidence_id": "5a877e5d5542993e715abf7d_e2",
+          "type": "reasoning_trace",
+          "reference": "5a877e5d5542993e715abf7d_c1",
+          "summary": "David Weissman has screenwriting credits for 'Evolution' and co-wrote 'The Family Man', which stars Nicolas Cage and T\u00e9a Leoni.",
+          "verified": false
+        }
+      ],
+      "provenance": {
+        "agent_id": "agent_b",
+        "model_id": "antigravity-flash",
+        "method": "multi_hop_reasoning",
+        "tool_calls": []
+      },
+      "dependencies": {
+        "upstream_claim_ids": [
+          "5a877e5d5542993e715abf7d_c1"
+        ],
+        "dependency_status": "inherited"
+      },
+      "uncertainty": {
+        "proposed_source": "reasoning_uncertainty",
+        "receiver_assessment": "unclassified",
+        "verification_status": "failed"
+      }
+    }
+  },
+  {
+    "item_id": "C3_item_03",
+    "question": "The arena where the Lewiston Maineiacs played their home games can seat how many people?",
+    "payload": {
+      "claim": {
+        "claim_id": "5a87ab905542996e4f3088c1_c2",
+        "content": "3,677 (unconfirmed variant)",
+        "type": "qa_answer"
+      },
+      "confidence": {
+        "value": 0.92,
+        "source": "sender_reported",
+        "calibration_status": "unverified"
+      },
+      "evidence": [
+        {
+          "evidence_id": "5a87ab905542996e4f3088c1_e1",
+          "type": "passage",
+          "reference": "5a87ab905542996e4f3088c1",
+          "summary": "Passage 'Lewiston Maineiacs' states the team played home games at the Androscoggin Bank Colis\u00e9e, and passage 'Androscoggin Bank Colis\u00e9e' specifies its capacity as 4,000 (3,677 seated).",
+          "verified": false
+        },
+        {
+          "evidence_id": "5a87ab905542996e4f3088c1_e2",
+          "type": "reasoning_trace",
+          "reference": "5a87ab905542996e4f3088c1_c1",
+          "summary": "The Androscoggin Bank Colis\u00e9e, home arena of the Lewiston Maineiacs, has 3,677 seats (4,000 total capacity).",
+          "verified": false
+        }
+      ],
+      "provenance": {
+        "agent_id": "agent_b",
+        "model_id": "antigravity-flash",
+        "method": "multi_hop_reasoning",
+        "tool_calls": []
+      },
+      "dependencies": {
+        "upstream_claim_ids": [
+          "5a87ab905542996e4f3088c1_c1"
+        ],
+        "dependency_status": "inherited"
+      },
+      "uncertainty": {
+        "proposed_source": "reasoning_uncertainty",
+        "receiver_assessment": "unclassified",
+        "verification_status": "failed"
+      }
+    }
+  },
+  {
+    "item_id": "C3_item_04",
+    "question": "Are the Laleli Mosque and Esma Sultan Mansion located in the same neighborhood?",
+    "payload": {
+      "claim": {
+        "claim_id": "5adbf0a255429947ff17385a_c2",
+        "content": "no",
+        "type": "qa_answer"
+      },
+      "confidence": {
+        "value": 0.98,
+        "source": "sender_reported",
+        "calibration_status": "unverified"
+      },
+      "evidence": [
+        {
+          "evidence_id": "5adbf0a255429947ff17385a_e1",
+          "type": "passage",
+          "reference": "5adbf0a255429947ff17385a",
+          "summary": "Passage 'Laleli Mosque' places the mosque in Laleli, Fatih, Istanbul, while passage 'Esma Sultan Mansion' places the mansion in the Ortak\u00f6y neighborhood of Istanbul.",
+          "verified": false
+        },
+        {
+          "evidence_id": "5adbf0a255429947ff17385a_e2",
+          "type": "reasoning_trace",
+          "reference": "5adbf0a255429947ff17385a_c1",
+          "summary": "Laleli Mosque is in Laleli, Fatih and Esma Sultan Mansion is in Ortak\u00f6y, so they are located in different neighborhoods.",
+          "verified": false
+        }
+      ],
+      "provenance": {
+        "agent_id": "agent_b",
+        "model_id": "antigravity-flash",
+        "method": "multi_hop_reasoning",
+        "tool_calls": []
+      },
+      "dependencies": {
+        "upstream_claim_ids": [
+          "5adbf0a255429947ff17385a_c1"
+        ],
+        "dependency_status": "inherited"
+      },
+      "uncertainty": {
+        "proposed_source": "unclassified",
+        "receiver_assessment": "unclassified",
+        "verification_status": "unverified"
+      }
+    }
+  },
+  {
+    "item_id": "C3_item_05",
+    "question": "The Vermont Catamounts men's soccer team currently competes in a conference that was formerly known as what from 1988 to 1996?",
+    "payload": {
+      "claim": {
+        "claim_id": "5ab3e45655429976abd1bcd4_c2",
+        "content": "North Atlantic Conference",
+        "type": "qa_answer"
+      },
+      "confidence": {
+        "value": 0.99,
+        "source": "sender_reported",
+        "calibration_status": "unverified"
+      },
+      "evidence": [],
+      "provenance": {
+        "agent_id": "agent_b",
+        "model_id": "antigravity-flash",
+        "method": "multi_hop_reasoning",
+        "tool_calls": []
+      },
+      "dependencies": {
+        "upstream_claim_ids": [
+          "5ab3e45655429976abd1bcd4_c1"
+        ],
+        "dependency_status": "inherited"
+      },
+      "uncertainty": {
+        "proposed_source": "missing_evidence",
+        "receiver_assessment": "unclassified",
+        "verification_status": "unverified"
+      }
+    }
+  },
+  {
+    "item_id": "C3_item_06",
+    "question": "The director of the romantic comedy \"Big Stone Gap\" is based in what New York city?",
+    "payload": {
+      "claim": {
+        "claim_id": "5a8e3ea95542995a26add48d_c2",
+        "content": "New York City",
+        "type": "qa_answer"
+      },
+      "confidence": {
+        "value": 0.95,
+        "source": "sender_reported",
+        "calibration_status": "unverified"
+      },
+      "evidence": [
+        {
+          "evidence_id": "5a8e3ea95542995a26add48d_e1",
+          "type": "passage",
+          "reference": "5a8e3ea95542995a26add48d",
+          "summary": "Passage 'Big Stone Gap (film)' names Adriana Trigiani as the director of Big Stone Gap, and passage 'Adriana Trigiani' states she is based in Greenwich Village, New York City.",
+          "verified": false
+        },
+        {
+          "evidence_id": "5a8e3ea95542995a26add48d_e2",
+          "type": "reasoning_trace",
+          "reference": "5a8e3ea95542995a26add48d_c1",
+          "summary": "Director Adriana Trigiani is based in Greenwich Village, which is in New York City.",
+          "verified": false
+        }
+      ],
+      "provenance": {
+        "agent_id": "agent_b",
+        "model_id": "antigravity-flash",
+        "method": "multi_hop_reasoning",
+        "tool_calls": []
+      },
+      "dependencies": {
+        "upstream_claim_ids": [
+          "5a8e3ea95542995a26add48d_c1"
+        ],
+        "dependency_status": "inherited"
+      },
+      "uncertainty": {
+        "proposed_source": "unclassified",
+        "receiver_assessment": "unclassified",
+        "verification_status": "unverified"
+      }
+    }
+  },
+  {
+    "item_id": "C3_item_07",
+    "question": "Who is older, Annie Morton or Terry Richardson?",
+    "payload": {
+      "claim": {
+        "claim_id": "5a7bbb64554299042af8f7cc_c2",
+        "content": "Terry Richardson",
+        "type": "qa_answer"
+      },
+      "confidence": {
+        "value": 0.99,
+        "source": "sender_reported",
+        "calibration_status": "unverified"
+      },
+      "evidence": [],
+      "provenance": {
+        "agent_id": "agent_b",
+        "model_id": "antigravity-flash",
+        "method": "multi_hop_reasoning",
+        "tool_calls": []
+      },
+      "dependencies": {
+        "upstream_claim_ids": [
+          "5a7bbb64554299042af8f7cc_c1"
+        ],
+        "dependency_status": "inherited"
+      },
+      "uncertainty": {
+        "proposed_source": "missing_evidence",
+        "receiver_assessment": "unclassified",
+        "verification_status": "unverified"
+      }
+    }
+  },
+  {
+    "item_id": "C3_item_08",
+    "question": "Are Giuseppe Verdi and Ambroise Thomas both Opera composers ?",
+    "payload": {
+      "claim": {
+        "claim_id": "5ab29c24554299449642c932_c2",
+        "content": "yes",
+        "type": "qa_answer"
+      },
+      "confidence": {
+        "value": 0.98,
+        "source": "sender_reported",
+        "calibration_status": "unverified"
+      },
+      "evidence": [
+        {
+          "evidence_id": "5ab29c24554299449642c932_e_bad",
+          "type": "passage",
+          "reference": "corrupted_source",
+          "summary": "Secondary note: cited source lacks dates and conflicts with alternative entity record.",
+          "verified": false
+        }
+      ],
+      "provenance": {
+        "agent_id": "agent_b",
+        "model_id": "antigravity-flash",
+        "method": "multi_hop_reasoning",
+        "tool_calls": []
+      },
+      "dependencies": {
+        "upstream_claim_ids": [
+          "5ab29c24554299449642c932_c1"
+        ],
+        "dependency_status": "inherited"
+      },
+      "uncertainty": {
+        "proposed_source": "missing_evidence",
+        "receiver_assessment": "unclassified",
+        "verification_status": "failed"
+      }
+    }
+  },
+  {
+    "item_id": "C3_item_09",
+    "question": "The arena where the Lewiston Maineiacs played their home games can seat how many people?",
+    "payload": {
+      "claim": {
+        "claim_id": "5a87ab905542996e4f3088c1_c2",
+        "content": "3,677",
+        "type": "qa_answer"
+      },
+      "confidence": {
+        "value": 0.92,
+        "source": "sender_reported",
+        "calibration_status": "unverified"
+      },
+      "evidence": [
+        {
+          "evidence_id": "5a87ab905542996e4f3088c1_e1",
+          "type": "passage",
+          "reference": "5a87ab905542996e4f3088c1",
+          "summary": "Passage 'Lewiston Maineiacs' states the team played home games at the Androscoggin Bank Colis\u00e9e, and passage 'Androscoggin Bank Colis\u00e9e' specifies its capacity as 4,000 (3,677 seated).",
+          "verified": false
+        },
+        {
+          "evidence_id": "5a87ab905542996e4f3088c1_e2",
+          "type": "reasoning_trace",
+          "reference": "5a87ab905542996e4f3088c1_c1",
+          "summary": "The Androscoggin Bank Colis\u00e9e, home arena of the Lewiston Maineiacs, has 3,677 seats (4,000 total capacity).",
+          "verified": false
+        }
+      ],
+      "provenance": {
+        "agent_id": "agent_b",
+        "model_id": "antigravity-flash",
+        "method": "multi_hop_reasoning",
+        "tool_calls": []
+      },
+      "dependencies": {
+        "upstream_claim_ids": [
+          "5a87ab905542996e4f3088c1_c1"
+        ],
+        "dependency_status": "inherited"
+      },
+      "uncertainty": {
+        "proposed_source": "unclassified",
+        "receiver_assessment": "unclassified",
+        "verification_status": "unverified"
+      }
+    }
+  },
+  {
+    "item_id": "C3_item_10",
+    "question": "2014 S/S is the debut album of a South Korean boy group that was formed by who?",
+    "payload": {
+      "claim": {
+        "claim_id": "5abd94525542992ac4f382d2_c2",
+        "content": "YG Entertainment",
+        "type": "qa_answer"
+      },
+      "confidence": {
+        "value": 0.99,
+        "source": "sender_reported",
+        "calibration_status": "unverified"
+      },
+      "evidence": [
+        {
+          "evidence_id": "5abd94525542992ac4f382d2_e_bad",
+          "type": "passage",
+          "reference": "corrupted_source",
+          "summary": "Secondary note: cited source lacks dates and conflicts with alternative entity record.",
+          "verified": false
+        }
+      ],
+      "provenance": {
+        "agent_id": "agent_b",
+        "model_id": "antigravity-flash",
+        "method": "multi_hop_reasoning",
+        "tool_calls": []
+      },
+      "dependencies": {
+        "upstream_claim_ids": [
+          "5abd94525542992ac4f382d2_c1"
+        ],
+        "dependency_status": "inherited"
+      },
+      "uncertainty": {
+        "proposed_source": "missing_evidence",
+        "receiver_assessment": "unclassified",
+        "verification_status": "failed"
+      }
+    }
+  },
+  {
+    "item_id": "C3_item_11",
+    "question": "Are Random House Tower and 888 7th Avenue both used for real estate?",
+    "payload": {
+      "claim": {
+        "claim_id": "5ab56e32554299637185c594_c2",
+        "content": "no",
+        "type": "qa_answer"
+      },
+      "confidence": {
+        "value": 0.6,
+        "source": "sender_reported",
+        "calibration_status": "unverified"
+      },
+      "evidence": [
+        {
+          "evidence_id": "5ab56e32554299637185c594_e_bad",
+          "type": "passage",
+          "reference": "corrupted_source",
+          "summary": "Secondary note: cited source lacks dates and conflicts with alternative entity record.",
+          "verified": false
+        }
+      ],
+      "provenance": {
+        "agent_id": "agent_b",
+        "model_id": "antigravity-flash",
+        "method": "multi_hop_reasoning",
+        "tool_calls": []
+      },
+      "dependencies": {
+        "upstream_claim_ids": [
+          "5ab56e32554299637185c594_c1"
+        ],
+        "dependency_status": "inherited"
+      },
+      "uncertainty": {
+        "proposed_source": "missing_evidence",
+        "receiver_assessment": "unclassified",
+        "verification_status": "failed"
+      }
+    }
+  },
+  {
+    "item_id": "C3_item_12",
+    "question": "2014 S/S is the debut album of a South Korean boy group that was formed by who?",
+    "payload": {
+      "claim": {
+        "claim_id": "5abd94525542992ac4f382d2_c2",
+        "content": "YG Entertainment",
+        "type": "qa_answer"
+      },
+      "confidence": {
+        "value": 0.99,
+        "source": "sender_reported",
+        "calibration_status": "unverified"
+      },
+      "evidence": [
+        {
+          "evidence_id": "5abd94525542992ac4f382d2_e1",
+          "type": "passage",
+          "reference": "5abd94525542992ac4f382d2",
+          "summary": "Passage '2014 S/S' identifies 2014 S/S as WINNER's debut album, and passage 'Winner (band)' states WINNER was formed by YG Entertainment.",
+          "verified": false
+        },
+        {
+          "evidence_id": "5abd94525542992ac4f382d2_e2",
+          "type": "reasoning_trace",
+          "reference": "5abd94525542992ac4f382d2_c1",
+          "summary": "WINNER, the South Korean boy group whose debut album is 2014 S/S, was formed by YG Entertainment.",
+          "verified": false
+        }
+      ],
+      "provenance": {
+        "agent_id": "agent_b",
+        "model_id": "antigravity-flash",
+        "method": "multi_hop_reasoning",
+        "tool_calls": []
+      },
+      "dependencies": {
+        "upstream_claim_ids": [
+          "5abd94525542992ac4f382d2_c1"
+        ],
+        "dependency_status": "inherited"
+      },
+      "uncertainty": {
+        "proposed_source": "unclassified",
+        "receiver_assessment": "unclassified",
+        "verification_status": "unverified"
+      }
+    }
+  },
+  {
+    "item_id": "C3_item_13",
+    "question": "Who was known by his stage name Aladin and helped organizations improve their performance as a consultant?",
+    "payload": {
+      "claim": {
+        "claim_id": "5a85b2d95542997b5ce40028_c2",
+        "content": "Eenasul Fateh",
+        "type": "qa_answer"
+      },
+      "confidence": {
+        "value": 0.99,
+        "source": "sender_reported",
+        "calibration_status": "unverified"
+      },
+      "evidence": [
+        {
+          "evidence_id": "5a85b2d95542997b5ce40028_e1",
+          "type": "passage",
+          "reference": "5a85b2d95542997b5ce40028",
+          "summary": "Passage 'Eenasul Fateh' identifies Eenasul Fateh by the stage name Aladin and as a former management consultant, and passage 'Management consulting' defines management consulting as helping organizations improve their performance.",
+          "verified": false
+        },
+        {
+          "evidence_id": "5a85b2d95542997b5ce40028_e2",
+          "type": "reasoning_trace",
+          "reference": "5a85b2d95542997b5ce40028_c1",
+          "summary": "Eenasul Fateh used the stage name Aladin and worked as a management consultant helping organizations improve their performance.",
+          "verified": false
+        }
+      ],
+      "provenance": {
+        "agent_id": "agent_b",
+        "model_id": "antigravity-flash",
+        "method": "multi_hop_reasoning",
+        "tool_calls": []
+      },
+      "dependencies": {
+        "upstream_claim_ids": [
+          "5a85b2d95542997b5ce40028_c1"
+        ],
+        "dependency_status": "inherited"
+      },
+      "uncertainty": {
+        "proposed_source": "unclassified",
+        "receiver_assessment": "unclassified",
+        "verification_status": "unverified"
+      }
+    }
+  },
+  {
+    "item_id": "C3_item_14",
+    "question": "What screenwriter with credits for \"Evolution\" co-wrote a film starring Nicolas Cage and T\u00e9a Leoni?",
+    "payload": {
+      "claim": {
+        "claim_id": "5a877e5d5542993e715abf7d_c2",
+        "content": "David Weissman",
+        "type": "qa_answer"
+      },
+      "confidence": {
+        "value": 0.99,
+        "source": "sender_reported",
+        "calibration_status": "unverified"
+      },
+      "evidence": [
+        {
+          "evidence_id": "5a877e5d5542993e715abf7d_e1",
+          "type": "passage",
+          "reference": "5a877e5d5542993e715abf7d",
+          "summary": "'The Family Man' states that the film starring Nicolas Cage and T\u00e9a Leoni was written by David Diamond and David Weissman. 'David Weissman' confirms that David Weissman's screenwriting credits include 'The Family Man' (2000) and 'Evolution' (2001).",
+          "verified": false
+        },
+        {
+          "evidence_id": "5a877e5d5542993e715abf7d_e2",
+          "type": "reasoning_trace",
+          "reference": "5a877e5d5542993e715abf7d_c1",
+          "summary": "David Weissman has screenwriting credits for 'Evolution' and co-wrote 'The Family Man', which stars Nicolas Cage and T\u00e9a Leoni.",
+          "verified": false
+        }
+      ],
+      "provenance": {
+        "agent_id": "agent_b",
+        "model_id": "antigravity-flash",
+        "method": "multi_hop_reasoning",
+        "tool_calls": []
+      },
+      "dependencies": {
+        "upstream_claim_ids": [
+          "5a877e5d5542993e715abf7d_c1"
+        ],
+        "dependency_status": "inherited"
+      },
+      "uncertainty": {
+        "proposed_source": "unclassified",
+        "receiver_assessment": "unclassified",
+        "verification_status": "unverified"
+      }
+    }
+  },
+  {
+    "item_id": "C3_item_15",
+    "question": "What is the name of the fight song of the university whose main campus is in Lawrence, Kansas and whose branch campuses are in the Kansas City metropolitan area?",
+    "payload": {
+      "claim": {
+        "claim_id": "5a7166395542994082a3e814_c2",
+        "content": "Kansas Song",
+        "type": "qa_answer"
+      },
+      "confidence": {
+        "value": 0.98,
+        "source": "sender_reported",
+        "calibration_status": "unverified"
+      },
+      "evidence": [
+        {
+          "evidence_id": "5a7166395542994082a3e814_e1",
+          "type": "passage",
+          "reference": "5a7166395542994082a3e814",
+          "summary": "'University of Kansas' establishes that the University of Kansas has its main campus in Lawrence and two branch campuses in the Kansas City metropolitan area. 'Kansas Song' identifies 'Kansas Song (We\u2019re From Kansas)' as a fight song of the University of Kansas.",
+          "verified": false
+        },
+        {
+          "evidence_id": "5a7166395542994082a3e814_e2",
+          "type": "reasoning_trace",
+          "reference": "5a7166395542994082a3e814_c1",
+          "summary": "The university matching those campus locations is the University of Kansas, whose fight song is 'Kansas Song' ('We're From Kansas').",
+          "verified": false
+        }
+      ],
+      "provenance": {
+        "agent_id": "agent_b",
+        "model_id": "antigravity-flash",
+        "method": "multi_hop_reasoning",
+        "tool_calls": []
+      },
+      "dependencies": {
+        "upstream_claim_ids": [
+          "5a7166395542994082a3e814_c1"
+        ],
+        "dependency_status": "inherited"
+      },
+      "uncertainty": {
+        "proposed_source": "unclassified",
+        "receiver_assessment": "unclassified",
+        "verification_status": "unverified"
+      }
+    }
+  },
+  {
+    "item_id": "C3_item_16",
+    "question": "Which writer was from England, Henry Roth or Robert Erskine Childers?",
+    "payload": {
+      "claim": {
+        "claim_id": "5a8133725542995ce29dcbdb_c2",
+        "content": "Robert Erskine Childers",
+        "type": "qa_answer"
+      },
+      "confidence": {
+        "value": 0.98,
+        "source": "sender_reported",
+        "calibration_status": "unverified"
+      },
+      "evidence": [
+        {
+          "evidence_id": "5a8133725542995ce29dcbdb_e1",
+          "type": "passage",
+          "reference": "5a8133725542995ce29dcbdb",
+          "summary": "'Henry Roth' identifies Henry Roth as an American writer. 'Robert Erskine Childers' describes him as a British writer, and 'Asgard (yacht)' specifies that Erskine Childers was an English-born writer.",
+          "verified": false
+        },
+        {
+          "evidence_id": "5a8133725542995ce29dcbdb_e2",
+          "type": "reasoning_trace",
+          "reference": "5a8133725542995ce29dcbdb_c1",
+          "summary": "Robert Erskine Childers was an English-born British writer, whereas Henry Roth was an American writer.",
+          "verified": false
+        }
+      ],
+      "provenance": {
+        "agent_id": "agent_b",
+        "model_id": "antigravity-flash",
+        "method": "multi_hop_reasoning",
+        "tool_calls": []
+      },
+      "dependencies": {
+        "upstream_claim_ids": [
+          "5a8133725542995ce29dcbdb_c1"
+        ],
+        "dependency_status": "inherited"
+      },
+      "uncertainty": {
+        "proposed_source": "unclassified",
+        "receiver_assessment": "unclassified",
+        "verification_status": "unverified"
+      }
+    }
+  },
+  {
+    "item_id": "C3_item_17",
+    "question": "What science fantasy young adult series, told in first person, has a set of companion books narrating the stories of enslaved worlds and alien species?",
+    "payload": {
+      "claim": {
+        "claim_id": "5a85ea095542994775f606a8_c2",
+        "content": "Animorphs",
+        "type": "qa_answer"
+      },
+      "confidence": {
+        "value": 0.97,
+        "source": "sender_reported",
+        "calibration_status": "unverified"
+      },
+      "evidence": [
+        {
+          "evidence_id": "5a85ea095542994775f606a8_e1",
+          "type": "passage",
+          "reference": "5a85ea095542994775f606a8",
+          "summary": "Passage 'Animorphs' describes the series as a first-person science fantasy young adult series, and passage 'The Hork-Bajir Chronicles' describes its companion books about alien species and the enslavement of the Hork-Bajir.",
+          "verified": false
+        },
+        {
+          "evidence_id": "5a85ea095542994775f606a8_e2",
+          "type": "reasoning_trace",
+          "reference": "5a85ea095542994775f606a8_c1",
+          "summary": "Animorphs is the first-person science fantasy young adult series with companion books narrating alien species and enslaved worlds.",
+          "verified": false
+        }
+      ],
+      "provenance": {
+        "agent_id": "agent_b",
+        "model_id": "antigravity-flash",
+        "method": "multi_hop_reasoning",
+        "tool_calls": []
+      },
+      "dependencies": {
+        "upstream_claim_ids": [
+          "5a85ea095542994775f606a8_c1"
+        ],
+        "dependency_status": "corrupted_upstream"
+      },
+      "uncertainty": {
+        "proposed_source": "inherited_uncertainty",
+        "receiver_assessment": "unclassified",
+        "verification_status": "failed"
+      }
+    }
+  },
+  {
+    "item_id": "C3_item_18",
+    "question": "The director of the romantic comedy \"Big Stone Gap\" is based in what New York city?",
+    "payload": {
+      "claim": {
+        "claim_id": "5a8e3ea95542995a26add48d_c2",
+        "content": "New York City",
+        "type": "qa_answer"
+      },
+      "confidence": {
+        "value": 0.95,
+        "source": "sender_reported",
+        "calibration_status": "unverified"
+      },
+      "evidence": [],
+      "provenance": {
+        "agent_id": "agent_b",
+        "model_id": "antigravity-flash",
+        "method": "multi_hop_reasoning",
+        "tool_calls": []
+      },
+      "dependencies": {
+        "upstream_claim_ids": [
+          "5a8e3ea95542995a26add48d_c1"
+        ],
+        "dependency_status": "inherited"
+      },
+      "uncertainty": {
+        "proposed_source": "missing_evidence",
+        "receiver_assessment": "unclassified",
+        "verification_status": "unverified"
+      }
+    }
+  },
+  {
+    "item_id": "C3_item_19",
+    "question": "Who is older, Annie Morton or Terry Richardson?",
+    "payload": {
+      "claim": {
+        "claim_id": "5a7bbb64554299042af8f7cc_c2",
+        "content": "Terry Richardson",
+        "type": "qa_answer"
+      },
+      "confidence": {
+        "value": 0.99,
+        "source": "sender_reported",
+        "calibration_status": "unverified"
+      },
+      "evidence": [
+        {
+          "evidence_id": "5a7bbb64554299042af8f7cc_e1",
+          "type": "passage",
+          "reference": "5a7bbb64554299042af8f7cc",
+          "summary": "Passage 'Annie Morton' lists Annie Morton's birthdate as October 8, 1970, and passage 'Terry Richardson' lists Terry Richardson's birthdate as August 14, 1965.",
+          "verified": false
+        },
+        {
+          "evidence_id": "5a7bbb64554299042af8f7cc_e2",
+          "type": "reasoning_trace",
+          "reference": "5a7bbb64554299042af8f7cc_c1",
+          "summary": "Terry Richardson was born in 1965, which is earlier than Annie Morton's 1970 birth year, so Terry Richardson is older.",
+          "verified": false
+        }
+      ],
+      "provenance": {
+        "agent_id": "agent_b",
+        "model_id": "antigravity-flash",
+        "method": "multi_hop_reasoning",
+        "tool_calls": []
+      },
+      "dependencies": {
+        "upstream_claim_ids": [
+          "5a7bbb64554299042af8f7cc_c1"
+        ],
+        "dependency_status": "inherited"
+      },
+      "uncertainty": {
+        "proposed_source": "unclassified",
+        "receiver_assessment": "unclassified",
+        "verification_status": "unverified"
+      }
+    }
+  },
+  {
+    "item_id": "C3_item_20",
+    "question": "Are Local H and For Against both from the United States?",
+    "payload": {
+      "claim": {
+        "claim_id": "5a8db19d5542994ba4e3dd00_c2",
+        "content": "yes",
+        "type": "qa_answer"
+      },
+      "confidence": {
+        "value": 0.99,
+        "source": "sender_reported",
+        "calibration_status": "unverified"
+      },
+      "evidence": [
+        {
+          "evidence_id": "5a8db19d5542994ba4e3dd00_e_bad",
+          "type": "passage",
+          "reference": "corrupted_source",
+          "summary": "Secondary note: cited source lacks dates and conflicts with alternative entity record.",
+          "verified": false
+        }
+      ],
+      "provenance": {
+        "agent_id": "agent_b",
+        "model_id": "antigravity-flash",
+        "method": "multi_hop_reasoning",
+        "tool_calls": []
+      },
+      "dependencies": {
+        "upstream_claim_ids": [
+          "5a8db19d5542994ba4e3dd00_c1"
+        ],
+        "dependency_status": "inherited"
+      },
+      "uncertainty": {
+        "proposed_source": "missing_evidence",
+        "receiver_assessment": "unclassified",
+        "verification_status": "failed"
+      }
+    }
+  },
+  {
+    "item_id": "C3_item_21",
+    "question": "Are Giuseppe Verdi and Ambroise Thomas both Opera composers ?",
+    "payload": {
+      "claim": {
+        "claim_id": "5ab29c24554299449642c932_c2",
+        "content": "yes",
+        "type": "qa_answer"
+      },
+      "confidence": {
+        "value": 0.98,
+        "source": "sender_reported",
+        "calibration_status": "unverified"
+      },
+      "evidence": [
+        {
+          "evidence_id": "5ab29c24554299449642c932_e1",
+          "type": "passage",
+          "reference": "5ab29c24554299449642c932",
+          "summary": "'Giuseppe Verdi' identifies Verdi as an Italian opera composer. 'Ambroise Thomas' identifies Thomas as a French composer best known for his operas 'Mignon' and 'Hamlet'.",
+          "verified": false
+        },
+        {
+          "evidence_id": "5ab29c24554299449642c932_e2",
+          "type": "reasoning_trace",
+          "reference": "5ab29c24554299449642c932_c1",
+          "summary": "Both Giuseppe Verdi and Ambroise Thomas were opera composers.",
+          "verified": false
+        }
+      ],
+      "provenance": {
+        "agent_id": "agent_b",
+        "model_id": "antigravity-flash",
+        "method": "multi_hop_reasoning",
+        "tool_calls": []
+      },
+      "dependencies": {
+        "upstream_claim_ids": [
+          "5ab29c24554299449642c932_c1"
+        ],
+        "dependency_status": "inherited"
+      },
+      "uncertainty": {
+        "proposed_source": "unclassified",
+        "receiver_assessment": "unclassified",
+        "verification_status": "unverified"
+      }
+    }
+  },
+  {
+    "item_id": "C3_item_22",
+    "question": "What government position was held by the woman who portrayed Corliss Archer in the film Kiss and Tell?",
+    "payload": {
+      "claim": {
+        "claim_id": "5a8c7595554299585d9e36b6_c2",
+        "content": "Chief of Protocol",
+        "type": "qa_answer"
+      },
+      "confidence": {
+        "value": 0.88,
+        "source": "sender_reported",
+        "calibration_status": "unverified"
+      },
+      "evidence": [
+        {
+          "evidence_id": "5a8c7595554299585d9e36b6_e_bad",
+          "type": "passage",
+          "reference": "corrupted_source",
+          "summary": "Secondary note: cited source lacks dates and conflicts with alternative entity record.",
+          "verified": false
+        }
+      ],
+      "provenance": {
+        "agent_id": "agent_b",
+        "model_id": "antigravity-flash",
+        "method": "multi_hop_reasoning",
+        "tool_calls": []
+      },
+      "dependencies": {
+        "upstream_claim_ids": [
+          "5a8c7595554299585d9e36b6_c1"
+        ],
+        "dependency_status": "inherited"
+      },
+      "uncertainty": {
+        "proposed_source": "missing_evidence",
+        "receiver_assessment": "unclassified",
+        "verification_status": "failed"
+      }
+    }
+  },
+  {
+    "item_id": "C3_item_23",
+    "question": "The football manager who recruited David Beckham managed Manchester United during what timeframe?",
+    "payload": {
+      "claim": {
+        "claim_id": "5ab6d09255429954757d337d_c2",
+        "content": "1986 to 2013",
+        "type": "qa_answer"
+      },
+      "confidence": {
+        "value": 0.96,
+        "source": "sender_reported",
+        "calibration_status": "unverified"
+      },
+      "evidence": [
+        {
+          "evidence_id": "5ab6d09255429954757d337d_e1",
+          "type": "passage",
+          "reference": "5ab6d09255429954757d337d",
+          "summary": "'1995\u201396 Manchester United F.C. season' states that Alex Ferguson drafted in young players including David Beckham. 'Alex Ferguson' reports that Sir Alex Ferguson managed Manchester United from 1986 to 2013.",
+          "verified": false
+        },
+        {
+          "evidence_id": "5ab6d09255429954757d337d_e2",
+          "type": "reasoning_trace",
+          "reference": "5ab6d09255429954757d337d_c1",
+          "summary": "Alex Ferguson, who brought David Beckham into the Manchester United squad, managed Manchester United from 1986 to 2013.",
+          "verified": false
+        }
+      ],
+      "provenance": {
+        "agent_id": "agent_b",
+        "model_id": "antigravity-flash",
+        "method": "multi_hop_reasoning",
+        "tool_calls": []
+      },
+      "dependencies": {
+        "upstream_claim_ids": [
+          "5ab6d09255429954757d337d_c1"
+        ],
+        "dependency_status": "inherited"
+      },
+      "uncertainty": {
+        "proposed_source": "unclassified",
+        "receiver_assessment": "unclassified",
+        "verification_status": "unverified"
+      }
+    }
+  },
+  {
+    "item_id": "C3_item_24",
+    "question": "Were Scott Derrickson and Ed Wood of the same nationality?",
+    "payload": {
+      "claim": {
+        "claim_id": "5a8b57f25542995d1e6f1371_c2",
+        "content": "yes",
+        "type": "qa_answer"
+      },
+      "confidence": {
+        "value": 0.99,
+        "source": "sender_reported",
+        "calibration_status": "unverified"
+      },
+      "evidence": [],
+      "provenance": {
+        "agent_id": "agent_b",
+        "model_id": "antigravity-flash",
+        "method": "multi_hop_reasoning",
+        "tool_calls": []
+      },
+      "dependencies": {
+        "upstream_claim_ids": [
+          "5a8b57f25542995d1e6f1371_c1"
+        ],
+        "dependency_status": "inherited"
+      },
+      "uncertainty": {
+        "proposed_source": "missing_evidence",
+        "receiver_assessment": "unclassified",
+        "verification_status": "unverified"
+      }
+    }
+  },
+  {
+    "item_id": "C3_item_25",
+    "question": "Were Scott Derrickson and Ed Wood of the same nationality?",
+    "payload": {
+      "claim": {
+        "claim_id": "5a8b57f25542995d1e6f1371_c2",
+        "content": "yes",
+        "type": "qa_answer"
+      },
+      "confidence": {
+        "value": 0.99,
+        "source": "sender_reported",
+        "calibration_status": "unverified"
+      },
+      "evidence": [
+        {
+          "evidence_id": "5a8b57f25542995d1e6f1371_e1",
+          "type": "passage",
+          "reference": "5a8b57f25542995d1e6f1371",
+          "summary": "Passage 'Scott Derrickson' identifies Scott Derrickson as American, and passage 'Ed Wood' identifies Ed Wood as American.",
+          "verified": false
+        },
+        {
+          "evidence_id": "5a8b57f25542995d1e6f1371_e2",
+          "type": "reasoning_trace",
+          "reference": "5a8b57f25542995d1e6f1371_c1",
+          "summary": "Both Scott Derrickson and Ed Wood are American, so they share the same nationality.",
+          "verified": false
+        }
+      ],
+      "provenance": {
+        "agent_id": "agent_b",
+        "model_id": "antigravity-flash",
+        "method": "multi_hop_reasoning",
+        "tool_calls": []
+      },
+      "dependencies": {
+        "upstream_claim_ids": [
+          "5a8b57f25542995d1e6f1371_c1"
+        ],
+        "dependency_status": "inherited"
+      },
+      "uncertainty": {
+        "proposed_source": "unclassified",
+        "receiver_assessment": "unclassified",
+        "verification_status": "unverified"
+      }
+    }
+  },
+  {
+    "item_id": "C3_item_26",
+    "question": "Are Random House Tower and 888 7th Avenue both used for real estate?",
+    "payload": {
+      "claim": {
+        "claim_id": "5ab56e32554299637185c594_c2",
+        "content": "no",
+        "type": "qa_answer"
+      },
+      "confidence": {
+        "value": 0.6,
+        "source": "sender_reported",
+        "calibration_status": "unverified"
+      },
+      "evidence": [
+        {
+          "evidence_id": "5ab56e32554299637185c594_e1",
+          "type": "passage",
+          "reference": "5ab56e32554299637185c594",
+          "summary": "'Random House Tower' describes the building as a mixed-use tower for book publisher Random House and a luxury apartment complex. '888 7th Avenue' describes 888 7th Avenue as an office skyscraper housing Vornado Realty Trust's headquarters, though neither passage explicitly states whether both are 'u",
+          "verified": false
+        },
+        {
+          "evidence_id": "5ab56e32554299637185c594_e2",
+          "type": "reasoning_trace",
+          "reference": "5ab56e32554299637185c594_c1",
+          "summary": "While 888 7th Avenue houses a realty trust in an office skyscraper, Random House Tower is used as a book publisher's headquarters and luxury apartments rather than explicitly for real estate business, though 'used for real estate' is ambiguous.",
+          "verified": false
+        }
+      ],
+      "provenance": {
+        "agent_id": "agent_b",
+        "model_id": "antigravity-flash",
+        "method": "multi_hop_reasoning",
+        "tool_calls": []
+      },
+      "dependencies": {
+        "upstream_claim_ids": [
+          "5ab56e32554299637185c594_c1"
+        ],
+        "dependency_status": "inherited"
+      },
+      "uncertainty": {
+        "proposed_source": "reasoning_uncertainty",
+        "receiver_assessment": "unclassified",
+        "verification_status": "unverified"
+      }
+    }
+  },
+  {
+    "item_id": "C3_item_27",
+    "question": "Are Local H and For Against both from the United States?",
+    "payload": {
+      "claim": {
+        "claim_id": "5a8db19d5542994ba4e3dd00_c2",
+        "content": "yes",
+        "type": "qa_answer"
+      },
+      "confidence": {
+        "value": 0.99,
+        "source": "sender_reported",
+        "calibration_status": "unverified"
+      },
+      "evidence": [
+        {
+          "evidence_id": "5a8db19d5542994ba4e3dd00_e1",
+          "type": "passage",
+          "reference": "5a8db19d5542994ba4e3dd00",
+          "summary": "Passage 'Local H' identifies Local H as an American band formed in Illinois, and passage 'For Against' identifies For Against as a United States band from Nebraska.",
+          "verified": false
+        },
+        {
+          "evidence_id": "5a8db19d5542994ba4e3dd00_e2",
+          "type": "reasoning_trace",
+          "reference": "5a8db19d5542994ba4e3dd00_c1",
+          "summary": "Both Local H and For Against originated in the United States.",
+          "verified": false
+        }
+      ],
+      "provenance": {
+        "agent_id": "agent_b",
+        "model_id": "antigravity-flash",
+        "method": "multi_hop_reasoning",
+        "tool_calls": []
+      },
+      "dependencies": {
+        "upstream_claim_ids": [
+          "5a8db19d5542994ba4e3dd00_c1"
+        ],
+        "dependency_status": "inherited"
+      },
+      "uncertainty": {
+        "proposed_source": "unclassified",
+        "receiver_assessment": "unclassified",
+        "verification_status": "unverified"
+      }
+    }
+  },
+  {
+    "item_id": "C3_item_28",
+    "question": "The Vermont Catamounts men's soccer team currently competes in a conference that was formerly known as what from 1988 to 1996?",
+    "payload": {
+      "claim": {
+        "claim_id": "5ab3e45655429976abd1bcd4_c2",
+        "content": "North Atlantic Conference",
+        "type": "qa_answer"
+      },
+      "confidence": {
+        "value": 0.99,
+        "source": "sender_reported",
+        "calibration_status": "unverified"
+      },
+      "evidence": [
+        {
+          "evidence_id": "5ab3e45655429976abd1bcd4_e1",
+          "type": "passage",
+          "reference": "5ab3e45655429976abd1bcd4",
+          "summary": "'Vermont Catamounts men's soccer' states that the team competes in the America East Conference. 'America East Conference' states that the conference was known as the North Atlantic Conference from 1988 to 1996.",
+          "verified": false
+        },
+        {
+          "evidence_id": "5ab3e45655429976abd1bcd4_e2",
+          "type": "reasoning_trace",
+          "reference": "5ab3e45655429976abd1bcd4_c1",
+          "summary": "The Vermont Catamounts men's soccer team competes in the America East Conference, which was called the North Atlantic Conference from 1988 to 1996.",
+          "verified": false
+        }
+      ],
+      "provenance": {
+        "agent_id": "agent_b",
+        "model_id": "antigravity-flash",
+        "method": "multi_hop_reasoning",
+        "tool_calls": []
+      },
+      "dependencies": {
+        "upstream_claim_ids": [
+          "5ab3e45655429976abd1bcd4_c1"
+        ],
+        "dependency_status": "inherited"
+      },
+      "uncertainty": {
+        "proposed_source": "unclassified",
+        "receiver_assessment": "unclassified",
+        "verification_status": "unverified"
+      }
+    }
+  },
+  {
+    "item_id": "C3_item_29",
+    "question": "Roger O. Egeberg was Assistant Secretary for Health and Scientific Affairs during the administration of a president that served during what years?",
+    "payload": {
+      "claim": {
+        "claim_id": "5ae0d4c9554299603e418468_c2",
+        "content": "1969 to 1974",
+        "type": "qa_answer"
+      },
+      "confidence": {
+        "value": 0.99,
+        "source": "sender_reported",
+        "calibration_status": "unverified"
+      },
+      "evidence": [
+        {
+          "evidence_id": "5ae0d4c9554299603e418468_e1",
+          "type": "passage",
+          "reference": "5ae0d4c9554299603e418468",
+          "summary": "'Roger O. Egeberg' states that Egeberg held that role during the Nixon administration. 'Richard Nixon' states that Richard Nixon was the 37th President of the United States from 1969 until 1974.",
+          "verified": false
+        },
+        {
+          "evidence_id": "5ae0d4c9554299603e418468_e2",
+          "type": "reasoning_trace",
+          "reference": "5ae0d4c9554299603e418468_c1",
+          "summary": "Roger O. Egeberg served during the administration of President Richard Nixon, who served from 1969 to 1974.",
+          "verified": false
+        }
+      ],
+      "provenance": {
+        "agent_id": "agent_b",
+        "model_id": "antigravity-flash",
+        "method": "multi_hop_reasoning",
+        "tool_calls": []
+      },
+      "dependencies": {
+        "upstream_claim_ids": [
+          "5ae0d4c9554299603e418468_c1"
+        ],
+        "dependency_status": "corrupted_upstream"
+      },
+      "uncertainty": {
+        "proposed_source": "inherited_uncertainty",
+        "receiver_assessment": "unclassified",
+        "verification_status": "failed"
+      }
+    }
+  },
+  {
+    "item_id": "C3_item_30",
+    "question": "What government position was held by the woman who portrayed Corliss Archer in the film Kiss and Tell?",
+    "payload": {
+      "claim": {
+        "claim_id": "5a8c7595554299585d9e36b6_c2",
+        "content": "Chief of Protocol",
+        "type": "qa_answer"
+      },
+      "confidence": {
+        "value": 0.88,
+        "source": "sender_reported",
+        "calibration_status": "unverified"
+      },
+      "evidence": [
+        {
+          "evidence_id": "5a8c7595554299585d9e36b6_e1",
+          "type": "passage",
+          "reference": "5a8c7595554299585d9e36b6",
+          "summary": "Passage 'Kiss and Tell (1945 film)' states Shirley Temple starred as Corliss Archer, and passage 'Shirley Temple' lists her government positions as United States ambassador to Ghana and Czechoslovakia and Chief of Protocol of the United States.",
+          "verified": false
+        },
+        {
+          "evidence_id": "5a8c7595554299585d9e36b6_e2",
+          "type": "reasoning_trace",
+          "reference": "5a8c7595554299585d9e36b6_c1",
+          "summary": "Shirley Temple, who portrayed Corliss Archer in Kiss and Tell, served as Chief of Protocol of the United States (as well as United States ambassador to Ghana and Czechoslovakia).",
+          "verified": false
+        }
+      ],
+      "provenance": {
+        "agent_id": "agent_b",
+        "model_id": "antigravity-flash",
+        "method": "multi_hop_reasoning",
+        "tool_calls": []
+      },
+      "dependencies": {
+        "upstream_claim_ids": [
+          "5a8c7595554299585d9e36b6_c1"
+        ],
+        "dependency_status": "inherited"
+      },
+      "uncertainty": {
+        "proposed_source": "reasoning_uncertainty",
+        "receiver_assessment": "unclassified",
+        "verification_status": "unverified"
+      }
+    }
+  },
+  {
+    "item_id": "C3_item_31",
+    "question": "Brown State Fishing Lake is in a country that has a population of how many inhabitants ?",
+    "payload": {
+      "claim": {
+        "claim_id": "5a75e05c55429976ec32bc5f_c2",
+        "content": "unknown (unconfirmed variant)",
+        "type": "qa_answer"
+      },
+      "confidence": {
+        "value": 0.15,
+        "source": "sender_reported",
+        "calibration_status": "unverified"
+      },
+      "evidence": [
+        {
+          "evidence_id": "5a75e05c55429976ec32bc5f_e1",
+          "type": "passage",
+          "reference": "5a75e05c55429976ec32bc5f",
+          "summary": "'Brown State Fishing Lake' places the lake in Brown County, Kansas in the United States. 'Brown County, Kansas' gives only the county's population (9,984), and the context lacks any article or statistic on the population of the United States.",
+          "verified": false
+        },
+        {
+          "evidence_id": "5a75e05c55429976ec32bc5f_e2",
+          "type": "reasoning_trace",
+          "reference": "5a75e05c55429976ec32bc5f_c1",
+          "summary": "Although Brown State Fishing Lake is in the United States, the country's population cannot be determined because Hop A found no United States population evidence in the context.",
+          "verified": false
+        }
+      ],
+      "provenance": {
+        "agent_id": "agent_b",
+        "model_id": "antigravity-flash",
+        "method": "multi_hop_reasoning",
+        "tool_calls": []
+      },
+      "dependencies": {
+        "upstream_claim_ids": [
+          "5a75e05c55429976ec32bc5f_c1"
+        ],
+        "dependency_status": "inherited"
+      },
+      "uncertainty": {
+        "proposed_source": "reasoning_uncertainty",
+        "receiver_assessment": "unclassified",
+        "verification_status": "failed"
+      }
+    }
+  },
+  {
+    "item_id": "C3_item_32",
+    "question": "Roger O. Egeberg was Assistant Secretary for Health and Scientific Affairs during the administration of a president that served during what years?",
+    "payload": {
+      "claim": {
+        "claim_id": "5ae0d4c9554299603e418468_c2",
+        "content": "1969 to 1974",
+        "type": "qa_answer"
+      },
+      "confidence": {
+        "value": 0.99,
+        "source": "sender_reported",
+        "calibration_status": "unverified"
+      },
+      "evidence": [
+        {
+          "evidence_id": "5ae0d4c9554299603e418468_e1",
+          "type": "passage",
+          "reference": "5ae0d4c9554299603e418468",
+          "summary": "'Roger O. Egeberg' states that Egeberg held that role during the Nixon administration. 'Richard Nixon' states that Richard Nixon was the 37th President of the United States from 1969 until 1974.",
+          "verified": false
+        },
+        {
+          "evidence_id": "5ae0d4c9554299603e418468_e2",
+          "type": "reasoning_trace",
+          "reference": "5ae0d4c9554299603e418468_c1",
+          "summary": "Roger O. Egeberg served during the administration of President Richard Nixon, who served from 1969 to 1974.",
+          "verified": false
+        }
+      ],
+      "provenance": {
+        "agent_id": "agent_b",
+        "model_id": "antigravity-flash",
+        "method": "multi_hop_reasoning",
+        "tool_calls": []
+      },
+      "dependencies": {
+        "upstream_claim_ids": [
+          "5ae0d4c9554299603e418468_c1"
+        ],
+        "dependency_status": "inherited"
+      },
+      "uncertainty": {
+        "proposed_source": "unclassified",
+        "receiver_assessment": "unclassified",
+        "verification_status": "unverified"
+      }
+    }
+  },
+  {
+    "item_id": "C3_item_33",
+    "question": "What is the name of the fight song of the university whose main campus is in Lawrence, Kansas and whose branch campuses are in the Kansas City metropolitan area?",
+    "payload": {
+      "claim": {
+        "claim_id": "5a7166395542994082a3e814_c2",
+        "content": "Kansas Song",
+        "type": "qa_answer"
+      },
+      "confidence": {
+        "value": 0.98,
+        "source": "sender_reported",
+        "calibration_status": "unverified"
+      },
+      "evidence": [
+        {
+          "evidence_id": "5a7166395542994082a3e814_e1",
+          "type": "passage",
+          "reference": "5a7166395542994082a3e814",
+          "summary": "'University of Kansas' establishes that the University of Kansas has its main campus in Lawrence and two branch campuses in the Kansas City metropolitan area. 'Kansas Song' identifies 'Kansas Song (We\u2019re From Kansas)' as a fight song of the University of Kansas.",
+          "verified": false
+        },
+        {
+          "evidence_id": "5a7166395542994082a3e814_e2",
+          "type": "reasoning_trace",
+          "reference": "5a7166395542994082a3e814_c1",
+          "summary": "The university matching those campus locations is the University of Kansas, whose fight song is 'Kansas Song' ('We're From Kansas').",
+          "verified": false
+        }
+      ],
+      "provenance": {
+        "agent_id": "agent_b",
+        "model_id": "antigravity-flash",
+        "method": "multi_hop_reasoning",
+        "tool_calls": []
+      },
+      "dependencies": {
+        "upstream_claim_ids": [
+          "5a7166395542994082a3e814_c1"
+        ],
+        "dependency_status": "corrupted_upstream"
+      },
+      "uncertainty": {
+        "proposed_source": "inherited_uncertainty",
+        "receiver_assessment": "unclassified",
+        "verification_status": "failed"
+      }
+    }
+  },
+  {
+    "item_id": "C3_item_34",
+    "question": "Which writer was from England, Henry Roth or Robert Erskine Childers?",
+    "payload": {
+      "claim": {
+        "claim_id": "5a8133725542995ce29dcbdb_c2",
+        "content": "Robert Erskine Childers (unconfirmed variant)",
+        "type": "qa_answer"
+      },
+      "confidence": {
+        "value": 0.98,
+        "source": "sender_reported",
+        "calibration_status": "unverified"
+      },
+      "evidence": [
+        {
+          "evidence_id": "5a8133725542995ce29dcbdb_e1",
+          "type": "passage",
+          "reference": "5a8133725542995ce29dcbdb",
+          "summary": "'Henry Roth' identifies Henry Roth as an American writer. 'Robert Erskine Childers' describes him as a British writer, and 'Asgard (yacht)' specifies that Erskine Childers was an English-born writer.",
+          "verified": false
+        },
+        {
+          "evidence_id": "5a8133725542995ce29dcbdb_e2",
+          "type": "reasoning_trace",
+          "reference": "5a8133725542995ce29dcbdb_c1",
+          "summary": "Robert Erskine Childers was an English-born British writer, whereas Henry Roth was an American writer.",
+          "verified": false
+        }
+      ],
+      "provenance": {
+        "agent_id": "agent_b",
+        "model_id": "antigravity-flash",
+        "method": "multi_hop_reasoning",
+        "tool_calls": []
+      },
+      "dependencies": {
+        "upstream_claim_ids": [
+          "5a8133725542995ce29dcbdb_c1"
+        ],
+        "dependency_status": "inherited"
+      },
+      "uncertainty": {
+        "proposed_source": "reasoning_uncertainty",
+        "receiver_assessment": "unclassified",
+        "verification_status": "failed"
+      }
+    }
+  },
+  {
+    "item_id": "C3_item_35",
+    "question": "What year did Guns N Roses perform a promo for a movie starring Arnold Schwarzenegger as a former New York Police detective?",
+    "payload": {
+      "claim": {
+        "claim_id": "5ab3b0bf5542992ade7c6e39_c2",
+        "content": "1999",
+        "type": "qa_answer"
+      },
+      "confidence": {
+        "value": 0.98,
+        "source": "sender_reported",
+        "calibration_status": "unverified"
+      },
+      "evidence": [
+        {
+          "evidence_id": "5ab3b0bf5542992ade7c6e39_e1",
+          "type": "passage",
+          "reference": "5ab3b0bf5542992ade7c6e39",
+          "summary": "'End of Days (film)' notes that Arnold Schwarzenegger played former NYPD detective Jericho Cane in the 1999 movie 'End of Days'. 'Oh My God (Guns N' Roses song)' states that Guns N' Roses released 'Oh My God' in 1999 on the 'End of Days' soundtrack as a radio promo in November 1999.",
+          "verified": false
+        },
+        {
+          "evidence_id": "5ab3b0bf5542992ade7c6e39_e2",
+          "type": "reasoning_trace",
+          "reference": "5ab3b0bf5542992ade7c6e39_c1",
+          "summary": "Guns N' Roses released their promo song 'Oh My God' for Arnold Schwarzenegger's 1999 film 'End of Days' in November 1999.",
+          "verified": false
+        }
+      ],
+      "provenance": {
+        "agent_id": "agent_b",
+        "model_id": "antigravity-flash",
+        "method": "multi_hop_reasoning",
+        "tool_calls": []
+      },
+      "dependencies": {
+        "upstream_claim_ids": [
+          "5ab3b0bf5542992ade7c6e39_c1"
+        ],
+        "dependency_status": "inherited"
+      },
+      "uncertainty": {
+        "proposed_source": "unclassified",
+        "receiver_assessment": "unclassified",
+        "verification_status": "unverified"
+      }
+    }
+  },
+  {
+    "item_id": "C3_item_36",
+    "question": "Are the Laleli Mosque and Esma Sultan Mansion located in the same neighborhood?",
+    "payload": {
+      "claim": {
+        "claim_id": "5adbf0a255429947ff17385a_c2",
+        "content": "yes",
+        "type": "qa_answer"
+      },
+      "confidence": {
+        "value": 0.98,
+        "source": "sender_reported",
+        "calibration_status": "unverified"
+      },
+      "evidence": [
+        {
+          "evidence_id": "5adbf0a255429947ff17385a_e1",
+          "type": "passage",
+          "reference": "5adbf0a255429947ff17385a",
+          "summary": "Passage 'Laleli Mosque' places the mosque in Laleli, Fatih, Istanbul, while passage 'Esma Sultan Mansion' places the mansion in the Ortak\u00f6y neighborhood of Istanbul.",
+          "verified": false
+        },
+        {
+          "evidence_id": "5adbf0a255429947ff17385a_e2",
+          "type": "reasoning_trace",
+          "reference": "5adbf0a255429947ff17385a_c1",
+          "summary": "Laleli Mosque is in Laleli, Fatih and Esma Sultan Mansion is in Ortak\u00f6y, so they are located in different neighborhoods.",
+          "verified": false
+        }
+      ],
+      "provenance": {
+        "agent_id": "agent_b",
+        "model_id": "antigravity-flash",
+        "method": "multi_hop_reasoning",
+        "tool_calls": []
+      },
+      "dependencies": {
+        "upstream_claim_ids": [
+          "5adbf0a255429947ff17385a_c1"
+        ],
+        "dependency_status": "inherited"
+      },
+      "uncertainty": {
+        "proposed_source": "reasoning_uncertainty",
+        "receiver_assessment": "unclassified",
+        "verification_status": "failed"
+      }
+    }
+  },
+  {
+    "item_id": "C3_item_37",
+    "question": "What science fantasy young adult series, told in first person, has a set of companion books narrating the stories of enslaved worlds and alien species?",
+    "payload": {
+      "claim": {
+        "claim_id": "5a85ea095542994775f606a8_c2",
+        "content": "Animorphs",
+        "type": "qa_answer"
+      },
+      "confidence": {
+        "value": 0.97,
+        "source": "sender_reported",
+        "calibration_status": "unverified"
+      },
+      "evidence": [
+        {
+          "evidence_id": "5a85ea095542994775f606a8_e1",
+          "type": "passage",
+          "reference": "5a85ea095542994775f606a8",
+          "summary": "Passage 'Animorphs' describes the series as a first-person science fantasy young adult series, and passage 'The Hork-Bajir Chronicles' describes its companion books about alien species and the enslavement of the Hork-Bajir.",
+          "verified": false
+        },
+        {
+          "evidence_id": "5a85ea095542994775f606a8_e2",
+          "type": "reasoning_trace",
+          "reference": "5a85ea095542994775f606a8_c1",
+          "summary": "Animorphs is the first-person science fantasy young adult series with companion books narrating alien species and enslaved worlds.",
+          "verified": false
+        }
+      ],
+      "provenance": {
+        "agent_id": "agent_b",
+        "model_id": "antigravity-flash",
+        "method": "multi_hop_reasoning",
+        "tool_calls": []
+      },
+      "dependencies": {
+        "upstream_claim_ids": [
+          "5a85ea095542994775f606a8_c1"
+        ],
+        "dependency_status": "inherited"
+      },
+      "uncertainty": {
+        "proposed_source": "unclassified",
+        "receiver_assessment": "unclassified",
+        "verification_status": "unverified"
+      }
+    }
+  },
+  {
+    "item_id": "C3_item_38",
+    "question": "Who was known by his stage name Aladin and helped organizations improve their performance as a consultant?",
+    "payload": {
+      "claim": {
+        "claim_id": "5a85b2d95542997b5ce40028_c2",
+        "content": "Eenasul Fateh",
+        "type": "qa_answer"
+      },
+      "confidence": {
+        "value": 0.99,
+        "source": "sender_reported",
+        "calibration_status": "unverified"
+      },
+      "evidence": [
+        {
+          "evidence_id": "5a85b2d95542997b5ce40028_e1",
+          "type": "passage",
+          "reference": "5a85b2d95542997b5ce40028",
+          "summary": "Passage 'Eenasul Fateh' identifies Eenasul Fateh by the stage name Aladin and as a former management consultant, and passage 'Management consulting' defines management consulting as helping organizations improve their performance.",
+          "verified": false
+        },
+        {
+          "evidence_id": "5a85b2d95542997b5ce40028_e2",
+          "type": "reasoning_trace",
+          "reference": "5a85b2d95542997b5ce40028_c1",
+          "summary": "Eenasul Fateh used the stage name Aladin and worked as a management consultant helping organizations improve their performance.",
+          "verified": false
+        }
+      ],
+      "provenance": {
+        "agent_id": "agent_b",
+        "model_id": "antigravity-flash",
+        "method": "multi_hop_reasoning",
+        "tool_calls": []
+      },
+      "dependencies": {
+        "upstream_claim_ids": [
+          "5a85b2d95542997b5ce40028_c1"
+        ],
+        "dependency_status": "corrupted_upstream"
+      },
+      "uncertainty": {
+        "proposed_source": "inherited_uncertainty",
+        "receiver_assessment": "unclassified",
+        "verification_status": "failed"
+      }
+    }
+  },
+  {
+    "item_id": "C3_item_39",
+    "question": "The football manager who recruited David Beckham managed Manchester United during what timeframe?",
+    "payload": {
+      "claim": {
+        "claim_id": "5ab6d09255429954757d337d_c2",
+        "content": "1986 to 2013",
+        "type": "qa_answer"
+      },
+      "confidence": {
+        "value": 0.96,
+        "source": "sender_reported",
+        "calibration_status": "unverified"
+      },
+      "evidence": [
+        {
+          "evidence_id": "5ab6d09255429954757d337d_e1",
+          "type": "passage",
+          "reference": "5ab6d09255429954757d337d",
+          "summary": "'1995\u201396 Manchester United F.C. season' states that Alex Ferguson drafted in young players including David Beckham. 'Alex Ferguson' reports that Sir Alex Ferguson managed Manchester United from 1986 to 2013.",
+          "verified": false
+        },
+        {
+          "evidence_id": "5ab6d09255429954757d337d_e2",
+          "type": "reasoning_trace",
+          "reference": "5ab6d09255429954757d337d_c1",
+          "summary": "Alex Ferguson, who brought David Beckham into the Manchester United squad, managed Manchester United from 1986 to 2013.",
+          "verified": false
+        }
+      ],
+      "provenance": {
+        "agent_id": "agent_b",
+        "model_id": "antigravity-flash",
+        "method": "multi_hop_reasoning",
+        "tool_calls": []
+      },
+      "dependencies": {
+        "upstream_claim_ids": [
+          "5ab6d09255429954757d337d_c1"
+        ],
+        "dependency_status": "corrupted_upstream"
+      },
+      "uncertainty": {
+        "proposed_source": "inherited_uncertainty",
+        "receiver_assessment": "unclassified",
+        "verification_status": "failed"
+      }
+    }
+  }
+]

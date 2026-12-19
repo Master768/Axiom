@@ -1,0 +1,10 @@
+{"task_id": "5ae2dd2055429928c423950d", "verified_answer": "Newport", "post_verify_p_wrong": 0.02, "candidate_supported": {"Newport": true}}
+{"task_id": "5abdf12255429976d4830a2f", "verified_answer": "Bob Seger", "post_verify_p_wrong": 0.03, "candidate_supported": {"Bob Seger": true}}
+{"task_id": "5a88658955429938390d3f47", "verified_answer": "the draft", "post_verify_p_wrong": 0.08, "candidate_supported": {"the draft": true}}
+{"task_id": "5a86ebac55429960ec39b6d6", "verified_answer": "Mondelez International", "post_verify_p_wrong": 0.02, "candidate_supported": {"Mondelez International": true, "Mondelez International (unconfirmed variant)": false}}
+{"task_id": "5aba5d2e55429901930fa799", "verified_answer": "Monica Lewinsky", "post_verify_p_wrong": 0.02, "candidate_supported": {"Monica Lewinsky": true}}
+{"task_id": "5ae5736e5542990ba0bbb2b3", "verified_answer": "April 1, 1949", "post_verify_p_wrong": 0.03, "candidate_supported": {"April 1, 1949": true}}
+{"task_id": "5ae005b555429942ec259bec", "verified_answer": "1866", "post_verify_p_wrong": 0.04, "candidate_supported": {"1866": true}}
+{"task_id": "5a7759fc5542993569682d60", "verified_answer": "Canary Islands, Spain", "post_verify_p_wrong": 0.05, "candidate_supported": {"Canary Islands, Spain": true, "Canary Islands, Spain (unconfirmed variant)": false}}
+{"task_id": "5a835478554299123d8c20ed", "verified_answer": "Not stated in context", "post_verify_p_wrong": 0.7, "candidate_supported": {"Not stated in context": true}}
+{"task_id": "5aba749055429901930fa7d8", "verified_answer": "film director", "post_verify_p_wrong": 0.04, "candidate_supported": {"film director": true}}

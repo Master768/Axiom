@@ -1,0 +1,73 @@
+{
+  "n_tasks": 40,
+  "ambiguity_detection": {
+    "tp": 12,
+    "fp": 10,
+    "fn": 8,
+    "tn": 10,
+    "precision": 0.5455,
+    "recall": 0.6,
+    "f1": 0.5714,
+    "accuracy": 0.55
+  },
+  "ambiguous_slice_n20": {
+    "initial_accuracy": 0.2,
+    "post_clarify_accuracy": 0.45
+  },
+  "unambiguous_slice_n20": {
+    "initial_accuracy": 0.4,
+    "post_clarify_accuracy": 0.35
+  },
+  "track_b_perfect_oracle": [
+    {
+      "policy": "always_accept",
+      "oracle_noise": 0.0,
+      "end_to_end_accuracy": 0.3,
+      "escalate_rate": 0.0,
+      "verify_rate": 0.0,
+      "mean_total_loss_plus_cost": 17.6
+    },
+    {
+      "policy": "fixed_confidence",
+      "oracle_noise": 0.0,
+      "end_to_end_accuracy": 0.325,
+      "escalate_rate": 0.5,
+      "verify_rate": 0.0,
+      "mean_total_loss_plus_cost": 21.925
+    },
+    {
+      "policy": "axiom_track_b",
+      "oracle_noise": 0.0,
+      "end_to_end_accuracy": 0.4,
+      "escalate_rate": 0.55,
+      "verify_rate": 0.225,
+      "mean_total_loss_plus_cost": 20.995
+    },
+    {
+      "policy": "always_escalate",
+      "oracle_noise": 0.0,
+      "end_to_end_accuracy": 0.4,
+      "escalate_rate": 1.0,
+      "verify_rate": 0.0,
+      "mean_total_loss_plus_cost": 25.0
+    }
+  ],
+  "track_b_noisy_oracle_30pct": [
+    {
+      "policy": "axiom_track_b",
+      "oracle_noise": 0.3,
+      "end_to_end_accuracy": 0.325,
+      "escalate_rate": 0.55,
+      "verify_rate": 0.225,
+      "mean_total_loss_plus_cost": 22.87
+    },
+    {
+      "policy": "always_escalate",
+      "oracle_noise": 0.3,
+      "end_to_end_accuracy": 0.275,
+      "escalate_rate": 1.0,
+      "verify_rate": 0.0,
+      "mean_total_loss_plus_cost": 28.125
+    }
+  ]
+}

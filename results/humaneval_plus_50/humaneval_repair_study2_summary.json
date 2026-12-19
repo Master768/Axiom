@@ -1,0 +1,79 @@
+{
+  "n_traces": 100,
+  "n_repaired_attempted": 53,
+  "repair_base_passed": 43,
+  "repair_plus_passed": 42,
+  "weights": {
+    "w_inference": 0.001,
+    "w_verification": 2.0,
+    "w_human": 10.0,
+    "wrong_accept_loss": 25.0
+  },
+  "study2_with_repair": [
+    {
+      "policy": "fixed_confidence",
+      "n": 100,
+      "accept_coverage": 1.0,
+      "selective_risk": 0.54,
+      "joint_error": 0.54,
+      "end_to_end_correctness": 0.46,
+      "verify_rate": 0.0,
+      "escalate_rate": 0.0,
+      "post_verify_error": 0.0,
+      "mean_operational_cost": 0.1828,
+      "mean_total_loss_plus_cost": 13.6828
+    },
+    {
+      "policy": "calibrated_confidence",
+      "n": 100,
+      "accept_coverage": 0.49,
+      "selective_risk": 0.0612,
+      "joint_error": 0.03,
+      "end_to_end_correctness": 0.46,
+      "verify_rate": 0.0,
+      "escalate_rate": 0.51,
+      "post_verify_error": 0.0,
+      "mean_operational_cost": 5.2828,
+      "mean_total_loss_plus_cost": 6.0328
+    },
+    {
+      "policy": "verifier_first",
+      "n": 100,
+      "accept_coverage": 0.9,
+      "selective_risk": 0.0222,
+      "joint_error": 0.02,
+      "end_to_end_correctness": 0.88,
+      "verify_rate": 1.0,
+      "escalate_rate": 0.1,
+      "post_verify_error": 0.12,
+      "mean_operational_cost": 3.3153,
+      "mean_total_loss_plus_cost": 3.8153
+    },
+    {
+      "policy": "axiom_no_source",
+      "n": 100,
+      "accept_coverage": 0.47,
+      "selective_risk": 0.0213,
+      "joint_error": 0.01,
+      "end_to_end_correctness": 0.46,
+      "verify_rate": 0.02,
+      "escalate_rate": 0.53,
+      "post_verify_error": 1.0,
+      "mean_operational_cost": 5.6563,
+      "mean_total_loss_plus_cost": 5.9063
+    },
+    {
+      "policy": "axiom_full",
+      "n": 100,
+      "accept_coverage": 0.81,
+      "selective_risk": 0.0247,
+      "joint_error": 0.02,
+      "end_to_end_correctness": 0.79,
+      "verify_rate": 0.41,
+      "escalate_rate": 0.19,
+      "post_verify_error": 0.1951,
+      "mean_operational_cost": 3.1313,
+      "mean_total_loss_plus_cost": 3.6313
+    }
+  ]
+}

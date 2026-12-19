@@ -1,0 +1,67 @@
+{
+  "hotpotqa_natural_100": [
+    {
+      "condition": "V1_self_verify_flash",
+      "model_overlap": "same_model_anchored",
+      "n_tasks": 100,
+      "agent_b_error_rate": 0.28,
+      "verifier_error_rate": 0.28,
+      "verification_pass_rate": 0.95,
+      "R_v_wrong_given_pass": 0.2632,
+      "false_approval_rate_of_agent_errors": 0.8929,
+      "errors_fixed_by_verifier": 0,
+      "correlated_both_wrong": 28,
+      "phi_error_correlation": 1.0
+    },
+    {
+      "condition": "V2_indep_flash",
+      "model_overlap": "same_family_separate_instance",
+      "n_tasks": 100,
+      "agent_b_error_rate": 0.28,
+      "verifier_error_rate": 0.29,
+      "verification_pass_rate": 0.93,
+      "R_v_wrong_given_pass": 0.2688,
+      "false_approval_rate_of_agent_errors": 0.8929,
+      "errors_fixed_by_verifier": 0,
+      "correlated_both_wrong": 28,
+      "phi_error_correlation": 0.9758
+    },
+    {
+      "condition": "V3_indep_pro",
+      "model_overlap": "different_tier_stronger",
+      "n_tasks": 100,
+      "agent_b_error_rate": 0.28,
+      "verifier_error_rate": 0.26,
+      "verification_pass_rate": 0.87,
+      "R_v_wrong_given_pass": 0.2069,
+      "false_approval_rate_of_agent_errors": 0.7143,
+      "errors_fixed_by_verifier": 3,
+      "correlated_both_wrong": 25,
+      "phi_error_correlation": 0.8997
+    },
+    {
+      "condition": "V4_indep_flash_lite",
+      "model_overlap": "different_tier_lighter",
+      "n_tasks": 100,
+      "agent_b_error_rate": 0.28,
+      "verifier_error_rate": 0.68,
+      "verification_pass_rate": 1.0,
+      "R_v_wrong_given_pass": 0.68,
+      "false_approval_rate_of_agent_errors": 1.0,
+      "errors_fixed_by_verifier": 2,
+      "correlated_both_wrong": 26,
+      "phi_error_correlation": 0.3323
+    }
+  ],
+  "humaneval_deterministic_natural_50": {
+    "condition": "V5_deterministic_base_tests_HE_natural",
+    "model_overlap": "none_deterministic_python",
+    "n_tasks": 50,
+    "agent_b_error_rate": 0.08,
+    "verifier_error_rate": 0.02,
+    "verification_pass_rate": 0.94,
+    "R_v_wrong_given_pass": 0.0213,
+    "false_approval_rate_of_agent_errors": 0.25,
+    "phi_error_correlation": null
+  }
+}

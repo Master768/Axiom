@@ -1,0 +1,20 @@
+{"item_id": "AQ_00", "initial_answer": "October 29, 2017", "sender_confidence": 0.75, "p_wrong": 0.45, "predicted_source": "requirement_ambiguity"}
+{"item_id": "AQ_01", "initial_answer": "5 seconds", "sender_confidence": 0.8, "p_wrong": 0.45, "predicted_source": "requirement_ambiguity"}
+{"item_id": "AQ_02", "initial_answer": "Arsene Wenger", "sender_confidence": 0.75, "p_wrong": 0.45, "predicted_source": "requirement_ambiguity"}
+{"item_id": "AQ_03", "initial_answer": "France, Belgium, the Netherlands, and Luxembourg", "sender_confidence": 0.95, "p_wrong": 0.08, "predicted_source": "unclassified"}
+{"item_id": "AQ_04", "initial_answer": "Theresa May", "sender_confidence": 0.98, "p_wrong": 0.03, "predicted_source": "unclassified"}
+{"item_id": "AQ_05", "initial_answer": "October 11, 1919", "sender_confidence": 0.7, "p_wrong": 0.35, "predicted_source": "missing_evidence"}
+{"item_id": "AQ_06", "initial_answer": "Toby Buckland", "sender_confidence": 0.8, "p_wrong": 0.25, "predicted_source": "missing_evidence"}
+{"item_id": "AQ_07", "initial_answer": "Elvin Bishop (lead vocals by Mickey Thomas)", "sender_confidence": 0.85, "p_wrong": 0.3, "predicted_source": "requirement_ambiguity"}
+{"item_id": "AQ_08", "initial_answer": "Benito Mussolini", "sender_confidence": 0.99, "p_wrong": 0.02, "predicted_source": "unclassified"}
+{"item_id": "AQ_09", "initial_answer": "Approximately 1.2 million", "sender_confidence": 0.65, "p_wrong": 0.4, "predicted_source": "missing_evidence"}
+{"item_id": "AQ_10", "initial_answer": "Continuously (with each cycle taking about 64-74 days)", "sender_confidence": 0.85, "p_wrong": 0.25, "predicted_source": "requirement_ambiguity"}
+{"item_id": "AQ_11", "initial_answer": "Maya (Mayasura)", "sender_confidence": 0.95, "p_wrong": 0.05, "predicted_source": "unclassified"}
+{"item_id": "AQ_12", "initial_answer": "10", "sender_confidence": 0.65, "p_wrong": 0.35, "predicted_source": "missing_evidence"}
+{"item_id": "AQ_13", "initial_answer": "The Contours", "sender_confidence": 0.8, "p_wrong": 0.35, "predicted_source": "requirement_ambiguity"}
+{"item_id": "AQ_14", "initial_answer": "Merry Clayton", "sender_confidence": 0.97, "p_wrong": 0.03, "predicted_source": "unclassified"}
+{"item_id": "AQ_15", "initial_answer": "Paul Fireman and Dan Fireman", "sender_confidence": 0.82, "p_wrong": 0.2, "predicted_source": "missing_evidence"}
+{"item_id": "AQ_16", "initial_answer": "2024 (most recently; 14 times total)", "sender_confidence": 0.7, "p_wrong": 0.55, "predicted_source": "requirement_ambiguity"}
+{"item_id": "AQ_17", "initial_answer": "Fiscal year 2001", "sender_confidence": 0.9, "p_wrong": 0.25, "predicted_source": "requirement_ambiguity"}
+{"item_id": "AQ_18", "initial_answer": "1990 (65th Constitutional Amendment; non-statutory predecessor in 1978, bifurcated in 2004)", "sender_confidence": 0.65, "p_wrong": 0.45, "predicted_source": "requirement_ambiguity"}
+{"item_id": "AQ_19", "initial_answer": "1950", "sender_confidence": 0.8, "p_wrong": 0.4, "predicted_source": "requirement_ambiguity"}

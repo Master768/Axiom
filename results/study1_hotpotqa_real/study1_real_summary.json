@@ -1,0 +1,140 @@
+{
+  "pilot_tasks": 20,
+  "total_traces": 40,
+  "conditions": [
+    {
+      "condition": "C0",
+      "n": 40,
+      "error_rate": 0.675,
+      "auroc": 0.5684,
+      "auprc": 0.7729,
+      "brier": 0.4227,
+      "ece": 0.4392,
+      "mean_envelope_tokens": 26.1,
+      "overhead_pct_vs_c0": 0.0
+    },
+    {
+      "condition": "C1",
+      "n": 40,
+      "error_rate": 0.675,
+      "auroc": 0.6068,
+      "auprc": 0.774,
+      "brier": 0.5138,
+      "ece": 0.5282,
+      "mean_envelope_tokens": 50.1,
+      "overhead_pct_vs_c0": 91.9
+    },
+    {
+      "condition": "C2",
+      "n": 40,
+      "error_rate": 0.675,
+      "auroc": 0.8248,
+      "auprc": 0.9052,
+      "brier": 0.3341,
+      "ece": 0.408,
+      "mean_envelope_tokens": 178.8,
+      "overhead_pct_vs_c0": 584.2
+    },
+    {
+      "condition": "C3",
+      "n": 40,
+      "error_rate": 0.675,
+      "auroc": 0.8989,
+      "auprc": 0.9501,
+      "brier": 0.215,
+      "ece": 0.313,
+      "mean_envelope_tokens": 269.1,
+      "overhead_pct_vs_c0": 930.0
+    }
+  ],
+  "auroc_delta_c3_vs_c1": {
+    "mean": 0.2971,
+    "ci95": [
+      0.1205,
+      0.4748
+    ],
+    "p_one_sided": 0.0
+  },
+  "auroc_delta_c3_vs_c2": {
+    "mean": 0.0753,
+    "ci95": [
+      0.0,
+      0.1706
+    ],
+    "p_one_sided": 0.0245
+  },
+  "natural_only_slice_n20": {
+    "C0": {
+      "auroc": 0.533,
+      "auprc": 0.468,
+      "brier": 0.2591
+    },
+    "C1": {
+      "auroc": 0.6044,
+      "auprc": 0.5184,
+      "brier": 0.2819
+    },
+    "C2": {
+      "auroc": 0.6374,
+      "auprc": 0.5452,
+      "brier": 0.2897
+    },
+    "C3": {
+      "auroc": 0.6648,
+      "auprc": 0.5548,
+      "brier": 0.2937
+    }
+  },
+  "mean_p_wrong_by_mode": {
+    "none": {
+      "n": 20,
+      "actual_error_rate": 0.35,
+      "mean_p_wrong": {
+        "C0": 0.182,
+        "C1": 0.113,
+        "C2": 0.0975,
+        "C3": 0.107
+      }
+    },
+    "drop_evidence": {
+      "n": 5,
+      "actual_error_rate": 1.0,
+      "mean_p_wrong": {
+        "C0": 0.104,
+        "C1": 0.044,
+        "C2": 0.462,
+        "C3": 0.388
+      }
+    },
+    "corrupt_evidence": {
+      "n": 5,
+      "actual_error_rate": 1.0,
+      "mean_p_wrong": {
+        "C0": 0.174,
+        "C1": 0.114,
+        "C2": 0.59,
+        "C3": 0.776
+      }
+    },
+    "corrupt_upstream_claim": {
+      "n": 5,
+      "actual_error_rate": 1.0,
+      "mean_p_wrong": {
+        "C0": 0.14,
+        "C1": 0.054,
+        "C2": 0.028,
+        "C3": 0.668
+      }
+    },
+    "flawed_reasoning": {
+      "n": 5,
+      "actual_error_rate": 1.0,
+      "mean_p_wrong": {
+        "C0": 0.74,
+        "C1": 0.51,
+        "C2": 0.722,
+        "C3": 0.92
+      }
+    }
+  }
+}
