@@ -11,7 +11,7 @@
 
 *Middleware for structured agent-to-agent handoffs, source-aware routing (`Accept` / `Verify` / `Escalate`), finite-sample risk certification, and verifier-independence testing.*
 
-[**Read the Paper (PDF)**](paper/axiom_ieee.pdf) · [**Full Empirical Report**](_bmad-output/AXIOM_Study1_and_Study2_Empirical_Report.md) · [**Research Proposal**](AXIOM_Detailed_Research_Proposal.md) · [**Reproduce Results**](#reproducibility)
+[**Read the Paper (PDF)**](paper/axiom_ieee.pdf) · [**Full Empirical Report**](docs/AXIOM_Empirical_Report.md) · [**Research Proposal**](AXIOM_Detailed_Research_Proposal.md) · [**Reproduce Results**](#reproducibility)
 
 </div>
 
@@ -120,7 +120,7 @@ Axiom/
 ├── tests/                              # Automated pytest suite (8/8 passing)
 ├── data/                               # Benchmark datasets (HotpotQA 20/100/300, HumanEval+ 50, AmbigQA 40)
 ├── results/                            # Saved traces, predictions, and summary JSON artifacts
-├── _bmad-output/                       # Detailed empirical report, solution design, and literature audit
+├── docs/                               # Empirical report (Studies 1–5), solution design, and literature audit
 ├── AXIOM_Detailed_Research_Proposal.md # Full formal research proposal
 ├── pyproject.toml                      # uv / Python project configuration
 └── uv.lock
