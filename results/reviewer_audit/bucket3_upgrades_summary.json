@@ -1,0 +1,82 @@
+{
+  "shift_detector_eval": {
+    "in_distribution_50_50": {
+      "ks_statistic": 0.08,
+      "ks_pvalue": 0.9084105017744525,
+      "psi": 0.0431,
+      "halt_certification": false,
+      "reason": "in_distribution"
+    },
+    "clean_to_injected": {
+      "ks_statistic": 0.91,
+      "ks_pvalue": 2.596277269141426e-44,
+      "psi": 10.3362,
+      "halt_certification": true,
+      "reason": "KS p=2.60e-44 < 0.01; PSI=10.336 >= 0.25"
+    },
+    "seen_to_unseen_corrupt_upstream": {
+      "ks_statistic": 0.6057,
+      "ks_pvalue": 4.553159197416323e-08,
+      "psi": 7.3113,
+      "halt_certification": true,
+      "reason": "KS p=4.55e-08 < 0.01; PSI=7.311 >= 0.25"
+    }
+  },
+  "study5_joint_metrics_f1": [
+    {
+      "condition": "V9_codex_gpt_tera_5_6",
+      "f1_R_v": 0.1875,
+      "f1_phi": 0.5,
+      "f1_effective_repair_score": 0.325,
+      "f1_joint_indep_acc": 0.4062
+    },
+    {
+      "condition": "V3_blind_pro",
+      "f1_R_v": 0.0976,
+      "f1_phi": 0.6768,
+      "f1_effective_repair_score": 0.2707,
+      "f1_joint_indep_acc": 0.2917
+    },
+    {
+      "condition": "V6_gpt_oss_120b",
+      "f1_R_v": 0.1837,
+      "f1_phi": 0.75,
+      "f1_effective_repair_score": 0.1633,
+      "f1_joint_indep_acc": 0.2041
+    },
+    {
+      "condition": "V7_qwen3_8_27b",
+      "f1_R_v": 0.2449,
+      "f1_phi": 0.6155,
+      "f1_effective_repair_score": 0.151,
+      "f1_joint_indep_acc": 0.2903
+    },
+    {
+      "condition": "V4_blind_flash_lite",
+      "f1_R_v": 0.6,
+      "f1_phi": 0.1021,
+      "f1_effective_repair_score": 0.12,
+      "f1_joint_indep_acc": 0.3592
+    },
+    {
+      "condition": "V1_self_flash",
+      "f1_R_v": 0.1522,
+      "f1_phi": 1.0,
+      "f1_effective_repair_score": 0.0,
+      "f1_joint_indep_acc": 0.0
+    },
+    {
+      "condition": "V2_blind_flash",
+      "f1_R_v": 0.1556,
+      "f1_phi": 1.0,
+      "f1_effective_repair_score": 0.0,
+      "f1_joint_indep_acc": 0.0
+    }
+  ],
+  "local_middleware_latency": {
+    "policy_routing_ms_per_item": 0.00488,
+    "shift_detector_ms_per_batch_100": 1.032,
+    "clopper_pearson_cert_ms_per_call": 0.718,
+    "note": "Local deterministic CPU overhead only; external LLM inference latency dominates end-to-end runtime."
+  }
+}

@@ -387,6 +387,17 @@ Implemented in [tests/test_pipeline_audit.py](../tests/test_pipeline_audit.py) (
 * **Dropped-Dependency Perturbation (`corrupt_upstream_claim` → `C2`):** Total cost rises **`8.4741 → 10.2561 (+1.7820)`**, selective risk rises **`0.2686 → 0.3600 (+0.0914)`**.
 * **`3 × 3 × 3` Cost-Model Grid (`27` cells):** `axiom_full` beats selective `B4` in **`27/27`** cells and beats `axiom_no_source` in **`14/27`** cells (competitive/loses when `w_h = 5.0` is very cheap).
 
+### 9.4 Bucket 3 Zero-Cost Upgrades: Shift Detection, Joint Utility & Local Latency
+
+Implemented in [src/axiom/shift_detector.py](../src/axiom/shift_detector.py), [tests/test_shift_detector.py](../tests/test_shift_detector.py) (`16/16` total `pytest` passing), and [experiments/eval_bucket3_upgrades.py](../experiments/eval_bucket3_upgrades.py) → [bucket3_upgrades_summary.json](../results/reviewer_audit/bucket3_upgrades_summary.json).
+
+* **#14 Runtime Distribution-Shift Detector (`KS α=0.01`, `PSI ≥ 0.25`):**
+  * `in_distribution_50_50`: `KS = 0.080` (`p = 0.908`), `PSI = 0.043` → **`HALT = False`**
+  * `clean -> injected`: `KS = 0.910` (`p = 2.60e-44`), `PSI = 10.336` → **`HALT = True`**
+  * `seen -> unseen_corrupt_upstream`: `KS = 0.606` (`p = 4.55e-08`), `PSI = 7.311` → **`HALT = True`**
+* **#18–19 Joint Effective-Repair Score `(fixed / errors) × (1 − R_v)` (Token-F1):** `V9 gpt-tera-5.6` **`0.325`** > `V3 pro` **`0.271`** > `V6 gpt-oss-120b` `0.163` > `V7 qwen3.8-27b` `0.151` > `V4 flash_lite` `0.120` > `V1/V2 flash` `0.000`.
+* **#22 Local Deterministic CPU Overhead:** Policy routing **`0.0049 ms/item`**; shift detector (`n=100`) **`1.032 ms/batch`**; Clopper–Pearson certification **`0.718 ms/call`**.
+
 ---
 
 ## 10. Honest Methodological Audit & Limitations Observed
