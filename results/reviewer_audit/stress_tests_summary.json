@@ -1,0 +1,297 @@
+{
+  "task_clustered_bootstrap": {
+    "C3_vs_C1": {
+      "n_boot": 2000,
+      "sampling_unit": "task_id_cluster",
+      "delta_auroc": 0.2922,
+      "ci_95_low": 0.2352,
+      "ci_95_high": 0.3491,
+      "p_one_sided_raw": 0.0,
+      "p_reported": "< 0.0005"
+    },
+    "C3_vs_C2": {
+      "n_boot": 2000,
+      "sampling_unit": "task_id_cluster",
+      "delta_auroc": 0.0831,
+      "ci_95_low": 0.0434,
+      "ci_95_high": 0.1279,
+      "p_one_sided_raw": 0.0,
+      "p_reported": "< 0.0005"
+    }
+  },
+  "noisy_uncertainty_label_sweep": [
+    {
+      "label_flip_rate": 0.0,
+      "axiom_full_mean_total": 8.4741,
+      "axiom_full_mean_escalate": 0.125,
+      "axiom_no_source_total": 8.5996,
+      "beats_no_source": true
+    },
+    {
+      "label_flip_rate": 0.1,
+      "axiom_full_mean_total": 8.5001,
+      "axiom_full_mean_escalate": 0.1415,
+      "axiom_no_source_total": 8.5996,
+      "beats_no_source": true
+    },
+    {
+      "label_flip_rate": 0.2,
+      "axiom_full_mean_total": 8.5761,
+      "axiom_full_mean_escalate": 0.1537,
+      "axiom_no_source_total": 8.5996,
+      "beats_no_source": true
+    },
+    {
+      "label_flip_rate": 0.3,
+      "axiom_full_mean_total": 8.5479,
+      "axiom_full_mean_escalate": 0.167,
+      "axiom_no_source_total": 8.5996,
+      "beats_no_source": true
+    },
+    {
+      "label_flip_rate": 0.4,
+      "axiom_full_mean_total": 8.5927,
+      "axiom_full_mean_escalate": 0.185,
+      "axiom_no_source_total": 8.5996,
+      "beats_no_source": true
+    },
+    {
+      "label_flip_rate": 0.5,
+      "axiom_full_mean_total": 8.4618,
+      "axiom_full_mean_escalate": 0.1973,
+      "axiom_no_source_total": 8.5996,
+      "beats_no_source": true
+    }
+  ],
+  "dropped_dependency_perturbation": {
+    "clean_c3_total": 8.4741,
+    "clean_c3_risk": 0.2686,
+    "dropped_upstream_total": 10.2561,
+    "dropped_upstream_risk": 0.36,
+    "delta_total": 1.782,
+    "delta_risk": 0.0914
+  },
+  "cost_grid_3x3x3": {
+    "total_cells": 27,
+    "axiom_beats_selective_b4": 27,
+    "axiom_beats_no_source": 14,
+    "cells": [
+      {
+        "w_v": 1.0,
+        "w_h": 5.0,
+        "L_wrong": 15.0,
+        "axiom_full": 5.0041,
+        "verifier_first_b4": 8.1669,
+        "axiom_no_source": 4.8796
+      },
+      {
+        "w_v": 1.0,
+        "w_h": 5.0,
+        "L_wrong": 25.0,
+        "axiom_full": 6.992,
+        "verifier_first_b4": 13.2169,
+        "axiom_no_source": 6.2335
+      },
+      {
+        "w_v": 1.0,
+        "w_h": 5.0,
+        "L_wrong": 40.0,
+        "axiom_full": 8.8751,
+        "verifier_first_b4": 20.7919,
+        "axiom_no_source": 7.9762
+      },
+      {
+        "w_v": 1.0,
+        "w_h": 10.0,
+        "L_wrong": 15.0,
+        "axiom_full": 5.6291,
+        "verifier_first_b4": 8.4669,
+        "axiom_no_source": 6.6796
+      },
+      {
+        "w_v": 1.0,
+        "w_h": 10.0,
+        "L_wrong": 25.0,
+        "axiom_full": 7.9968,
+        "verifier_first_b4": 13.5169,
+        "axiom_no_source": 8.415
+      },
+      {
+        "w_v": 1.0,
+        "w_h": 10.0,
+        "L_wrong": 40.0,
+        "axiom_full": 11.5513,
+        "verifier_first_b4": 21.0919,
+        "axiom_no_source": 11.2004
+      },
+      {
+        "w_v": 1.0,
+        "w_h": 20.0,
+        "L_wrong": 15.0,
+        "axiom_full": 6.8791,
+        "verifier_first_b4": 9.0669,
+        "axiom_no_source": 10.2796
+      },
+      {
+        "w_v": 1.0,
+        "w_h": 20.0,
+        "L_wrong": 25.0,
+        "axiom_full": 9.2468,
+        "verifier_first_b4": 14.1169,
+        "axiom_no_source": 12.015
+      },
+      {
+        "w_v": 1.0,
+        "w_h": 20.0,
+        "L_wrong": 40.0,
+        "axiom_full": 12.8249,
+        "verifier_first_b4": 21.6919,
+        "axiom_no_source": 14.6299
+      },
+      {
+        "w_v": 2.0,
+        "w_h": 5.0,
+        "L_wrong": 15.0,
+        "axiom_full": 5.3869,
+        "verifier_first_b4": 8.3719,
+        "axiom_no_source": 5.0162
+      },
+      {
+        "w_v": 2.0,
+        "w_h": 5.0,
+        "L_wrong": 25.0,
+        "axiom_full": 6.9432,
+        "verifier_first_b4": 13.4219,
+        "axiom_no_source": 6.0809
+      },
+      {
+        "w_v": 2.0,
+        "w_h": 5.0,
+        "L_wrong": 40.0,
+        "axiom_full": 8.0354,
+        "verifier_first_b4": 20.9969,
+        "axiom_no_source": 7.9027
+      },
+      {
+        "w_v": 2.0,
+        "w_h": 10.0,
+        "L_wrong": 15.0,
+        "axiom_full": 6.1132,
+        "verifier_first_b4": 8.6719,
+        "axiom_no_source": 6.8887
+      },
+      {
+        "w_v": 2.0,
+        "w_h": 10.0,
+        "L_wrong": 25.0,
+        "axiom_full": 8.4741,
+        "verifier_first_b4": 13.7219,
+        "axiom_no_source": 8.5996
+      },
+      {
+        "w_v": 2.0,
+        "w_h": 10.0,
+        "L_wrong": 40.0,
+        "axiom_full": 11.7728,
+        "verifier_first_b4": 21.2969,
+        "axiom_no_source": 11.0489
+      },
+      {
+        "w_v": 2.0,
+        "w_h": 20.0,
+        "L_wrong": 15.0,
+        "axiom_full": 7.3632,
+        "verifier_first_b4": 9.2719,
+        "axiom_no_source": 10.4887
+      },
+      {
+        "w_v": 2.0,
+        "w_h": 20.0,
+        "L_wrong": 25.0,
+        "axiom_full": 9.7241,
+        "verifier_first_b4": 14.3219,
+        "axiom_no_source": 12.1996
+      },
+      {
+        "w_v": 2.0,
+        "w_h": 20.0,
+        "L_wrong": 40.0,
+        "axiom_full": 13.2491,
+        "verifier_first_b4": 21.8969,
+        "axiom_no_source": 14.7714
+      },
+      {
+        "w_v": 4.0,
+        "w_h": 5.0,
+        "L_wrong": 15.0,
+        "axiom_full": 4.8909,
+        "verifier_first_b4": 8.7819,
+        "axiom_no_source": 4.87
+      },
+      {
+        "w_v": 4.0,
+        "w_h": 5.0,
+        "L_wrong": 25.0,
+        "axiom_full": 6.07,
+        "verifier_first_b4": 13.8319,
+        "axiom_no_source": 6.07
+      },
+      {
+        "w_v": 4.0,
+        "w_h": 5.0,
+        "L_wrong": 40.0,
+        "axiom_full": 7.895,
+        "verifier_first_b4": 21.4069,
+        "axiom_no_source": 7.895
+      },
+      {
+        "w_v": 4.0,
+        "w_h": 10.0,
+        "L_wrong": 15.0,
+        "axiom_full": 7.0932,
+        "verifier_first_b4": 9.0819,
+        "axiom_no_source": 7.3187
+      },
+      {
+        "w_v": 4.0,
+        "w_h": 10.0,
+        "L_wrong": 25.0,
+        "axiom_full": 9.4055,
+        "verifier_first_b4": 14.1319,
+        "axiom_no_source": 9.056
+      },
+      {
+        "w_v": 4.0,
+        "w_h": 10.0,
+        "L_wrong": 40.0,
+        "axiom_full": 12.2875,
+        "verifier_first_b4": 21.7069,
+        "axiom_no_source": 10.8327
+      },
+      {
+        "w_v": 4.0,
+        "w_h": 20.0,
+        "L_wrong": 15.0,
+        "axiom_full": 8.3432,
+        "verifier_first_b4": 9.6819,
+        "axiom_no_source": 10.9187
+      },
+      {
+        "w_v": 4.0,
+        "w_h": 20.0,
+        "L_wrong": 25.0,
+        "axiom_full": 10.6932,
+        "verifier_first_b4": 14.7319,
+        "axiom_no_source": 12.6187
+      },
+      {
+        "w_v": 4.0,
+        "w_h": 20.0,
+        "L_wrong": 40.0,
+        "axiom_full": 14.2391,
+        "verifier_first_b4": 22.3069,
+        "axiom_no_source": 15.1687
+      }
+    ]
+  }
+}

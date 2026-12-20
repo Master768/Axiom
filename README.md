@@ -5,7 +5,7 @@
 **Provenance-Aware Epistemic Interoperability for Risk-Controlled Multi-Agent Delegation**
 
 [![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Tests](https://img.shields.io/badge/pytest-8%2F8%20passing-2ea44f?logo=pytest&logoColor=white)](tests/)
+[![Tests](https://img.shields.io/badge/pytest-13%2F13%20passing-2ea44f?logo=pytest&logoColor=white)](tests/)
 [![Paper](https://img.shields.io/badge/Paper-IEEE%20A4%20(7%20pages)-00629B?logo=ieee&logoColor=white)](paper/axiom_ieee.pdf)
 [![Studies](https://img.shields.io/badge/Studies-1--5%20Complete-6f42c1)](#empirical-results-summary)
 
@@ -117,7 +117,7 @@ Axiom/
 │   └── axiom_ieee.pdf                  # Compiled PDF (0 errors, 0 Overfull \hbox)
 ├── src/axiom/                          # Core Python package (Pydantic schemas, policy, metrics, risk control)
 ├── experiments/                        # Reproducible scripts for Studies 1–5 & Token-F1
-├── tests/                              # Automated pytest suite (8/8 passing)
+├── tests/                              # Automated pytest & anti-leakage audit suite (13/13 passing)
 ├── data/                               # Benchmark datasets (HotpotQA 20/100/300, HumanEval+ 50, AmbigQA 40)
 ├── results/                            # Saved traces, predictions, and summary JSON artifacts
 ├── docs/                               # Empirical report (Studies 1–5), solution design, and literature audit
@@ -131,7 +131,7 @@ Axiom/
 ## Reproducibility
 
 ```powershell
-# 1. Run automated unit & integration tests (8/8 passing)
+# 1. Run automated unit, integration & anti-leakage audit tests (13/13 passing)
 uv run pytest -v
 
 # 2. Re-compute all empirical summaries from saved artifacts (no API keys required)

@@ -377,6 +377,16 @@ Implemented in [eval_hotpotqa_token_f1.py](../experiments/eval_hotpotqa_token_f1
 | **`Token-F1 < 0.5`** | **`0.15`** | **Yes** | **`0.15`** | **`16 / 162`** | **`0.146`** | **`0.084`** | **`0.892`** | **`True`** |
 | `Token-F1 < 0.5` | `0.20, 0.30` | Yes | `1.00` | `24 / 180` | `0.182` | `0.108` | `1.000` | `True` |
 
+### 9.3 Reviewer-Response Stress Tests & Independent Pipeline Audits
+
+Implemented in [tests/test_pipeline_audit.py](../tests/test_pipeline_audit.py) (`13/13` total `pytest` passing) and [experiments/eval_reviewer_stress_tests.py](../experiments/eval_reviewer_stress_tests.py) → [stress_tests_summary.json](../results/reviewer_audit/stress_tests_summary.json).
+
+* **Anti-Leakage & Integrity Audit (`13/13` passing):** Confirmed zero `ground_truth`/`is_wrong` keys in all blind inputs (`Stage 2`, `Study 2`, `Study 5`, `V9`, `N=300`), exact 50-task ID bijection across `gpt-oss-120b`/`qwen3.8-27b`/`gpt-tera-5.6`, disjoint `cal`/`test` splits, exact `Token-F1` edge cases, and Clopper–Pearson monotonicity/power bounds.
+* **Task-Clustered Bootstrap (`2,000` `task_id` resamples):** `C3 vs C1`: **`+0.2922`**, 95% CI **`[0.2352, 0.3491]`**, **`p < 0.0005`**; `C3 vs C2`: **`+0.0831`**, 95% CI **`[0.0434, 0.1279]`**, **`p < 0.0005`**.
+* **Noisy Uncertainty-Label Sweep (`0%`–`50%` flipped `predicted_source`, 20 seeds):** `axiom_full` stays below `axiom_no_source` (`8.5996`) across all noise rates (`8.46–8.59`), with escalation rising smoothly `0.125 → 0.197`.
+* **Dropped-Dependency Perturbation (`corrupt_upstream_claim` → `C2`):** Total cost rises **`8.4741 → 10.2561 (+1.7820)`**, selective risk rises **`0.2686 → 0.3600 (+0.0914)`**.
+* **`3 × 3 × 3` Cost-Model Grid (`27` cells):** `axiom_full` beats selective `B4` in **`27/27`** cells and beats `axiom_no_source` in **`14/27`** cells (competitive/loses when `w_h = 5.0` is very cheap).
+
 ---
 
 ## 10. Honest Methodological Audit & Limitations Observed
