@@ -1,0 +1,54 @@
+{
+  "score": 66.04,
+  "verdict": "tailor_first",
+  "must_have_coverage_pct": 87.5,
+  "matched_skills": [
+    {
+      "skill": "Python",
+      "exact_quote": "Built a Python/DuckDB BYOA framework with 8 agent personas and adversarial peer review, removing LLM API dependencies and keeping the server footprint under 40 MB across 4 packages."
+    },
+    {
+      "skill": "FastAPI, Flask, or Django (FastAPI)",
+      "exact_quote": "built secured FastAPI services with HMAC auth, RBAC, rate limits, and PII redaction"
+    },
+    {
+      "skill": "REST API design and development (REST APIs)",
+      "exact_quote": "- {name: REST APIs, category: \"Backend & Databases\", tags: [backend, api], evidence: [personal_rag]}"
+    },
+    {
+      "skill": "LLMs and Generative AI integration",
+      "exact_quote": "Reduced single-provider LLM outages and schema-breakage risk across 4 failure modes (429 rate limits, timeouts, length truncation, and malformed JSON) by building a LiteLLMClient wrapper with SQLite response caching, structured Pydantic validation, and automatic fallback-model switching."
+    },
+    {
+      "skill": "RAG architecture, embeddings, and vector databases",
+      "exact_quote": "Achieved 96.7% retrieval/answer accuracy on 30 queries and 100% on 9 temporal benchmarks across 58.8K messages using Qdrant dense+BM25 retrieval, RRF fusion, CrossEncoder reranking, and temporal routing."
+    },
+    {
+      "skill": "PostgreSQL, MongoDB, Redis, or similar databases (MongoDB Atlas, DuckDB)",
+      "exact_quote": "Audited 205 MongoDB Atlas records using CTE-driven DuckDB SQL and Parquet/CSV extraction, surfacing cohort productivity (81.4/100) and burnout clusters."
+    },
+    {
+      "skill": "Authentication and authorization",
+      "exact_quote": "Consolidated FAISS/Chroma into Qdrant; passed 14/14 security and RAG tests with HttpOnly HMAC auth, RBAC, rate limits, CSP/CORS, and PII redaction."
+    },
+    {
+      "skill": "Git (nice-to-have: Git, Docker, and CI/CD workflows)",
+      "exact_quote": "- {name: Git, category: \"Backend & Databases\", tags: [tools], evidence: [jobpilot]}"
+    }
+  ],
+  "missing_must_haves": [
+    "Backend development (2-3 years experience)"
+  ],
+  "summary": "Alex Rivera covers 7 of 8 must-have technical skills (87.5%) via strong RAG, LLM, and FastAPI projects, but scores 66.04 (tailor_first) due to lacking the required 2-3 years of backend experience and missing async, Docker, CI/CD, and cloud evidence.",
+  "confidence": 0.7,
+  "uncertainty_source": "inherited_uncertainty",
+  "evidence_notes": [
+    "Deterministic score breakdown (66.04/100): Must-have coverage 45% * 87.5% (7/8 matched) = 39.375; Nice-to-have coverage 15% * 11.11% (1/3 of 'Git, Docker, and CI/CD workflows' via Git only; 0/1 async; 0/1 cloud) = 1.667; Project relevance 25% * 85.0% (personal_rag and jobpilot directly prove RAG, LLM resilience, FastAPI, and auth) = 21.25; Seniority/experience fit 15% * 25.0% (M.Sc. student graduating May 2027 with ~10 months of 2026 project history and no formal employment entries vs. 2-3 years required) = 3.75.",
+    "Zero-fabrication exclusions: PostgreSQL, Redis, MySQL, and LangChain are explicitly marked 'needs_evidence: true' with 'evidence: []' in master_resume.yaml and were NOT credited.",
+    "Database match nuance: 'PostgreSQL, MongoDB, Redis, or similar databases' is satisfied via MongoDB Atlas auditing (aria_sql), DuckDB (aria), and SQLite caching (jobpilot_llm_resilience), not PostgreSQL or Redis.",
+    "RAG/embeddings nuance: master_resume.yaml proves hybrid RAG, Qdrant, FAISS/Chroma, and 'dense+BM25 retrieval' (personal_rag), though the literal word 'embeddings' does not appear in the file.",
+    "REST API nuance: 'REST APIs' is listed in skills with 'evidence: [personal_rag]', and summary/project bullets prove 'FastAPI services' and a 'FastAPI/Chart.js dashboard' without explicitly using the word 'REST' in bullet prose.",
+    "Unbacked nice-to-have skills: Asynchronous programming/background tasks, Docker, CI/CD workflows, and Cloud platforms (AWS, Azure, GCP) have no backing evidence in master_resume.yaml.",
+    "Inherited JD uncertainty: Agent 1 (01_jd_analyst.json) flagged confidence 0.72 with 'requirement_ambiguity' because PGAGI's JD contradicts itself ('seeking enthusiastic interns' vs. '2-3 years of experience' at 6-8 LPA). If the role is actually an internship, seniority fit would increase substantially."
+  ]
+}

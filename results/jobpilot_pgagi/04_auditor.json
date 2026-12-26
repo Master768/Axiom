@@ -1,0 +1,9 @@
+{
+  "export_blocked": false,
+  "verified_bullets_count": 9,
+  "flagged_bullets": [],
+  "flagged_skills": [],
+  "summary": "Verified all 20 selected skills and all 9 tailored bullets against master_resume.yaml with zero fabricated claims, metric inflation, or meaning drift.",
+  "confidence": 0.98,
+  "uncertainty_source": "none"
+}

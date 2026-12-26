@@ -1,0 +1,82 @@
+{
+  "selected_projects": [
+    "personal_rag",
+    "jobpilot",
+    "aria"
+  ],
+  "selected_skills": [
+    "Python",
+    "FastAPI",
+    "REST APIs",
+    "Retrieval-Augmented Generation (RAG)",
+    "Hybrid Retrieval (Dense + BM25)",
+    "RRF Fusion",
+    "CrossEncoder Reranking",
+    "Qdrant",
+    "Retrieval Evaluation",
+    "Prompt Engineering",
+    "LangGraph",
+    "Multi-Agent Systems",
+    "Pydantic",
+    "LiteLLM",
+    "Pytest",
+    "SQL",
+    "DuckDB",
+    "Data Pipelines",
+    "ETL",
+    "Git"
+  ],
+  "tailored_bullets": [
+    {
+      "source_id": "rag_eval",
+      "bullet": "Achieved 96.7% accuracy on 30 queries and 100% on 9 temporal benchmarks across 58.8K messages via Qdrant dense+BM25, RRF, and CrossEncoder."
+    },
+    {
+      "source_id": "rag_latency",
+      "bullet": "Cut warm-query latency 63%-82% (7.74s to 2.89s reranked; 1.41s without) via model prewarming, pooled HTTP/TLS, and candidate-pool tuning."
+    },
+    {
+      "source_id": "rag_security",
+      "bullet": "Passed 14/14 security & RAG tests consolidating FAISS/Chroma into Qdrant with HttpOnly HMAC auth, RBAC, rate limits, CSP/CORS, and PII redaction."
+    },
+    {
+      "source_id": "rag_dashboard",
+      "bullet": "Built a self-hosted FastAPI/Chart.js dashboard for 5,052 session chunks with OpenRouter synthesis, decoupled frontend assets, and JSON audit logs."
+    },
+    {
+      "source_id": "jobpilot_llm_resilience",
+      "bullet": "Reduced LLM outage and schema risk across 4 failure modes via LiteLLMClient with SQLite response caching, Pydantic validation, and model fallback."
+    },
+    {
+      "source_id": "jobpilot_orchestration",
+      "bullet": "Achieved 100% pass rate on 14 tests across a 5-agent LangGraph pipeline via bounded repair loops, short-circuit routing, and AgentTrace telemetry."
+    },
+    {
+      "source_id": "jobpilot_hitl_ats",
+      "bullet": "Enforced human-in-the-loop control across 2 LangGraph gates for 1-page PDFs via deterministic Python verification and Jinja2 LaTeX rendering."
+    },
+    {
+      "source_id": "aria_framework",
+      "bullet": "Built a Python/DuckDB BYOA framework with 8 agent personas, keeping server footprint under 40 MB across 4 packages with zero LLM API dependencies."
+    },
+    {
+      "source_id": "aria_sql",
+      "bullet": "Audited 205 MongoDB Atlas records via CTE-driven DuckDB SQL and Parquet/CSV extraction, surfacing productivity (81.4/100) and burnout clusters."
+    }
+  ],
+  "excluded_gaps": [
+    "Backend development (2-3 years experience)",
+    "Flask",
+    "Django",
+    "PostgreSQL",
+    "Redis",
+    "MongoDB",
+    "Asynchronous programming and background task processing",
+    "Docker",
+    "CI/CD workflows",
+    "Cloud platforms (AWS, Azure, or GCP)"
+  ],
+  "summary": "Selected 3 projects (personal_rag, jobpilot, aria), 20 verified skills, and 9 <=150-char XYZ bullets strictly grounded in master_resume.yaml while omitting 10 unbacked JD requirements.",
+  "confidence": 0.7,
+  "uncertainty_source": "inherited_uncertainty"
+}

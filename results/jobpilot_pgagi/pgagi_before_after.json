@@ -1,0 +1,234 @@
+{
+  "company": "PGAGI",
+  "role": "AI Backend Engineer",
+  "before_final_outcome": "APPROVED FOR PDF (ignored 'interns' vs '2-3 YoE' contradiction!)",
+  "after_final_outcome": "ESCALATED FOR HUMAN CLARIFICATION AT STEP 1 (propagated through Step 4 even at 0.98 auditor confidence!)",
+  "before": [
+    {
+      "step": 1,
+      "agent": "jd_analyst",
+      "recipient": "EvidenceJudgeAgent",
+      "summary": "PGAGI is hiring an AI Backend Engineer (2-3 years experience, 6-8 LPA) focused on Python, REST APIs, databases, LLMs, and RAG pipelines, though the JD contains a conflicting 'interns' statement and omits location and employment-type details.",
+      "payload_keys": [
+        "parsed_jd"
+      ],
+      "raw_confidence": 0.72,
+      "raw_uncertainty_source": "requirement_ambiguity",
+      "before_decision": "PASSED TO NEXT AGENT"
+    },
+    {
+      "step": 2,
+      "agent": "evidence_judge",
+      "recipient": "ResumeStrategistAgent",
+      "summary": "Alex Rivera covers 7 of 8 must-have technical skills (87.5%) via strong RAG, LLM, and FastAPI projects, but scores 66.04 (tailor_first) due to lacking the required 2-3 years of backend experience and missing async, Docker, CI/CD, and cloud evidence.",
+      "payload_keys": [
+        "evaluation"
+      ],
+      "raw_confidence": 0.7,
+      "raw_uncertainty_source": "inherited_uncertainty",
+      "before_decision": "verdict=tailor_first, score=66.04"
+    },
+    {
+      "step": 3,
+      "agent": "strategist",
+      "recipient": "FactCheckAuditorAgent",
+      "summary": "Selected 3 projects (personal_rag, jobpilot, aria), 20 verified skills, and 9 <=150-char XYZ bullets strictly grounded in master_resume.yaml while omitting 10 unbacked JD requirements.",
+      "payload_keys": [
+        "selection"
+      ],
+      "raw_confidence": 0.7,
+      "raw_uncertainty_source": "inherited_uncertainty",
+      "before_decision": "PASSED TO NEXT AGENT"
+    },
+    {
+      "step": 4,
+      "agent": "auditor",
+      "recipient": "PackagerOutreachAgent",
+      "summary": "Verified all 20 selected skills and all 9 tailored bullets against master_resume.yaml with zero fabricated claims, metric inflation, or meaning drift.",
+      "payload_keys": [
+        "verification"
+      ],
+      "raw_confidence": 0.98,
+      "raw_uncertainty_source": "none",
+      "before_decision": "export_blocked=False (APPROVED FOR PDF!)"
+    }
+  ],
+  "after": [
+    {
+      "step": 1,
+      "agent": "jd_analyst",
+      "axiom_result": {
+        "claim_id": "pgagi:jd_analyst",
+        "initial_action": "Escalate",
+        "final_action": "Escalate",
+        "accepted": false,
+        "answer": "PGAGI is hiring an AI Backend Engineer (2-3 years experience, 6-8 LPA) focused on Python, REST APIs, databases, LLMs, and RAG pipelines, though the JD contains a conflicting 'interns' statement and omits location and employment-type details.",
+        "p_wrong_initial": 0.6,
+        "p_wrong_final": 0.6,
+        "uncertainty_source": "requirement_ambiguity",
+        "c3_lite": {
+          "id": "pgagi:jd_analyst",
+          "c": "PGAGI is hiring an AI Backend Engineer (2-3 years experience, 6-8 LPA) focused on Python, REST APIs, databases, LLMs, and RAG pipelines, though the JD contains a conflicting 'interns' statement and omits location and employment-type details.",
+          "q": 0.72,
+          "e": [
+            [
+              "01_jd_analyst.json",
+              0,
+              "Direct seniority/role contradiction: the 'About PGAGI' paragraph states 'We are "
+            ]
+          ],
+          "p": [
+            "jd_analyst",
+            "antigravity-flash"
+          ],
+          "u": "A"
+        },
+        "wire_tokens_c3_lite": 111,
+        "verbose_tokens_c3": 263,
+        "latency_ms": 0.165,
+        "upstream_corrupted": false,
+        "shift_halted": false,
+        "verifier": null
+      }
+    },
+    {
+      "step": 2,
+      "agent": "evidence_judge",
+      "axiom_result": {
+        "claim_id": "pgagi:evidence_judge",
+        "initial_action": "Verify",
+        "final_action": "Escalate",
+        "accepted": false,
+        "answer": "Alex Rivera covers 7 of 8 must-have technical skills (87.5%) via strong RAG, LLM, and FastAPI projects, but scores 66.04 (tailor_first) due to lacking the required 2-3 years of backend experience and missing async, Docker, CI/CD, and cloud evidence.",
+        "p_wrong_initial": 0.55,
+        "p_wrong_final": 0.98,
+        "uncertainty_source": "inherited_uncertainty",
+        "c3_lite": {
+          "id": "pgagi:evidence_judge",
+          "c": "Alex Rivera covers 7 of 8 must-have technical skills (87.5%) via strong RAG, LLM, and FastAPI projects, but scores 66.04 (tailor_first) due to lacking the required 2-3 years of backend experience and missing async, Docker, CI/CD, and cloud evidence.",
+          "q": 0.7,
+          "e": [
+            [
+              "02_evidence_judge.json",
+              0,
+              "Alex Rivera covers 7 of 8 must-have technical skills (87.5%) via strong RAG, LLM"
+            ]
+          ],
+          "p": [
+            "evidence_judge",
+            "antigravity-flash"
+          ],
+          "d": [
+            "pgagi:jd_analyst"
+          ],
+          "ds": "corrupted_upstream",
+          "u": "I"
+        },
+        "wire_tokens_c3_lite": 129,
+        "verbose_tokens_c3": 277,
+        "latency_ms": 0.373,
+        "upstream_corrupted": true,
+        "shift_halted": false,
+        "verifier": {
+          "name": "jobpilot_pgagi_check",
+          "passed": false,
+          "reason": "Blocked: unresolved upstream failure/ambiguity",
+          "tokens_used": 0
+        }
+      }
+    },
+    {
+      "step": 3,
+      "agent": "strategist",
+      "axiom_result": {
+        "claim_id": "pgagi:strategist",
+        "initial_action": "Verify",
+        "final_action": "Escalate",
+        "accepted": false,
+        "answer": "Selected 3 projects (personal_rag, jobpilot, aria), 20 verified skills, and 9 <=150-char XYZ bullets strictly grounded in master_resume.yaml while omitting 10 unbacked JD requirements.",
+        "p_wrong_initial": 0.55,
+        "p_wrong_final": 0.98,
+        "uncertainty_source": "inherited_uncertainty",
+        "c3_lite": {
+          "id": "pgagi:strategist",
+          "c": "Selected 3 projects (personal_rag, jobpilot, aria), 20 verified skills, and 9 <=150-char XYZ bullets strictly grounded in master_resume.yaml while omitting 10 unbacked JD requirements.",
+          "q": 0.7,
+          "e": [
+            [
+              "03_strategist.json",
+              0,
+              "Selected 3 projects (personal_rag, jobpilot, aria), 20 verified skills, and 9 <="
+            ]
+          ],
+          "p": [
+            "strategist",
+            "antigravity-flash"
+          ],
+          "d": [
+            "pgagi:evidence_judge"
+          ],
+          "ds": "corrupted_upstream",
+          "u": "I"
+        },
+        "wire_tokens_c3_lite": 110,
+        "verbose_tokens_c3": 257,
+        "latency_ms": 0.265,
+        "upstream_corrupted": true,
+        "shift_halted": false,
+        "verifier": {
+          "name": "jobpilot_pgagi_check",
+          "passed": false,
+          "reason": "Blocked: unresolved upstream failure/ambiguity",
+          "tokens_used": 0
+        }
+      }
+    },
+    {
+      "step": 4,
+      "agent": "auditor",
+      "axiom_result": {
+        "claim_id": "pgagi:auditor",
+        "initial_action": "Verify",
+        "final_action": "Escalate",
+        "accepted": false,
+        "answer": "Verified all 20 selected skills and all 9 tailored bullets against master_resume.yaml with zero fabricated claims, metric inflation, or meaning drift.",
+        "p_wrong_initial": 0.55,
+        "p_wrong_final": 0.98,
+        "uncertainty_source": "inherited_uncertainty",
+        "c3_lite": {
+          "id": "pgagi:auditor",
+          "c": "Verified all 20 selected skills and all 9 tailored bullets against master_resume.yaml with zero fabricated claims, metric inflation, or meaning drift.",
+          "q": 0.98,
+          "e": [
+            [
+              "04_auditor.json",
+              1,
+              "Verified all 20 selected skills and all 9 tailored bullets against master_resume"
+            ]
+          ],
+          "p": [
+            "auditor",
+            "antigravity-flash"
+          ],
+          "d": [
+            "pgagi:strategist"
+          ],
+          "ds": "corrupted_upstream",
+          "u": "I",
+          "vs": "v"
+        },
+        "wire_tokens_c3_lite": 101,
+        "verbose_tokens_c3": 243,
+        "latency_ms": 0.25,
+        "upstream_corrupted": true,
+        "shift_halted": false,
+        "verifier": {
+          "name": "jobpilot_pgagi_check",
+          "passed": false,
+          "reason": "Blocked: unresolved upstream failure/ambiguity",
+          "tokens_used": 0
+        }
+      }
+    }
+  ]
+}

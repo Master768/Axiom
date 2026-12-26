@@ -1,0 +1,70 @@
+{
+  "title": "AI Backend Engineer",
+  "company": "PGAGI",
+  "seniority": "Mid-level (2-3 years experience; conflicts with 'interns' mention in About section)",
+  "compensation": "6-8 LPA",
+  "must_have_skills": [
+    "Python",
+    "Backend development (2-3 years experience)",
+    "FastAPI, Flask, or Django",
+    "REST API design and development",
+    "LLMs and Generative AI integration",
+    "RAG architecture, embeddings, and vector databases",
+    "PostgreSQL, MongoDB, Redis, or similar databases",
+    "Authentication and authorization"
+  ],
+  "nice_to_have_skills": [
+    "Asynchronous programming and background task processing",
+    "Git, Docker, and CI/CD workflows",
+    "Cloud platforms (AWS, Azure, or GCP)"
+  ],
+  "responsibilities": [
+    "Design, develop, and maintain scalable backend services and applications",
+    "Build and manage RESTful APIs for AI-powered applications",
+    "Integrate LLMs, Generative AI models, and third-party AI services into backend systems",
+    "Develop and optimize RAG (Retrieval-Augmented Generation) pipelines",
+    "Work with vector databases, embeddings, and AI data processing workflows",
+    "Implement authentication, authorization, and secure API integrations",
+    "Optimize backend performance, scalability, and response times",
+    "Work with databases to manage structured and unstructured data",
+    "Collaborate with AI engineers, frontend developers, and product teams",
+    "Troubleshoot, debug, and maintain production applications"
+  ],
+  "keywords": [
+    "Python",
+    "FastAPI",
+    "Flask",
+    "Django",
+    "REST API",
+    "LLMs",
+    "Generative AI",
+    "RAG",
+    "Embeddings",
+    "Vector Databases",
+    "PostgreSQL",
+    "MongoDB",
+    "Redis",
+    "Asynchronous Programming",
+    "Background Tasks",
+    "Git",
+    "Docker",
+    "CI/CD",
+    "AWS",
+    "Azure",
+    "GCP",
+    "Authentication",
+    "Authorization",
+    "Backend Development",
+    "AI Integration"
+  ],
+  "summary": "PGAGI is hiring an AI Backend Engineer (2-3 years experience, 6-8 LPA) focused on Python, REST APIs, databases, LLMs, and RAG pipelines, though the JD contains a conflicting 'interns' statement and omits location and employment-type details.",
+  "confidence": 0.72,
+  "uncertainty_source": "requirement_ambiguity",
+  "ambiguity_notes": [
+    "Direct seniority/role contradiction: the 'About PGAGI' paragraph states 'We are seeking enthusiastic interns', whereas the qualifications and role description specify an 'AI Backend Engineer with 2-3 years of experience' at 6-8 LPA.",
+    "No standalone job title header or employment type (full-time vs. internship) is stated; 'AI Backend Engineer' is extracted from the body text.",
+    "The JD does not separate required (must-have) from preferred (nice-to-have) qualifications; softer phrases ('Familiarity with', 'Understanding of', 'Knowledge of') were used to infer nice-to-have items.",
+    "Critical logistical details are omitted: work location, remote/hybrid/onsite expectations, and explicit currency/basis for '6-8 LPA'.",
+    "Multiple technology stacks are listed as broad alternatives ('FastAPI, Flask, or Django', 'PostgreSQL, MongoDB, Redis, or similar', 'AWS, Azure, or GCP') without identifying the primary production stack."
+  ]
+}

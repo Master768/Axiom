@@ -1,0 +1,9 @@
+2-3 years of experience in backend development. Strong proficiency in Python. Hands-on experience with FastAPI, Flask, or Django. Experience designing and developing REST APIs. Working knowledge of LLMs, Generative AI, and AI integrations. Understanding of RAG architecture, embeddings, and vector databases. Experience with PostgreSQL, MongoDB, Redis, or similar databases. Knowledge of asynchronous programming and background task processing. Familiarity with Git, Docker, and CI/CD workflows. Understanding of cloud platforms such as AWS, Azure, or GCP. Design, develop, and maintain scalable backend services and applications. Build and manage RESTful APIs for AI-powered applications. Integrate LLMs, Generative AI models, and third-party AI services into backend systems. Develop and optimize RAG (Retrieval-Augmented Generation) pipelines. Work with vector databases, embeddings, and AI data processing workflows. Implement authentication, authorization, and secure API integrations. Optimize backend performance, scalability, and response times. Work with databases to manage structured and unstructured data. Collaborate with AI engineers, frontend developers, and product teams. Troubleshoot, debug, and maintain production applications.
+
+About PGAGI:
+
+Were at the forefront of creating advanced AI systems, from fully autonomous agents that provide intelligent customer interaction to data analysis tools that offer insightful business solutions. We are seeking enthusiastic interns who are passionate about AI and ready to tackle real-world problems using the latest technologies.
+
+We are looking for a skilled AI Backend Engineer with 2-3 years of experience in backend development and AI integration. The ideal candidate should have strong expertise in Python, API development, database management, and hands-on experience integrating AI/ML models and Large Language Models (LLMs) into scalable backend applications.
+
+Compensation: 6-8 LPA
