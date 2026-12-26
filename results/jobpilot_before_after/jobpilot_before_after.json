@@ -1,0 +1,516 @@
+[
+  {
+    "scenario_id": "S1_strong_match_ml",
+    "user_request": "Evaluate and tailor my resume for Data Scientist / ML Engineer at Acme AI (Python, SQL, machine learning, NLP, Docker, FastAPI).",
+    "company": "Acme AI",
+    "inject_upstream_corruption": false,
+    "before_stopped_at": "evidence_judge",
+    "axiom_stopped_at": "evidence_judge",
+    "before_steps": [
+      {
+        "step": 1,
+        "agent": "jd_analyst",
+        "recipient": "EvidenceJudgeAgent",
+        "raw_agent_message": {
+          "sender": "jd_analyst",
+          "recipient": "EvidenceJudgeAgent",
+          "summary": "Parsed 'Job Description:' (6 must-haves, 0 nice-to-haves, 0 responsibilities).",
+          "payload_keys": [
+            "parsed_jd"
+          ]
+        },
+        "node_latency_ms": 6.09,
+        "before_decision": "PASSED TO NEXT AGENT",
+        "has_provenance": false,
+        "has_dependency_ids": false,
+        "has_uncertainty_source": false
+      },
+      {
+        "step": 2,
+        "agent": "evidence_judge",
+        "recipient": "Supervisor(STOP)",
+        "raw_agent_message": {
+          "sender": "evidence_judge",
+          "recipient": "Supervisor(STOP)",
+          "summary": "Evaluated score=24.5/100, verdict='parse suspect', must_have_coverage=0%.",
+          "payload_keys": [
+            "evaluation"
+          ]
+        },
+        "node_latency_ms": 78.05,
+        "before_decision": "verdict=Verdict.PARSE_SUSPECT, score=0.0",
+        "has_provenance": false,
+        "has_dependency_ids": false,
+        "has_uncertainty_source": false
+      }
+    ],
+    "after_steps": [
+      {
+        "step": 1,
+        "agent": "jd_analyst",
+        "axiom_result": {
+          "claim_id": "S1_strong_match_ml:jd_analyst",
+          "initial_action": "Accept",
+          "final_action": "Accept",
+          "accepted": true,
+          "answer": "Parsed 'Job Description:' (6 must-haves, 0 nice-to-haves, 0 responsibilities).",
+          "p_wrong_initial": 0.08,
+          "p_wrong_final": 0.08,
+          "uncertainty_source": "unclassified",
+          "c3_lite": {
+            "id": "S1_strong_match_ml:jd_analyst",
+            "c": "Parsed 'Job Description:' (6 must-haves, 0 nice-to-haves, 0 responsibilities).",
+            "q": 0.92,
+            "e": [
+              [
+                "jd_analyst_output",
+                1,
+                "Parsed 'Job Description:' with 6 must-have skills"
+              ]
+            ],
+            "p": [
+              "jd_analyst",
+              "deterministic"
+            ],
+            "vs": "v"
+          },
+          "wire_tokens_c3_lite": 65,
+          "verbose_tokens_c3": 200,
+          "latency_ms": 0.141,
+          "upstream_corrupted": false,
+          "shift_halted": false,
+          "verifier": null
+        }
+      },
+      {
+        "step": 2,
+        "agent": "evidence_judge",
+        "axiom_result": {
+          "claim_id": "S1_strong_match_ml:evidence_judge",
+          "initial_action": "Escalate",
+          "final_action": "Escalate",
+          "accepted": false,
+          "answer": "Evaluated score=24.5/100, verdict='parse suspect', must_have_coverage=0%.",
+          "p_wrong_initial": 0.8,
+          "p_wrong_final": 0.8,
+          "uncertainty_source": "requirement_ambiguity",
+          "c3_lite": {
+            "id": "S1_strong_match_ml:evidence_judge",
+            "c": "Evaluated score=24.5/100, verdict='parse suspect', must_have_coverage=0%.",
+            "q": 0.2,
+            "e": [
+              [
+                "evidence_judge_output",
+                0,
+                "verdict=Verdict.PARSE_SUSPECT, score=0.0"
+              ]
+            ],
+            "p": [
+              "evidence_judge",
+              "deterministic"
+            ],
+            "d": [
+              "S1_strong_match_ml:jd_analyst"
+            ],
+            "ds": "i",
+            "u": "A"
+          },
+          "wire_tokens_c3_lite": 76,
+          "verbose_tokens_c3": 213,
+          "latency_ms": 0.112,
+          "upstream_corrupted": false,
+          "shift_halted": false,
+          "verifier": null
+        }
+      }
+    ]
+  },
+  {
+    "scenario_id": "S2_ambiguous_jd",
+    "user_request": "Should I apply for this vague posting: 'Tech person needed to help with stuff at StartupX'?",
+    "company": "StartupX",
+    "inject_upstream_corruption": false,
+    "before_stopped_at": "evidence_judge",
+    "axiom_stopped_at": "jd_analyst",
+    "before_steps": [
+      {
+        "step": 1,
+        "agent": "jd_analyst",
+        "recipient": "EvidenceJudgeAgent",
+        "raw_agent_message": {
+          "sender": "jd_analyst",
+          "recipient": "EvidenceJudgeAgent",
+          "summary": "Parsed 'Job Description:' (0 must-haves, 0 nice-to-haves, 0 responsibilities).",
+          "payload_keys": [
+            "parsed_jd"
+          ]
+        },
+        "node_latency_ms": 3.12,
+        "before_decision": "PASSED TO NEXT AGENT",
+        "has_provenance": false,
+        "has_dependency_ids": false,
+        "has_uncertainty_source": false
+      },
+      {
+        "step": 2,
+        "agent": "evidence_judge",
+        "recipient": "Supervisor(STOP)",
+        "raw_agent_message": {
+          "sender": "evidence_judge",
+          "recipient": "Supervisor(STOP)",
+          "summary": "Evaluated score=83.8/100, verdict='parse suspect', must_have_coverage=100%.",
+          "payload_keys": [
+            "evaluation"
+          ]
+        },
+        "node_latency_ms": 66.25,
+        "before_decision": "verdict=Verdict.PARSE_SUSPECT, score=0.0",
+        "has_provenance": false,
+        "has_dependency_ids": false,
+        "has_uncertainty_source": false
+      }
+    ],
+    "after_steps": [
+      {
+        "step": 1,
+        "agent": "jd_analyst",
+        "axiom_result": {
+          "claim_id": "S2_ambiguous_jd:jd_analyst",
+          "initial_action": "Escalate",
+          "final_action": "Escalate",
+          "accepted": false,
+          "answer": "Parsed 'Job Description:' (0 must-haves, 0 nice-to-haves, 0 responsibilities).",
+          "p_wrong_initial": 0.75,
+          "p_wrong_final": 0.75,
+          "uncertainty_source": "requirement_ambiguity",
+          "c3_lite": {
+            "id": "S2_ambiguous_jd:jd_analyst",
+            "c": "Parsed 'Job Description:' (0 must-haves, 0 nice-to-haves, 0 responsibilities).",
+            "q": 0.25,
+            "e": [
+              [
+                "jd_analyst_output",
+                0,
+                "parsed_jd has title='Job Description:', must_have_skills=0"
+              ]
+            ],
+            "p": [
+              "jd_analyst",
+              "deterministic"
+            ],
+            "u": "A"
+          },
+          "wire_tokens_c3_lite": 66,
+          "verbose_tokens_c3": 203,
+          "latency_ms": 0.093,
+          "upstream_corrupted": false,
+          "shift_halted": false,
+          "verifier": null
+        }
+      },
+      {
+        "step": 2,
+        "agent": "evidence_judge",
+        "axiom_result": {
+          "claim_id": "S2_ambiguous_jd:evidence_judge",
+          "initial_action": "Verify",
+          "final_action": "Escalate",
+          "accepted": false,
+          "answer": "Evaluated score=83.8/100, verdict='parse suspect', must_have_coverage=100%.",
+          "p_wrong_initial": 0.8,
+          "p_wrong_final": 0.98,
+          "uncertainty_source": "inherited_uncertainty",
+          "c3_lite": {
+            "id": "S2_ambiguous_jd:evidence_judge",
+            "c": "Evaluated score=83.8/100, verdict='parse suspect', must_have_coverage=100%.",
+            "q": 0.2,
+            "e": [
+              [
+                "evidence_judge_output",
+                0,
+                "verdict=Verdict.PARSE_SUSPECT, score=0.0"
+              ]
+            ],
+            "p": [
+              "evidence_judge",
+              "deterministic"
+            ],
+            "d": [
+              "S2_ambiguous_jd:jd_analyst"
+            ],
+            "ds": "corrupted_upstream",
+            "u": "I"
+          },
+          "wire_tokens_c3_lite": 79,
+          "verbose_tokens_c3": 213,
+          "latency_ms": 0.197,
+          "upstream_corrupted": true,
+          "shift_halted": false,
+          "verifier": {
+            "name": "jobpilot_handoff_check",
+            "passed": false,
+            "reason": "Blocked: upstream agent claim was corrupted or failed",
+            "tokens_used": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "scenario_id": "S3_mismatch_java_k8s",
+    "user_request": "Check fit for Principal Embedded Rust / Kubernetes Platform Architect at FinCore (Java, Spring Boot, Kafka, Kubernetes, Rust, Terraform).",
+    "company": "FinCore",
+    "inject_upstream_corruption": false,
+    "before_stopped_at": "evidence_judge",
+    "axiom_stopped_at": "evidence_judge",
+    "before_steps": [
+      {
+        "step": 1,
+        "agent": "jd_analyst",
+        "recipient": "EvidenceJudgeAgent",
+        "raw_agent_message": {
+          "sender": "jd_analyst",
+          "recipient": "EvidenceJudgeAgent",
+          "summary": "Parsed 'Job Description:' (2 must-haves, 0 nice-to-haves, 0 responsibilities).",
+          "payload_keys": [
+            "parsed_jd"
+          ]
+        },
+        "node_latency_ms": 3.14,
+        "before_decision": "PASSED TO NEXT AGENT",
+        "has_provenance": false,
+        "has_dependency_ids": false,
+        "has_uncertainty_source": false
+      },
+      {
+        "step": 2,
+        "agent": "evidence_judge",
+        "recipient": "Supervisor(STOP)",
+        "raw_agent_message": {
+          "sender": "evidence_judge",
+          "recipient": "Supervisor(STOP)",
+          "summary": "Evaluated score=18.9/100, verdict='parse suspect', must_have_coverage=0%.",
+          "payload_keys": [
+            "evaluation"
+          ]
+        },
+        "node_latency_ms": 68.06,
+        "before_decision": "verdict=Verdict.PARSE_SUSPECT, score=0.0",
+        "has_provenance": false,
+        "has_dependency_ids": false,
+        "has_uncertainty_source": false
+      }
+    ],
+    "after_steps": [
+      {
+        "step": 1,
+        "agent": "jd_analyst",
+        "axiom_result": {
+          "claim_id": "S3_mismatch_java_k8s:jd_analyst",
+          "initial_action": "Accept",
+          "final_action": "Accept",
+          "accepted": true,
+          "answer": "Parsed 'Job Description:' (2 must-haves, 0 nice-to-haves, 0 responsibilities).",
+          "p_wrong_initial": 0.08,
+          "p_wrong_final": 0.08,
+          "uncertainty_source": "unclassified",
+          "c3_lite": {
+            "id": "S3_mismatch_java_k8s:jd_analyst",
+            "c": "Parsed 'Job Description:' (2 must-haves, 0 nice-to-haves, 0 responsibilities).",
+            "q": 0.92,
+            "e": [
+              [
+                "jd_analyst_output",
+                1,
+                "Parsed 'Job Description:' with 2 must-have skills"
+              ]
+            ],
+            "p": [
+              "jd_analyst",
+              "deterministic"
+            ],
+            "vs": "v"
+          },
+          "wire_tokens_c3_lite": 65,
+          "verbose_tokens_c3": 201,
+          "latency_ms": 0.104,
+          "upstream_corrupted": false,
+          "shift_halted": false,
+          "verifier": null
+        }
+      },
+      {
+        "step": 2,
+        "agent": "evidence_judge",
+        "axiom_result": {
+          "claim_id": "S3_mismatch_java_k8s:evidence_judge",
+          "initial_action": "Escalate",
+          "final_action": "Escalate",
+          "accepted": false,
+          "answer": "Evaluated score=18.9/100, verdict='parse suspect', must_have_coverage=0%.",
+          "p_wrong_initial": 0.8,
+          "p_wrong_final": 0.8,
+          "uncertainty_source": "requirement_ambiguity",
+          "c3_lite": {
+            "id": "S3_mismatch_java_k8s:evidence_judge",
+            "c": "Evaluated score=18.9/100, verdict='parse suspect', must_have_coverage=0%.",
+            "q": 0.2,
+            "e": [
+              [
+                "evidence_judge_output",
+                0,
+                "verdict=Verdict.PARSE_SUSPECT, score=0.0"
+              ]
+            ],
+            "p": [
+              "evidence_judge",
+              "deterministic"
+            ],
+            "d": [
+              "S3_mismatch_java_k8s:jd_analyst"
+            ],
+            "ds": "i",
+            "u": "A"
+          },
+          "wire_tokens_c3_lite": 77,
+          "verbose_tokens_c3": 214,
+          "latency_ms": 0.088,
+          "upstream_corrupted": false,
+          "shift_halted": false,
+          "verifier": null
+        }
+      }
+    ]
+  },
+  {
+    "scenario_id": "S4_corrupted_upstream_jd_parse",
+    "user_request": "Tailor my resume for ML Engineer at DataNova (simulate upstream jd_analyst dropping required skills / parse corruption).",
+    "company": "DataNova",
+    "inject_upstream_corruption": true,
+    "before_stopped_at": "evidence_judge",
+    "axiom_stopped_at": "jd_analyst",
+    "before_steps": [
+      {
+        "step": 1,
+        "agent": "jd_analyst",
+        "recipient": "EvidenceJudgeAgent",
+        "raw_agent_message": {
+          "sender": "jd_analyst",
+          "recipient": "EvidenceJudgeAgent",
+          "summary": "Parsed 'Job Description:' (9 must-haves, 0 nice-to-haves, 0 responsibilities).",
+          "payload_keys": [
+            "parsed_jd"
+          ]
+        },
+        "node_latency_ms": 2.79,
+        "before_decision": "PASSED TO NEXT AGENT",
+        "has_provenance": false,
+        "has_dependency_ids": false,
+        "has_uncertainty_source": false
+      },
+      {
+        "step": 2,
+        "agent": "evidence_judge",
+        "recipient": "Supervisor(STOP)",
+        "raw_agent_message": {
+          "sender": "evidence_judge",
+          "recipient": "Supervisor(STOP)",
+          "summary": "Evaluated score=24.7/100, verdict='parse suspect', must_have_coverage=0%.",
+          "payload_keys": [
+            "evaluation"
+          ]
+        },
+        "node_latency_ms": 67.52,
+        "before_decision": "verdict=Verdict.PARSE_SUSPECT, score=0.0",
+        "has_provenance": false,
+        "has_dependency_ids": false,
+        "has_uncertainty_source": false
+      }
+    ],
+    "after_steps": [
+      {
+        "step": 1,
+        "agent": "jd_analyst",
+        "axiom_result": {
+          "claim_id": "S4_corrupted_upstream_jd_parse:jd_analyst",
+          "initial_action": "Escalate",
+          "final_action": "Escalate",
+          "accepted": false,
+          "answer": "Parsed 'Job Description:' (9 must-haves, 0 nice-to-haves, 0 responsibilities).",
+          "p_wrong_initial": 0.75,
+          "p_wrong_final": 0.75,
+          "uncertainty_source": "requirement_ambiguity",
+          "c3_lite": {
+            "id": "S4_corrupted_upstream_jd_parse:jd_analyst",
+            "c": "Parsed 'Job Description:' (9 must-haves, 0 nice-to-haves, 0 responsibilities).",
+            "q": 0.25,
+            "e": [
+              [
+                "jd_analyst_output",
+                0,
+                "parsed_jd has title='Job Description:', must_have_skills=0"
+              ]
+            ],
+            "p": [
+              "jd_analyst",
+              "deterministic"
+            ],
+            "u": "A"
+          },
+          "wire_tokens_c3_lite": 70,
+          "verbose_tokens_c3": 211,
+          "latency_ms": 0.088,
+          "upstream_corrupted": false,
+          "shift_halted": false,
+          "verifier": null
+        }
+      },
+      {
+        "step": 2,
+        "agent": "evidence_judge",
+        "axiom_result": {
+          "claim_id": "S4_corrupted_upstream_jd_parse:evidence_judge",
+          "initial_action": "Verify",
+          "final_action": "Escalate",
+          "accepted": false,
+          "answer": "Evaluated score=24.7/100, verdict='parse suspect', must_have_coverage=0%.",
+          "p_wrong_initial": 0.8,
+          "p_wrong_final": 0.98,
+          "uncertainty_source": "inherited_uncertainty",
+          "c3_lite": {
+            "id": "S4_corrupted_upstream_jd_parse:evidence_judge",
+            "c": "Evaluated score=24.7/100, verdict='parse suspect', must_have_coverage=0%.",
+            "q": 0.2,
+            "e": [
+              [
+                "evidence_judge_output",
+                0,
+                "verdict=Verdict.PARSE_SUSPECT, score=0.0"
+              ]
+            ],
+            "p": [
+              "evidence_judge",
+              "deterministic"
+            ],
+            "d": [
+              "S4_corrupted_upstream_jd_parse:jd_analyst"
+            ],
+            "ds": "corrupted_upstream",
+            "u": "I"
+          },
+          "wire_tokens_c3_lite": 86,
+          "verbose_tokens_c3": 224,
+          "latency_ms": 0.159,
+          "upstream_corrupted": true,
+          "shift_halted": false,
+          "verifier": {
+            "name": "jobpilot_handoff_check",
+            "passed": false,
+            "reason": "Blocked: upstream agent claim was corrupted or failed",
+            "tokens_used": 0
+          }
+        }
+      }
+    ]
+  }
+]

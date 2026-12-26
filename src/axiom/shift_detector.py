@@ -5,7 +5,6 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 import numpy as np
-from scipy.stats import ks_2samp
 
 
 @dataclass(frozen=True)
@@ -40,6 +39,8 @@ def check_distribution_shift(
     cur = np.asarray(incoming_scores, dtype=float)
     if len(ref) == 0 or len(cur) == 0:
         raise ValueError("Calibration and incoming score arrays must be non-empty.")
+
+    from scipy.stats import ks_2samp
 
     ks_res = ks_2samp(ref, cur)
     psi = population_stability_index(ref, cur)
