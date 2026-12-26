@@ -5,7 +5,7 @@
 **Provenance-Aware Epistemic Interoperability for Risk-Controlled Multi-Agent Delegation**
 
 [![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Tests](https://img.shields.io/badge/pytest-16%2F16%20passing-2ea44f?logo=pytest&logoColor=white)](tests/)
+[![Tests](https://img.shields.io/badge/pytest-20%2F20%20passing-2ea44f?logo=pytest&logoColor=white)](tests/)
 [![Paper](https://img.shields.io/badge/Paper-IEEE%20A4%20(7%20pages)-00629B?logo=ieee&logoColor=white)](paper/axiom_ieee.pdf)
 [![Studies](https://img.shields.io/badge/Studies-1--5%20Complete-6f42c1)](#empirical-results-summary)
 
@@ -124,6 +124,43 @@ Axiom/
 ├── AXIOM_Detailed_Research_Proposal.md # Full formal research proposal
 ├── pyproject.toml                      # uv / Python project configuration
 └── uv.lock
+```
+
+---
+
+## Production Middleware Quickstart (`AxiomGuard`)
+
+Drop AXIOM into any Python multi-agent pipeline with compact **`C3-lite`** wire envelopes (`-83%` tokens vs. verbose JSON in the quickstart demo), risk presets (`strict` / `balanced` / `cheap`), deterministic-first validators, automatic upstream dependency propagation, a KS+PSI drift circuit breaker, and thread-safe JSONL audit logging:
+
+```python
+from axiom.middleware import AxiomGuard, DeterministicValidator, ValidatorChain, axiom_guard
+
+guard = AxiomGuard(
+    profile="balanced",
+    verifiers=ValidatorChain(
+        deterministic=[
+            DeterministicValidator(
+                name="non_empty_and_clean_deps",
+                check_fn=lambda msg, _ctx: (
+                    bool(msg.claim.content.strip())
+                    and msg.dependencies.dependency_status != "corrupted_upstream",
+                    "non-empty & clean upstream required",
+                ),
+            )
+        ]
+    ),
+    audit_log_path="logs/axiom_audit.jsonl",
+)
+
+@axiom_guard(guard)
+def my_agent_step(...):
+    return epistemic_message  # EpistemicMessage
+```
+
+Run the full runnable demo:
+
+```powershell
+uv run python examples/quickstart_middleware.py
 ```
 
 ---
