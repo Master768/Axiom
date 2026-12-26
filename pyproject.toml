@@ -1,9 +1,11 @@
 [project]
 name = "axiom"
-version = "0.1.0"
-description = "AXIOM: Provenance-Aware Epistemic Interoperability for Risk-Controlled Multi-Agent Delegation (Milestone 1 / Study 1)"
-readme = "AXIOM_Detailed_Research_Proposal.md"
+version = "0.2.0"
+description = "AXIOM: Provenance-Aware Epistemic Interoperability & Production Guard Middleware for Multi-Agent Delegation"
+readme = "README.md"
 requires-python = ">=3.11"
+authors = [{ name = "Ravindran", email = "ravindran2025@vitstudent.ac.in" }]
+keywords = ["multi-agent", "llm", "provenance", "uncertainty", "middleware", "risk-control"]
 dependencies = [
     "pydantic>=2.7.0",
     "scikit-learn>=1.4.0",
@@ -11,6 +13,13 @@ dependencies = [
     "numpy>=1.26.0",
     "httpx>=0.27.0",
 ]
+
+[project.scripts]
+axiom-guard = "axiom.middleware.adapters:main_cli"
+
+[project.urls]
+Homepage = "https://github.com/Master768/Axiom"
+Repository = "https://github.com/Master768/Axiom"
 
 [project.optional-dependencies]
 benchmarks = [

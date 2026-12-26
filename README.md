@@ -5,7 +5,7 @@
 **Provenance-Aware Epistemic Interoperability for Risk-Controlled Multi-Agent Delegation**
 
 [![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Tests](https://img.shields.io/badge/pytest-20%2F20%20passing-2ea44f?logo=pytest&logoColor=white)](tests/)
+[![Tests](https://img.shields.io/badge/pytest-23%2F23%20passing-2ea44f?logo=pytest&logoColor=white)](tests/)
 [![Paper](https://img.shields.io/badge/Paper-IEEE%20A4%20(7%20pages)-00629B?logo=ieee&logoColor=white)](paper/axiom_ieee.pdf)
 [![Studies](https://img.shields.io/badge/Studies-1--5%20Complete-6f42c1)](#empirical-results-summary)
 
@@ -162,6 +162,11 @@ Run the full runnable demo:
 ```powershell
 uv run python examples/quickstart_middleware.py
 ```
+
+**Zero-dependency adapters included** (`src/axiom/middleware/adapters.py`):
+- **LangGraph / state-dict node:** `guard_node(guard)`
+- **MCP tool interceptor:** `@guard_mcp_tool(guard)`
+- **HTTP JSON gateway & CLI:** `uv run axiom-guard --profile balanced --port 8080` (`GET /health`, `POST /v1/guard/check`, `POST /v1/guard/mark-failed`, `POST /v1/guard/reset`)
 
 ---
 

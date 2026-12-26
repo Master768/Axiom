@@ -1,5 +1,6 @@
 """AXIOM production middleware SDK: AxiomGuard, @axiom_guard, C3-lite wire, profiles, verifiers."""
 
+from axiom.middleware.adapters import create_http_server, guard_mcp_tool, guard_node, guard_result_to_dict
 from axiom.middleware.audit import JsonlAuditLogger
 from axiom.middleware.guard import AxiomGuard, GuardResult, axiom_guard
 from axiom.middleware.profiles import RISK_PROFILES, RiskProfile, load_profile
@@ -25,7 +26,11 @@ __all__ = [
     "Verifier",
     "VerifierResult",
     "axiom_guard",
+    "create_http_server",
     "from_c3_lite",
+    "guard_mcp_tool",
+    "guard_node",
+    "guard_result_to_dict",
     "load_profile",
     "to_c3_lite",
 ]
