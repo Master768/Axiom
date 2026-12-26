@@ -58,6 +58,10 @@ def test_http_gateway_endpoints() -> None:
     thread.start()
     try:
         base = f"http://127.0.0.1:{port}"
+        root = httpx.get(f"{base}/", timeout=5)
+        assert root.status_code == 200
+        assert "endpoints" in root.json()
+
         h = httpx.get(f"{base}/health", timeout=5)
         assert h.status_code == 200
         assert h.json()["status"] == "ok"

@@ -129,11 +129,32 @@ def create_http_server(
             return json.loads(raw.decode("utf-8"))
 
         def do_GET(self) -> None:  # noqa: N802
+            if self.path == "/":
+                self._send_json(
+                    HTTPStatus.OK,
+                    {
+                        "service": "AXIOM Guard Middleware Gateway",
+                        "version": "0.2.0",
+                        "profile": guard.profile.name,
+                        "alpha_target": guard.profile.alpha_target,
+                        "endpoints": {
+                            "GET /health": "Service status & active risk profile",
+                            "POST /v1/guard/check": "Audit an EpistemicMessage and return Accept/Verify/Escalate",
+                            "POST /v1/guard/mark-failed": "Mark an upstream claim_id as failed",
+                            "POST /v1/guard/reset": "Reset failure registry and drift window",
+                        },
+                    },
+                )
+                return
             if self.path == "/health":
                 self._send_json(
                     HTTPStatus.OK,
                     {"status": "ok", "profile": guard.profile.name, "alpha_target": guard.profile.alpha_target},
                 )
+                return
+            if self.path == "/favicon.ico":
+                self.send_response(HTTPStatus.NO_CONTENT)
+                self.end_headers()
                 return
             self._send_json(HTTPStatus.NOT_FOUND, {"error": "Not found"})
 
